@@ -11,7 +11,6 @@ import {
 import {
   ANIMAL_ARCHETYPES,
   AnimalArchetype,
-  ARCHETYPE_TRAITS,
   computeTraits,
   evaluatePersonality,
   PersonalityAnswers,
@@ -488,40 +487,6 @@ export const PetPersonalityQuiz: React.FC<PetPersonalityQuizProps> = ({
 
             {showResult && (
               <div className="pq-why">
-                {computed.sharedTraits.length > 0 && (
-                  <p className="pq-why__lead">
-                    <strong>Why {activeMatch.animalName}?</strong> You are both{' '}
-                    {computed.sharedTraits.map((t, i) => (
-                      <React.Fragment key={t}>
-                        {i > 0 && (i === computed.sharedTraits.length - 1 ? ' and ' : ', ')}
-                        <span className="pq-why__tag">{t.toLowerCase()}</span>
-                      </React.Fragment>
-                    ))}
-                    .
-                  </p>
-                )}
-                <ul className="pq-traits" aria-label={`Your traits compared with ${activeMatch.animalName}`}>
-                  {TRAITS.map((t) => {
-                    const you = computed.userTraits[t.key];
-                    const them = ARCHETYPE_TRAITS[activeMatch.id]?.[t.key] ?? 0;
-                    const pos = (v: number) => `${((v + 2) / 4) * 100}%`;
-                    return (
-                      <li key={t.key} className="pq-trait">
-                        <span className="pq-trait__low">{t.low}</span>
-                        <span className="pq-trait__track">
-                          <span className="pq-trait__dot pq-trait__dot--them" style={{ left: pos(them) }} title={activeMatch.animalName} />
-                          <span className="pq-trait__dot pq-trait__dot--you" style={{ left: pos(you) }} title="You" />
-                        </span>
-                        <span className="pq-trait__high">{t.high}</span>
-                      </li>
-                    );
-                  })}
-                </ul>
-                <div className="pq-legend" aria-hidden>
-                  <span><i className="pq-trait__dot pq-trait__dot--you" /> You</span>
-                  <span><i className="pq-trait__dot pq-trait__dot--them" /> {activeMatch.animalName}</span>
-                </div>
-
                 <div className="pq-top">
                   <span className="pq-top__label">Your top matches</span>
                   <div className="pq-top__list">
