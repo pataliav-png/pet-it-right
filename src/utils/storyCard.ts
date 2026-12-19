@@ -250,7 +250,7 @@ export async function renderStoryCard({ archetype, name, percent, traits = [], r
   ctx.shadowColor = 'rgba(47,125,225,0.9)';
   ctx.shadowBlur = 90;
   ctx.beginPath();
-  ctx.arc(cx, cy, r + 22, 0, Math.PI * 2);
+  ctx.roundRect(cx - r - 22, cy - r - 22, (r + 22) * 2, (r + 22) * 2, 58);
   const ring = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
   ring.addColorStop(0, '#ffffff');
   ring.addColorStop(0.5, SKY_LIGHT);
@@ -266,13 +266,13 @@ export async function renderStoryCard({ archetype, name, percent, traits = [], r
   ctx.lineWidth = 6;
   ctx.strokeStyle = 'rgba(255,255,255,0.55)';
   ctx.beginPath();
-  ctx.arc(cx, cy, r + 58, 0, Math.PI * 2);
+  ctx.roundRect(cx - r - 44, cy - r - 44, (r + 44) * 2, (r + 44) * 2, 76);
   ctx.stroke();
   ctx.restore();
 
   ctx.save();
   ctx.beginPath();
-  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.roundRect(cx - r, cy - r, r * 2, r * 2, 40);
   ctx.clip();
   ctx.fillStyle = NAVY_2;
   ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
@@ -312,11 +312,10 @@ export async function renderStoryCard({ archetype, name, percent, traits = [], r
   ctx.restore();
 
   // ---- Name ribbon -------------------------------------------------------
-  const ribbonY = cy + r + 62;
+  const ribbonY = cy + r + 92;
   ctx.font = `700 34px ${SANS}`;
-  const who = `${name} is a…`;
   ctx.fillStyle = 'rgba(255,255,255,0.75)';
-  ctx.fillText(who, W / 2, ribbonY);
+  ctx.fillText(name, W / 2, ribbonY);
 
   const animal = archetype.animalName;
   const titlePx = fitFont(ctx, animal, (px) => `800 ${px}px ${DISPLAY}`, 100, W - 160);
