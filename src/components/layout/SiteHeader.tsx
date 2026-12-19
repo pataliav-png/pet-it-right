@@ -2,15 +2,13 @@ import { useState } from 'react';
 import { NavLink, useLocation } from 'react-router';
 import { ChevronDown, LogOut, Menu, ShoppingBag } from 'lucide-react';
 import { MORE_NAV, PRIMARY_NAV } from '../../routes';
-import { AuthUser, Currency } from '../../types';
+import { AuthUser } from '../../types';
 import { PetItRightLogo } from '../PetItRightLogo';
-import { Avatar, Button, CurrencyToggle, cx, Popover } from '../ui';
+import { Avatar, Button, cx, Popover } from '../ui';
 import { MobileNav } from './MobileNav';
 import { MobileTabBar } from './MobileTabBar';
 
 interface SiteHeaderProps {
-  currency: Currency;
-  onCurrencyChange: (c: Currency) => void;
   kitCount: number;
   onOpenKit: () => void;
   user: AuthUser | null;
@@ -20,8 +18,6 @@ interface SiteHeaderProps {
 }
 
 export function SiteHeader({
-  currency,
-  onCurrencyChange,
   kitCount,
   onOpenKit,
   user,
@@ -75,10 +71,6 @@ export function SiteHeader({
                     </li>
                   ))}
                 </ul>
-                <div className="menu-footer">
-                  <span>Show prices in</span>
-                  <CurrencyToggle value={currency} onChange={onCurrencyChange} labelled />
-                </div>
               </Popover>
             </li>
           </ul>
@@ -122,10 +114,6 @@ export function SiteHeader({
                         <div className="account-card__name">{user.name}</div>
                         {user.city && <div className="account-card__meta">{user.city} community</div>}
                       </div>
-                    </div>
-                    <div className="menu-footer">
-                      <span>Show prices in</span>
-                      <CurrencyToggle value={currency} onChange={onCurrencyChange} labelled />
                     </div>
                     <div className="menu-actions">
                       <Button
@@ -179,8 +167,6 @@ export function SiteHeader({
       <MobileNav
         open={mobileOpen}
         onClose={() => setMobileOpen(false)}
-        currency={currency}
-        onCurrencyChange={onCurrencyChange}
         user={user}
         onLogin={onLogin}
         onSignup={onSignup}

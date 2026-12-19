@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Route, Routes, useNavigate } from 'react-router';
+import { detectCurrency } from './utils/detectCurrency';
 import { LoginGate } from './components/LoginGate';
 import { ANIMAL_ARCHETYPES } from './data/personalities';
 import { isCloudAuth, logOut, restoreSession, updateProfile } from './lib/auth';
@@ -50,7 +51,6 @@ const STORAGE_OWNED_KEY = 'petitright_owned_checklist_v1';
 const STORAGE_SESSION_KEY = 'petitright_session_v1';
 const STORAGE_COMMUNITY_KEY = 'petitright_community_posts_v3';
 const STORAGE_EVENTS_KEY = 'petitright_events_v1';
-const STORAGE_CURRENCY_KEY = 'petitright_currency_v1';
 const STORAGE_QUIZ_DONE_KEY = 'petitright_quiz_done_v1';
 
 const DEFAULT_ANSWERS: QuizAnswers = {
@@ -68,13 +68,8 @@ const DEFAULT_ANSWERS: QuizAnswers = {
 };
 
 export function App() {
-  const [currency, setCurrency] = useState<Currency>(() => {
-    try {
-      return localStorage.getItem(STORAGE_CURRENCY_KEY) === 'USD' ? 'USD' : 'INR';
-    } catch {
-      return 'INR';
-    }
-  });
+  // Prices follow the visitor's location (rupees in India, US dollars elsewhere).
+  const [currency] = useState<Currency>(detectCurrency);
   const [answers, setAnswers] = useState<QuizAnswers>(DEFAULT_ANSWERS);
   const [showKitModal, setShowKitModal] = useState(false);
 
@@ -156,14 +151,6 @@ export function App() {
     }
     return DEFAULT_EVENTS;
   });
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_CURRENCY_KEY, currency);
-    } catch {
-      // ignore
-    }
-  }, [currency]);
 
   useEffect(() => {
     try {
@@ -317,8 +304,6 @@ export function App() {
       <ScrollToTop />
 
       <SiteHeader
-        currency={currency}
-        onCurrencyChange={setCurrency}
         kitCount={kitProducts.length}
         onOpenKit={() => setShowKitModal(true)}
         user={currentUser}
@@ -485,7 +470,7 @@ export function App() {
         </Suspense>
       )}
 
-      <SiteFooter currency={currency} onCurrencyChange={setCurrency} />
+      <SiteFooter />
     </div>
   );
 }

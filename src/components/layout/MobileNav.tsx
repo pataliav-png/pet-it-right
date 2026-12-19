@@ -2,14 +2,12 @@ import { useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router';
 import { ChevronRight, LogOut } from 'lucide-react';
 import { MORE_NAV, PRIMARY_NAV } from '../../routes';
-import { AuthUser, Currency } from '../../types';
-import { Avatar, Button, CurrencyToggle, cx, Drawer } from '../ui';
+import { AuthUser } from '../../types';
+import { Avatar, Button, cx, Drawer } from '../ui';
 
 interface MobileNavProps {
   open: boolean;
   onClose: () => void;
-  currency: Currency;
-  onCurrencyChange: (c: Currency) => void;
   user: AuthUser | null;
   onLogin: () => void;
   onSignup: () => void;
@@ -19,8 +17,6 @@ interface MobileNavProps {
 export function MobileNav({
   open,
   onClose,
-  currency,
-  onCurrencyChange,
   user,
   onLogin,
   onSignup,
@@ -50,11 +46,6 @@ export function MobileNav({
         <div className="mobile-nav__heading">More</div>
         <ul className="mobile-nav__list">{MORE_NAV.map((i) => link(i.to, i.label))}</ul>
       </nav>
-
-      <div className="mobile-nav__section">
-        <span className="mobile-nav__heading">Show prices in</span>
-        <CurrencyToggle value={currency} onChange={onCurrencyChange} labelled />
-      </div>
 
       <div className="mobile-nav__account">
         {user ? (

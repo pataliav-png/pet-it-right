@@ -12,8 +12,8 @@ import { usePageTitle } from '../utils/usePageTitle';
 type SortKey = 'fit' | 'name' | 'cost-asc' | 'cost-desc' | 'care-asc';
 
 const BUDGETS = [
-  { value: 'budget', label: 'Under ₹3.5k / $50', inr: 3500 },
-  { value: 'moderate', label: 'Under ₹8k / $120', inr: 8000 },
+  { value: 'budget', inrLabel: 'Under ₹3.5k', usdLabel: 'Under $50', inr: 3500 },
+  { value: 'moderate', inrLabel: 'Under ₹8k', usdLabel: 'Under $120', inr: 8000 },
 ] as const;
 
 interface PetsPageProps {
@@ -117,7 +117,7 @@ export default function PetsPage({ currency, matchResults }: PetsPageProps) {
         {BUDGETS.map((b) => (
           <label key={b.value} className="filters__check">
             <input type="radio" name="budget" checked={budget === b.value} onChange={() => setSingle('budget', b.value)} />
-            <span>{b.label}</span>
+            <span>{currency === 'INR' ? b.inrLabel : b.usdLabel}</span>
           </label>
         ))}
       </fieldset>

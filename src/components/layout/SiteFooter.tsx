@@ -1,15 +1,8 @@
 import { Link } from 'react-router';
 import { FOOTER_NAV, ROUTES } from '../../routes';
-import { Currency } from '../../types';
 import { PetItRightLogo } from '../PetItRightLogo';
-import { CurrencyToggle } from '../ui';
 
-interface SiteFooterProps {
-  currency: Currency;
-  onCurrencyChange: (c: Currency) => void;
-}
-
-export function SiteFooter({ currency, onCurrencyChange }: SiteFooterProps) {
+export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="container">
@@ -20,10 +13,6 @@ export function SiteFooter({ currency, onCurrencyChange }: SiteFooterProps) {
               Ethical pet lifestyle matching, complete care reality, city dog communities, and verified
               starter gear.
             </p>
-            <div className="footer-currency">
-              <span>Show prices in</span>
-              <CurrencyToggle value={currency} onChange={onCurrencyChange} labelled />
-            </div>
           </div>
 
           {FOOTER_NAV.map((group) => (
