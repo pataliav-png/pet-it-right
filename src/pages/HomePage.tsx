@@ -293,7 +293,7 @@ export default function HomePage({ currency, posts, products }: HomePageProps) {
             </div>
             <p className="pc-quiz__q">{pcQuestion.prompt}</p>
             <div className="pc-quiz__opts">
-              {pcQuestion.options.map((o, i) => {
+              {pcQuestion.options.slice(0, 4).map((o, i) => {
                 const Icon = o.icon;
                 return (
                   <span key={o.id} className={cx('pc-opt', i === 2 && 'is-on')}>

@@ -5,6 +5,7 @@
 @import './styles/pages.css';
 @import './styles/home.css';
 @import './styles/events.css';
+@import './styles/personality.css';
 
 /* ==========================================================================
    Feature / page-level styles. All values come from tokens.css.

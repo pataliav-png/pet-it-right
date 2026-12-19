@@ -17,6 +17,8 @@ import {
   ARCHETYPE_TRAITS,
   computeTraits,
   evaluatePersonality,
+  MAX_PICKS,
+  PersonalityAnswers,
   PERSONALITY_QUESTIONS,
   TRAITS,
 } from '../data/personalities';
@@ -41,7 +43,7 @@ export const PetPersonalityQuiz: React.FC<PetPersonalityQuizProps> = ({
   onGoToDeserveQuiz,
 }) => {
   const [stepIdx, setStepIdx] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [answers, setAnswers] = useState<Record<string, string[]>>({});
   const [showResult, setShowResult] = useState(false);
   const [copied, setCopied] = useState(false);
   const [downloading, setDownloading] = useState(false);
@@ -77,7 +79,8 @@ export const PetPersonalityQuiz: React.FC<PetPersonalityQuizProps> = ({
   const displayName = user?.name.trim() || 'You';
 
   // Live "your vibe so far" hint after a few answers.
-  const answeredCount = PERSONALITY_QUESTIONS.filter((q) => answers[q.id]).length;
+  const answeredCount = PERSONALITY_QUESTIONS.filter((q) => answers[q.id]?.length).length;
+  const currentPicks = answers[currentQuestion.id] ?? [];
   const liveTraits = computeTraits(answers);
   const liveVibe = TRAITS.map((t) => ({ t, v: liveTraits[t.key] }))
     .filter(({ v }) => Math.abs(v) >= 0.8)
@@ -86,9 +89,9 @@ export const PetPersonalityQuiz: React.FC<PetPersonalityQuizProps> = ({
     .map(({ t, v }) => (v > 0 ? t.high : t.low));
   const fileSlug = displayName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
-  const advance = (current: Record<string, string>) => {
+  const advance = (current: PersonalityAnswers) => {
     window.clearTimeout(advanceTimer.current);
-    if (!current[currentQuestion.id]) return;
+    if (!current[currentQuestion.id]?.length) return;
     if (stepIdx < totalQuestions - 1) {
       setStepIdx(stepIdx + 1);
     } else {
@@ -103,17 +106,17 @@ export const PetPersonalityQuiz: React.FC<PetPersonalityQuizProps> = ({
     }
   };
 
-  const handleSelectOption = (optionId: string, viaPointer: boolean) => {
+  /** Toggle an answer. Up to MAX_PICKS per question; a further pick replaces the oldest one. */
+  const handleToggleOption = (optionId: string) => {
     if (!user) {
       onRequireAuth('signup', 'Sign up or log in to take the Personality Check.');
       return;
     }
-    const next = { ...answers, [currentQuestion.id]: optionId };
-    setAnswers(next);
-    if (viaPointer) {
-      window.clearTimeout(advanceTimer.current);
-      advanceTimer.current = window.setTimeout(() => advance(next), 260);
-    }
+    const picks = answers[currentQuestion.id] ?? [];
+    const nextPicks = picks.includes(optionId)
+      ? picks.filter((id) => id !== optionId)
+      : [...picks, optionId].slice(-MAX_PICKS);
+    setAnswers({ ...answers, [currentQuestion.id]: nextPicks });
   };
 
   const handleReset = () => {
@@ -123,7 +126,7 @@ export const PetPersonalityQuiz: React.FC<PetPersonalityQuizProps> = ({
     setShowResult(false);
     if (user?.savedPersonalityId) {
       // Clear active saved view locally for fresh run by setting a starter placeholder
-      setAnswers({ _retaking: 'true' });
+      setAnswers({ _retaking: ['true'] });
     }
   };
 
@@ -315,23 +318,26 @@ export const PetPersonalityQuiz: React.FC<PetPersonalityQuizProps> = ({
                   'Go with your gut. There are no wrong answers.'
                 )}
               </p>
+              <p className="quiz__picks" aria-live="polite">
+                Pick 1 or {MAX_PICKS} that sound like you
+                <span className="quiz__picks-count">
+                  {currentPicks.length}/{MAX_PICKS} picked
+                </span>
+              </p>
 
               <div className="choice-grid">
                 {currentQuestion.options.map((opt) => {
                   const Icon = opt.icon;
-                  const checked = answers[currentQuestion.id] === opt.id;
+                  const checked = currentPicks.includes(opt.id);
                   return (
                     <label key={opt.id} className={cx('choice-card', checked && 'is-checked')}>
                       <input
-                        type="radio"
+                        type="checkbox"
                         name={currentQuestion.id}
                         value={opt.id}
                         checked={checked}
                         className="sr-only"
-                        onChange={() => handleSelectOption(opt.id, false)}
-                        onClick={(e) => {
-                          if (e.detail > 0) handleSelectOption(opt.id, true);
-                        }}
+                        onChange={() => handleToggleOption(opt.id)}
                       />
                       <span className="choice-card__icon" aria-hidden>
                         <Icon size={22} />
@@ -350,7 +356,7 @@ export const PetPersonalityQuiz: React.FC<PetPersonalityQuizProps> = ({
 
             <div className="quiz__footer">
               <span className="quiz__note">Hi {displayName} · {ANIMAL_ARCHETYPES.length} possible animals</span>
-              <Button type="submit" size="lg" disabled={!answers[currentQuestion.id]}>
+              <Button type="submit" size="lg" disabled={!currentPicks.length}>
                 {stepIdx === totalQuestions - 1 ? 'See my animal' : 'Continue'} <ArrowRight size={16} aria-hidden />
               </Button>
             </div>

@@ -1,44 +1,60 @@
 import type { LucideIcon } from 'lucide-react';
+import { MORE_ARCHETYPES, MORE_ARCHETYPE_TRAITS } from './morePersonalities';
 import {
   AlarmClock,
   AlarmClockOff,
   Backpack,
   BatteryFull,
   BedDouble,
+  Bird,
   Brain,
   CalendarCheck,
   Car,
+  ClipboardList,
+  Clock,
   CloudRain,
   Coffee,
   Compass,
+  Cookie,
   Dices,
+  DoorOpen,
   Dumbbell,
+  Ear,
   Eye,
   EyeOff,
   Feather,
+  Flame,
   Flower,
   Footprints,
+  Gamepad2,
   Ghost,
   Gift,
   Hand,
+  Handshake,
   Heart,
   HeartHandshake,
   Hourglass,
+  Lamp,
   Laugh,
   Leaf,
   Link,
+  ListChecks,
   Megaphone,
   MessageCircle,
   MessagesSquare,
   Mic,
   Moon,
+  Mountain,
   Music,
   PartyPopper,
+  Plane,
   Repeat,
   Rocket,
   Search,
   Shield,
+  ShoppingBag,
   Shuffle,
+  Signpost,
   Smile,
   Sofa,
   Sparkles,
@@ -46,13 +62,16 @@ import {
   Square,
   Sun,
   Sunrise,
+  Sunset,
   Tornado,
   Trees,
+  Trophy,
   Tv,
   Users,
   UsersRound,
   Volume2,
   VolumeX,
+  Wind,
   Zap,
 } from 'lucide-react';
 
@@ -77,6 +96,14 @@ export interface PersonalityOption {
   /** How picking this answer nudges each trait. */
   traits: Partial<TraitVector>;
 }
+
+/** Selected option ids per question (up to MAX_PICKS each). A plain string is accepted for older saves. */
+export type PersonalityAnswers = Record<string, string[] | string>;
+
+/** How many answers a person may pick per question. */
+export const MAX_PICKS = 2;
+
+const pickedIds = (v: string[] | string | undefined): string[] => (Array.isArray(v) ? v : v ? [v] : []);
 
 export interface PersonalityQuestion {
   id: string;
@@ -110,6 +137,8 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
       { id: 'new_plans', label: 'Make new plans', icon: PartyPopper, traits: { social: 2, energy: 1 } },
       { id: 'night_hobby', label: 'Start a 2 AM hobby', icon: Moon, traits: { night: 2, social: -1 } },
       { id: 'voice_rant', label: 'Send a 3-min voice note', icon: Mic, traits: { voice: 2, social: 1 } },
+      { id: 'nap', label: 'Nap. Immediately.', icon: BedDouble, traits: { energy: -2, night: 1 } },
+      { id: 'solo_trip', label: 'Go somewhere new, solo', icon: Compass, traits: { bold: 2, social: -1 } },
     ],
   },
   {
@@ -120,6 +149,8 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
       { id: 'corner', label: 'In a quiet corner', icon: Eye, traits: { social: -2, voice: -1 } },
       { id: 'my_people', label: 'Glued to my 2 people', icon: Users, traits: { affection: 2, social: -1 } },
       { id: 'explore', label: 'Exploring the house', icon: Compass, traits: { bold: 2, energy: 1 } },
+      { id: 'dance', label: 'Owning the dance floor', icon: Music, traits: { energy: 2, social: 1, voice: 1 } },
+      { id: 'leave_early', label: 'Home by 10 PM', icon: DoorOpen, traits: { night: -2, social: -1 } },
     ],
   },
   {
@@ -130,6 +161,8 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
       { id: 'afternoon', label: 'Lazy afternoon', icon: Sun, traits: { energy: -2, night: -1 } },
       { id: 'late_night', label: 'Late night', icon: Moon, traits: { night: 2 } },
       { id: 'bursts', label: 'In random bursts', icon: Zap, traits: { routine: -2, energy: 1 } },
+      { id: 'evening', label: 'Golden hour', icon: Sunset, traits: { night: 1, social: 1 } },
+      { id: 'always', label: 'Always on', icon: BatteryFull, traits: { energy: 2, routine: 1 } },
     ],
   },
   {
@@ -140,6 +173,8 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
       { id: 'snooze', label: 'Snooze ×5', icon: BedDouble, traits: { night: 1, energy: -1 } },
       { id: 'what_alarm', label: 'What alarm?', icon: AlarmClockOff, traits: { routine: -2, night: 1 } },
       { id: 'leap', label: 'Leap up, ready to go', icon: Rocket, traits: { energy: 2, night: -1 } },
+      { id: 'backup', label: 'Set 3 backup alarms', icon: ListChecks, traits: { routine: 2, bold: -1 } },
+      { id: 'bedtime', label: 'I’m just going to bed', icon: Moon, traits: { night: 2, routine: -1 } },
     ],
   },
   {
@@ -150,6 +185,8 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
       { id: 'once', label: 'Fine, just one', icon: Smile, traits: { routine: 1, affection: 1 } },
       { id: 'hands_off', label: 'Hands off!', icon: Hand, traits: { affection: -2, bold: 1 } },
       { id: 'besties', label: 'Besties only', icon: UsersRound, traits: { social: -2, affection: 1 } },
+      { id: 'trade', label: 'Trade for your nuggets', icon: Handshake, traits: { social: 1, bold: 1 } },
+      { id: 'order_more', label: 'Order extra for everyone', icon: ShoppingBag, traits: { affection: 2, voice: 1 } },
     ],
   },
   {
@@ -160,6 +197,8 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
       { id: 'cozy', label: 'Blanket fort', icon: BedDouble, traits: { energy: -1, affection: 1 } },
       { id: 'chaos', label: 'Organised chaos', icon: Shuffle, traits: { routine: -2 } },
       { id: 'packing', label: 'Half-packed bag', icon: Backpack, traits: { bold: 2, routine: -1 } },
+      { id: 'plants', label: 'Plant jungle', icon: Leaf, traits: { routine: 1, energy: -1, affection: 1 } },
+      { id: 'cave', label: 'Dark cave, fairy lights', icon: Lamp, traits: { night: 2, social: -1 } },
     ],
   },
   {
@@ -170,6 +209,8 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
       { id: 'voice', label: 'Voice notes only', icon: Mic, traits: { voice: 2 } },
       { id: 'later', label: 'Reply in 3 days', icon: Hourglass, traits: { social: -2, energy: -1 } },
       { id: 'short', label: '“k.”', icon: MessagesSquare, traits: { voice: -2, routine: 1 } },
+      { id: 'memes', label: 'Memes & reels only', icon: Laugh, traits: { social: 1, voice: 1, routine: -1 } },
+      { id: 'seen', label: 'Left on seen (sorry)', icon: Eye, traits: { affection: -2, social: -1 } },
     ],
   },
   {
@@ -180,6 +221,8 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
       { id: 'disappear', label: 'Vanish for a day', icon: EyeOff, traits: { social: -2, bold: -1 } },
       { id: 'work_off', label: 'Work it off', icon: Dumbbell, traits: { energy: 2, routine: 1 } },
       { id: 'slow', label: 'Slow right down', icon: Leaf, traits: { energy: -2, routine: 1 } },
+      { id: 'snack', label: 'Stress snacks', icon: Cookie, traits: { energy: -1, affection: 1 } },
+      { id: 'rant', label: 'Rant to a friend', icon: MessageCircle, traits: { voice: 2, social: 1 } },
     ],
   },
   {
@@ -190,6 +233,8 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
       { id: 'silent', label: 'Total silence', icon: VolumeX, traits: { voice: -2 } },
       { id: 'humming', label: 'Me, singing alone', icon: Music, traits: { voice: 1, social: -1 } },
       { id: 'depends', label: 'Depends on the hour', icon: Moon, traits: { night: 1, routine: -1 } },
+      { id: 'tv', label: 'TV always on', icon: Tv, traits: { energy: -1, voice: 1 } },
+      { id: 'birds', label: 'Birds & rain sounds', icon: Bird, traits: { night: -1, voice: -1, energy: -1 } },
     ],
   },
   {
@@ -200,6 +245,8 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
       { id: 'rainy', label: 'Blanket & rain', icon: CloudRain, traits: { energy: -2, affection: 1 } },
       { id: 'gossip', label: 'Friends & gossip', icon: Laugh, traits: { social: 2, voice: 1 } },
       { id: 'garden', label: 'Sunny garden & snacks', icon: Sprout, traits: { night: -2, energy: -1 } },
+      { id: 'trek', label: 'Sunrise trek', icon: Mountain, traits: { night: -2, energy: 2, bold: 1 } },
+      { id: 'gaming', label: 'All-night gaming', icon: Gamepad2, traits: { night: 2, social: -1 } },
     ],
   },
   {
@@ -210,6 +257,8 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
       { id: 'calm', label: 'The calm one', icon: Feather, traits: { energy: -1, voice: -1, routine: 1 } },
       { id: 'funny', label: 'The chaos goblin', icon: Tornado, traits: { routine: -2, voice: 1 } },
       { id: 'protector', label: 'The protector', icon: Shield, traits: { bold: 1, routine: 1, affection: 1 } },
+      { id: 'planner', label: 'The planner', icon: ClipboardList, traits: { routine: 2 } },
+      { id: 'listener', label: 'The therapist friend', icon: Ear, traits: { affection: 2, voice: -1 } },
     ],
   },
   {
@@ -220,6 +269,8 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
       { id: 'sofa', label: 'Find the comfiest seat', icon: Sofa, traits: { energy: -2 } },
       { id: 'stick', label: 'Stick close to my person', icon: Link, traits: { affection: 2, bold: -1 } },
       { id: 'watch', label: 'Watch from a distance', icon: Eye, traits: { bold: -2, social: -1 } },
+      { id: 'chat', label: 'Chat up a stranger', icon: MessageCircle, traits: { social: 2, voice: 1 } },
+      { id: 'exits', label: 'Map out the exits', icon: Signpost, traits: { bold: -1, routine: 1 } },
     ],
   },
   {
@@ -230,6 +281,8 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
       { id: 'surprise', label: 'Boring. Surprise me!', icon: Gift, traits: { routine: -2, bold: 1 } },
       { id: 'both', label: 'Fine, on weekdays', icon: Repeat, traits: { routine: 1, social: 1 } },
       { id: 'mood', label: 'Decided by my mood', icon: Dices, traits: { routine: -1, voice: 1 } },
+      { id: 'midnight', label: 'Midnight is my routine', icon: Moon, traits: { night: 2, routine: 1 } },
+      { id: 'none', label: 'What’s a routine?', icon: Wind, traits: { routine: -2, energy: 1 } },
     ],
   },
   {
@@ -240,6 +293,8 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
       { id: 'walks', label: 'Long walks', icon: Trees, traits: { energy: 1, social: 1 } },
       { id: 'stretch', label: 'Gentle stretching', icon: Flower, traits: { energy: -1, routine: 1 } },
       { id: 'couch', label: 'The couch is cardio', icon: Tv, traits: { energy: -2 } },
+      { id: 'room_dance', label: 'Dancing in my room', icon: Music, traits: { energy: 1, voice: 1, social: -1 } },
+      { id: 'team', label: 'Team sports', icon: Trophy, traits: { social: 2, bold: 1 } },
     ],
   },
   {
@@ -250,6 +305,8 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
       { id: 'mysterious', label: 'Mysterious', icon: Moon, traits: { night: 1, social: -1, voice: -1 } },
       { id: 'chaotic', label: 'Chaotic', icon: Tornado, traits: { routine: -2, energy: 1 } },
       { id: 'chill', label: 'Chill', icon: Coffee, traits: { energy: -1, routine: 1 } },
+      { id: 'cozy', label: 'Cosy', icon: Heart, traits: { affection: 2, energy: -1 } },
+      { id: 'fearless', label: 'Fearless', icon: Flame, traits: { bold: 2, voice: 1 } },
     ],
   },
   {
@@ -260,11 +317,13 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
       { id: 'invisible', label: 'Invisibility', icon: Ghost, traits: { social: -2, bold: -1 } },
       { id: 'mind_reading', label: 'Read minds', icon: Brain, traits: { affection: 1, voice: -1 } },
       { id: 'talk', label: 'Talk to anyone', icon: MessagesSquare, traits: { voice: 2, social: 1 } },
+      { id: 'teleport', label: 'Teleport anywhere', icon: Plane, traits: { bold: 2, routine: -1 } },
+      { id: 'pause', label: 'Pause time for naps', icon: Clock, traits: { energy: -2, night: 1 } },
     ],
   },
 ];
 
-export const ANIMAL_ARCHETYPES: AnimalArchetype[] = [
+const BASE_ARCHETYPES: AnimalArchetype[] = [
   {
     id: 'golden-retriever',
     animalName: 'Golden Retriever',
@@ -807,6 +866,9 @@ export const ANIMAL_ARCHETYPES: AnimalArchetype[] = [
   },
 ];
 
+/** All 100 animal personalities: one for every pet profile on the site. */
+export const ANIMAL_ARCHETYPES: AnimalArchetype[] = [...BASE_ARCHETYPES, ...MORE_ARCHETYPES];
+
 /** Trait profile of each animal personality (-2 … +2). */
 const T = (energy: number, social: number, affection: number, routine: number, night: number, bold: number, voice: number): TraitVector => ({
   energy,
@@ -818,7 +880,7 @@ const T = (energy: number, social: number, affection: number, routine: number, n
   voice,
 });
 
-export const ARCHETYPE_TRAITS: Record<string, TraitVector> = {
+const BASE_TRAITS: Record<string, TraitVector> = {
   'golden-retriever': T(1, 2, 2, 0, -1, 0, 1),
   'indie-dog': T(1, 0, 1, 0, 0, 2, 0),
   'companion-small-dog': T(0, 1, 2, 1, -1, -1, 0),
@@ -857,10 +919,12 @@ export const ARCHETYPE_TRAITS: Record<string, TraitVector> = {
   'neon-tetra': T(0, 2, 0, 1, 0, -1, -2),
 };
 
+export const ARCHETYPE_TRAITS: Record<string, TraitVector> = { ...BASE_TRAITS, ...MORE_ARCHETYPE_TRAITS };
+
 const TRAIT_KEYS = TRAITS.map((t) => t.key);
 
 /** The user's trait profile from their answers, scaled to -2 … +2 per trait. */
-export function computeTraits(selectedOptions: Record<string, string>): TraitVector {
+export function computeTraits(selectedOptions: PersonalityAnswers): TraitVector {
   const sum = {} as TraitVector;
   const reach = {} as TraitVector;
   TRAIT_KEYS.forEach((k) => {
@@ -868,14 +932,18 @@ export function computeTraits(selectedOptions: Record<string, string>): TraitVec
     reach[k] = 0;
   });
   PERSONALITY_QUESTIONS.forEach((q) => {
-    const opt = q.options.find((o) => o.id === selectedOptions[q.id]);
-    if (!opt) return;
+    const ids = pickedIds(selectedOptions[q.id]);
+    const picked = q.options.filter((o) => ids.includes(o.id));
+    if (!picked.length) return;
     // How far this question could have pushed each trait.
     TRAIT_KEYS.forEach((k) => {
       reach[k] += Math.max(0, ...q.options.map((o) => Math.abs(o.traits[k] ?? 0)));
     });
-    Object.entries(opt.traits).forEach(([k, v]) => {
-      sum[k as TraitKey] += v ?? 0;
+    // Two picks share the question's weight, so picking two never counts double.
+    picked.forEach((opt) => {
+      Object.entries(opt.traits).forEach(([k, v]) => {
+        sum[k as TraitKey] += (v ?? 0) / picked.length;
+      });
     });
   });
   const out = {} as TraitVector;
@@ -899,6 +967,32 @@ function similarity(a: TraitVector, b: TraitVector): number {
 /** similarity 1 → 99%, 0.8 → 89%, 0.5 → 74%. */
 const toPercent = (sim: number) => Math.round(Math.max(40, Math.min(99, 50 + sim * 49)));
 
+/**
+ * The trait profile of an "average" set of answers (every answer equally likely).
+ * Matching compares how you differ from average, so animals near the middle don't win by default.
+ */
+const AVERAGE_TRAITS: TraitVector = (() => {
+  const avg = {} as TraitVector;
+  TRAIT_KEYS.forEach((k) => {
+    let sum = 0;
+    let reach = 0;
+    PERSONALITY_QUESTIONS.forEach((q) => {
+      sum += q.options.reduce((acc, o) => acc + (o.traits[k] ?? 0), 0) / q.options.length;
+      reach += Math.max(0, ...q.options.map((o) => Math.abs(o.traits[k] ?? 0)));
+    });
+    avg[k] = reach ? (sum / reach) * 2 * 1.6 : 0;
+  });
+  return avg;
+})();
+
+const centred = (v: TraitVector): TraitVector => {
+  const out = {} as TraitVector;
+  TRAIT_KEYS.forEach((k) => {
+    out[k] = v[k] - AVERAGE_TRAITS[k];
+  });
+  return out;
+};
+
 export interface PersonalityResult {
   match: AnimalArchetype;
   matchPercent: number;
@@ -909,11 +1003,11 @@ export interface PersonalityResult {
   sharedTraits: string[];
 }
 
-export function evaluatePersonality(selectedOptions: Record<string, string>): PersonalityResult {
+export function evaluatePersonality(selectedOptions: PersonalityAnswers): PersonalityResult {
   const userTraits = computeTraits(selectedOptions);
   const ranked = ANIMAL_ARCHETYPES.map((a) => ({
     archetype: a,
-    sim: similarity(userTraits, ARCHETYPE_TRAITS[a.id] ?? T(0, 0, 0, 0, 0, 0, 0)),
+    sim: similarity(centred(userTraits), ARCHETYPE_TRAITS[a.id] ?? T(0, 0, 0, 0, 0, 0, 0)),
   })).sort((x, y) => y.sim - x.sim);
 
   const best = ranked[0];
