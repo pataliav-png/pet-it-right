@@ -111,6 +111,7 @@ export const picksFor = (q: PersonalityQuestion) => q.maxPicks ?? MAX_PICKS;
 
 /** "Pick one" / "Pick up to 2" / "Pick all that fit (up to 3)". */
 export const pickHint = (q: PersonalityQuestion) => {
+  if (q.scale) return 'Pick the one closest to you';
   const n = picksFor(q);
   return n === 1 ? 'Pick one' : n >= 3 ? `Pick all that fit (up to ${n})` : `Pick up to ${n}`;
 };
@@ -123,6 +124,8 @@ export interface PersonalityQuestion {
   options: PersonalityOption[];
   /** How many answers may be picked: 1 for either/or questions, 2–3 where several can be true. */
   maxPicks?: number;
+  /** Set on the seven direct "where are you on this scale" questions: the trait it measures. */
+  scale?: TraitKey;
 }
 
 export interface AnimalArchetype {
@@ -141,11 +144,50 @@ export interface AnimalArchetype {
   linkedPetId: string;
 }
 
+/** Builds a pick-one question whose five answers run from one end of a trait to the other. */
+const scaleQ = (
+  trait: TraitKey,
+  prompt: string,
+  steps: Array<[string, LucideIcon]>,
+): PersonalityQuestion => ({
+  id: `scale_${trait}`,
+  scale: trait,
+  maxPicks: 1,
+  prompt,
+  options: steps.map(([label, icon], i) => ({ id: `${trait}_${i}`, label, icon, traits: { [trait]: i - 2 } })),
+});
+
+/** One direct question per trait: every run asks all seven, so each dot on your chart is measured, not guessed. */
+const SCALE_QUESTIONS: PersonalityQuestion[] = [
+  scaleQ('energy', 'A free Saturday. Your energy is…', [
+    ['Couch, all day', Sofa], ['A slow walk at most', Footprints], ['A bit of both', Shuffle], ['Out and about', Compass], ['Non-stop till night', Zap],
+  ]),
+  scaleQ('social', 'After a long week, you recharge…', [
+    ['Completely alone', Lamp], ['With one person', Heart], ['Depends on the week', Shuffle], ['With a few friends', Users], ['With a big crowd', PartyPopper],
+  ]),
+  scaleQ('affection', 'Hugs and cuddles are…', [
+    ['Please don’t', Hand], ['Only for my closest', Handshake], ['Nice sometimes', Smile], ['Pretty great', Heart], ['My love language', HeartHandshake],
+  ]),
+  scaleQ('routine', 'Your days are usually…', [
+    ['Totally unplanned', Dices], ['Loosely planned', Signpost], ['Half and half', Shuffle], ['Mostly planned', ListChecks], ['Same routine, every day', CalendarCheck],
+  ]),
+  scaleQ('night', 'Left to yourself, you’d fall asleep at…', [
+    ['Before 10 PM', Sunrise], ['10 – 11 PM', Sunset], ['Around midnight', Clock], ['1 – 2 AM', Moon], ['After 3 AM', Ghost],
+  ]),
+  scaleQ('bold', 'Something new and a bit risky comes up. You…', [
+    ['Hard pass', Shield], ['Think about it for weeks', Brain], ['Maybe, with a plan', ClipboardList], ['Probably say yes', Mountain], ['Yes before they finish', Rocket],
+  ]),
+  scaleQ('voice', 'In a group, how much of the talking is you?', [
+    ['Almost none', VolumeX], ['A little', Ear], ['My fair share', MessageCircle], ['Quite a lot', MessagesSquare], ['Most of it, loudly', Megaphone],
+  ]),
+];
+
 /**
  * The question pool. Each run asks QUIZ_LENGTH of them, chosen one at a time by
  * pickNextQuestion() so the quiz adapts to your answers.
  */
 export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
+  ...SCALE_QUESTIONS,
   {
     id: 'cancelled',
     maxPicks: 2,
@@ -1112,75 +1154,58 @@ export const ARCHETYPE_TRAITS: Record<string, TraitVector> = { ...BASE_TRAITS, .
 
 const TRAIT_KEYS = TRAITS.map((t) => t.key);
 
-/** The user's trait profile from their answers, scaled to -2 … +2 per trait. */
-export function computeTraits(selectedOptions: PersonalityAnswers): TraitVector {
+/** Your score on each trait and how much evidence backs it. */
+export function traitEvidence(selectedOptions: PersonalityAnswers): { value: TraitVector; weight: TraitVector } {
   const sum = {} as TraitVector;
-  const reach = {} as TraitVector;
+  const weight = {} as TraitVector;
   TRAIT_KEYS.forEach((k) => {
     sum[k] = 0;
-    reach[k] = 0;
+    weight[k] = 0;
   });
   PERSONALITY_QUESTIONS.forEach((q) => {
     const ids = pickedIds(selectedOptions[q.id]);
     const picked = q.options.filter((o) => ids.includes(o.id));
     if (!picked.length) return;
-    // How far this question could have pushed each trait.
-    TRAIT_KEYS.forEach((k) => {
-      reach[k] += Math.max(0, ...q.options.map((o) => Math.abs(o.traits[k] ?? 0)));
-    });
-    // Two picks share the question's weight, so picking two never counts double.
+    // A direct scale answer counts double; a scenario answer only says something
+    // about the traits it names. Traits an answer doesn't mention are left alone,
+    // so they aren't dragged toward the middle.
+    const w = (q.scale ? 2 : 1) / picked.length;
     picked.forEach((opt) => {
       Object.entries(opt.traits).forEach(([k, v]) => {
-        sum[k as TraitKey] += (v ?? 0) / picked.length;
+        sum[k as TraitKey] += (v ?? 0) * w;
+        weight[k as TraitKey] += w;
       });
     });
   });
-  const out = {} as TraitVector;
+  const value = {} as TraitVector;
   TRAIT_KEYS.forEach((k) => {
-    out[k] = reach[k] ? Math.max(-2, Math.min(2, (sum[k] / reach[k]) * 2 * 1.6)) : 0;
+    value[k] = weight[k] ? Math.max(-2, Math.min(2, sum[k] / (weight[k] + 0.2))) : 0;
   });
-  return out;
+  return { value, weight };
 }
 
-function dot(a: TraitVector, b: TraitVector): number {
-  return TRAIT_KEYS.reduce((acc, k) => acc + a[k] * b[k], 0);
+/** The user's trait profile from their answers, on the same -2 … +2 scale as the animals. */
+export function computeTraits(selectedOptions: PersonalityAnswers): TraitVector {
+  return traitEvidence(selectedOptions).value;
 }
-
-/** Cosine similarity: how closely your trait "shape" matches the animal's (-1 … 1). */
-function similarity(a: TraitVector, b: TraitVector): number {
-  const na = Math.sqrt(dot(a, a));
-  const nb = Math.sqrt(dot(b, b));
-  return na && nb ? dot(a, b) / (na * nb) : 0;
-}
-
-/** similarity 1 → 99%, 0.8 → 89%, 0.5 → 74%. */
-const toPercent = (sim: number) => Math.round(Math.max(40, Math.min(99, 50 + sim * 49)));
 
 /**
- * The trait profile of an "average" set of answers (every answer equally likely).
- * Matching compares how you differ from average, so animals near the middle don't win by default.
+ * How far apart you and an animal sit, averaged over the seven traits (0 = identical, 4 = opposite).
+ * Traits backed by more of your answers count more.
  */
-const AVERAGE_TRAITS: TraitVector = (() => {
-  const avg = {} as TraitVector;
+function gap(you: TraitVector, weight: TraitVector, animal: TraitVector): number {
+  let total = 0;
+  let wsum = 0;
   TRAIT_KEYS.forEach((k) => {
-    let sum = 0;
-    let reach = 0;
-    PERSONALITY_QUESTIONS.forEach((q) => {
-      sum += q.options.reduce((acc, o) => acc + (o.traits[k] ?? 0), 0) / q.options.length;
-      reach += Math.max(0, ...q.options.map((o) => Math.abs(o.traits[k] ?? 0)));
-    });
-    avg[k] = reach ? (sum / reach) * 2 * 1.6 : 0;
+    const c = weight[k] / (weight[k] + 1);
+    total += c * (you[k] - animal[k]) ** 2;
+    wsum += c;
   });
-  return avg;
-})();
+  return wsum ? Math.sqrt(total / wsum) : 4;
+}
 
-const centred = (v: TraitVector): TraitVector => {
-  const out = {} as TraitVector;
-  TRAIT_KEYS.forEach((k) => {
-    out[k] = v[k] - AVERAGE_TRAITS[k];
-  });
-  return out;
-};
+/** Gap 0 → 99%, 0.5 → 90%, 1 → 80%, 1.5 → 70%. */
+const toPercent = (g: number) => Math.round(Math.max(35, Math.min(99, 100 - g * 20)));
 
 export interface PersonalityResult {
   match: AnimalArchetype;
@@ -1193,25 +1218,25 @@ export interface PersonalityResult {
 }
 
 export function evaluatePersonality(selectedOptions: PersonalityAnswers): PersonalityResult {
-  const userTraits = computeTraits(selectedOptions);
+  const { value: userTraits, weight } = traitEvidence(selectedOptions);
   const ranked = ANIMAL_ARCHETYPES.map((a) => ({
     archetype: a,
-    sim: similarity(centred(userTraits), ARCHETYPE_TRAITS[a.id] ?? T(0, 0, 0, 0, 0, 0, 0)),
-  })).sort((x, y) => y.sim - x.sim);
+    g: gap(userTraits, weight, ARCHETYPE_TRAITS[a.id] ?? T(0, 0, 0, 0, 0, 0, 0)),
+  })).sort((x, y) => x.g - y.g);
 
   const best = ranked[0];
   const animal = ARCHETYPE_TRAITS[best.archetype.id];
   const sharedTraits = TRAITS.map((t) => ({ t, u: userTraits[t.key], a: animal[t.key] }))
     .filter(({ u, a }) => Math.abs(a) >= 1 && Math.sign(u) === Math.sign(a) && Math.abs(u) >= 0.5)
-    .sort((x, y) => Math.abs(y.a) + Math.abs(y.u) - (Math.abs(x.a) + Math.abs(x.u)))
+    .sort((x, y) => Math.abs(x.u - x.a) - Math.abs(y.u - y.a))
     .slice(0, 3)
     .map(({ t, a }) => (a > 0 ? t.high : t.low));
 
   return {
     match: best.archetype,
-    matchPercent: toPercent(best.sim),
+    matchPercent: toPercent(best.g),
     runnerUp: ranked[1].archetype,
-    top: ranked.slice(0, 3).map((r) => ({ archetype: r.archetype, percent: toPercent(r.sim) })),
+    top: ranked.slice(0, 3).map((r) => ({ archetype: r.archetype, percent: toPercent(r.g) })),
     userTraits,
     sharedTraits,
   };
@@ -1228,20 +1253,25 @@ export function seededRandom(seed: number) {
 
 /**
  * Choose the next question for this person.
- * Prefers questions that measure traits we know least about so far, and traits where
- * their two closest animals disagree, so every answer sharpens the result.
- * A little randomness keeps retakes fresh.
+ * Every run asks all seven direct scale questions (one per trait), mixed in among
+ * scenario questions. Scenarios are chosen to test the traits where your two closest
+ * animals differ most, so each answer separates them. A little randomness keeps retakes fresh.
  */
 export function pickNextQuestion(answers: PersonalityAnswers, askedIds: string[], rand: () => number): PersonalityQuestion | undefined {
   const pool = PERSONALITY_QUESTIONS.filter((q) => !askedIds.includes(q.id));
   if (!pool.length) return undefined;
+  const { weight } = traitEvidence(answers);
 
-  const evidence = {} as TraitVector;
-  TRAIT_KEYS.forEach((k) => (evidence[k] = 0));
-  PERSONALITY_QUESTIONS.forEach((q) => {
-    if (!pickedIds(answers[q.id]).length) return;
-    TRAIT_KEYS.forEach((k) => (evidence[k] += Math.max(0, ...q.options.map((o) => Math.abs(o.traits[k] ?? 0))) / 2));
-  });
+  const scalesLeft = pool.filter((q) => q.scale);
+  const slotsLeft = Math.max(1, QUIZ_LENGTH - askedIds.length);
+  const lastWasScale = PERSONALITY_QUESTIONS.find((q) => q.id === askedIds[askedIds.length - 1])?.scale;
+  const mustAsk = scalesLeft.length >= slotsLeft;
+  if (scalesLeft.length && askedIds.length > 0 && (mustAsk || (!lastWasScale && rand() < (scalesLeft.length / slotsLeft) * 1.6))) {
+    // The trait we know least about goes first.
+    const least = Math.min(...scalesLeft.map((q) => weight[q.scale!]));
+    const options = scalesLeft.filter((q) => weight[q.scale!] - least < 0.5);
+    return options[Math.floor(rand() * options.length)];
+  }
 
   const answered = Object.values(answers).some((v) => pickedIds(v).length);
   let split = {} as TraitVector;
@@ -1250,23 +1280,25 @@ export function pickNextQuestion(answers: PersonalityAnswers, askedIds: string[]
     const r = evaluatePersonality(answers);
     const a = ARCHETYPE_TRAITS[r.top[0].archetype.id];
     const b = ARCHETYPE_TRAITS[r.top[1].archetype.id];
-    if (a && b) split = Object.fromEntries(TRAIT_KEYS.map((k) => [k, Math.abs(a[k] - b[k]) / 4])) as TraitVector;
+    const c = ARCHETYPE_TRAITS[r.top[2].archetype.id];
+    if (a && b && c) split = Object.fromEntries(TRAIT_KEYS.map((k) => [k, (Math.abs(a[k] - b[k]) + Math.abs(a[k] - c[k])) / 8])) as TraitVector;
   }
 
-  // Score every unasked question, then draw one of the most useful few (weighted by usefulness),
-  // so each run asks a different, still informative, mix of questions.
-  const scored = pool
+  const scenarios = pool.filter((q) => !q.scale);
+  if (!scenarios.length) return pool[0];
+  const scored = scenarios
     .map((q) => ({
       q,
       usefulness: TRAIT_KEYS.reduce((acc, k) => {
-        const vals = q.options.map((o) => o.traits[k] ?? 0);
-        const spread = Math.max(...vals) - Math.min(...vals);
-        return acc + spread * (1 / (1 + evidence[k]) + 0.5 * split[k]);
+        const vals = q.options.map((o) => o.traits[k]).filter((v): v is number => v !== undefined);
+        if (!vals.length) return acc;
+        const spread = Math.max(...vals, 0) - Math.min(...vals, 0);
+        return acc + spread * (1 / (1 + weight[k]) + split[k]);
       }, 0),
     }))
     .sort((x, y) => y.usefulness - x.usefulness)
-    .slice(0, 9);
-  const weights = scored.map((s) => s.usefulness ** 1.5);
+    .slice(0, 6);
+  const weights = scored.map((s) => s.usefulness ** 2);
   let roll = rand() * weights.reduce((a, w) => a + w, 0);
   for (let i = 0; i < scored.length; i++) {
     roll -= weights[i];

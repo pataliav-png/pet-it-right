@@ -336,7 +336,7 @@ export const PetPersonalityQuiz: React.FC<PetPersonalityQuizProps> = ({
                 )}
               </p>
 
-              <div className="choice-grid">
+              <div className={cx('choice-grid', currentQuestion.scale && 'choice-grid--scale')}>
                 {currentQuestion.options.map((opt) => {
                   const Icon = opt.icon;
                   const checked = currentPicks.includes(opt.id);
