@@ -330,7 +330,7 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
   },
   {
     id: 'vibe',
-    maxPicks: 2,
+    maxPicks: 1,
     prompt: 'Your vibe in one word?',
     options: [
       { id: 'sunshine', label: 'Sunshine', icon: Sun, traits: { social: 1, affection: 1, night: -1 } },
