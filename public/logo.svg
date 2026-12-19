@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 110" fill="none">
+  <g transform="translate(8, 10) scale(1.38)">
+    <!-- Gold arch -->
+    <path
+      d="M10 30C10 16 20 8 33 9.5C41 10.5 46.5 15 49.5 21"
+      stroke="#C38D3B"
+      stroke-width="2.6"
+      stroke-linecap="round"
+    />
+    <!-- Dog profile -->
+    <path
+      d="M17 50C17 40.5 19.5 33.5 24 28.5C25.5 24.5 27 19.5 31 18C35.5 16.5 40.5 18 43 21.5L49.5 24C51 24.6 51 27 49.2 28L44 30C42.5 32 40.5 33.5 38.5 34"
+      stroke="#1D3B2F"
+      stroke-width="2.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <!-- Dog ear -->
+    <path
+      d="M31 22C28.5 24 27.5 28.5 29.5 31C31 32.5 33.5 30.5 33.5 27"
+      stroke="#1D3B2F"
+      stroke-width="2.3"
+      stroke-linecap="round"
+    />
+    <!-- Cat profile nested inside -->
+    <path
+      d="M27.5 50C27.5 44.5 29.5 41 31.5 39L30 33L34.5 36.2C36 35.8 37.8 35.8 39 36.2L43.5 33L42 39C44 41.2 45 45 45 50"
+      fill="#FAF8F4"
+      stroke="#1D3B2F"
+      stroke-width="2.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <!-- Gold heart -->
+    <path
+      d="M50 37.5C50 35.8 52.3 35.3 53.2 36.8C54.1 35.3 56.4 35.8 56.4 37.5C56.4 39.8 53.2 41.8 53.2 41.8C53.2 41.8 50 39.8 50 37.5Z"
+      fill="#C38D3B"
+    />
+  </g>
+  <text x="108" y="66" font-family="Georgia, serif" font-size="38" font-weight="700" fill="#1D3B2F">
+    Pet <tspan fill="#C38D3B">it</tspan> Right
+  </text>
+</svg>

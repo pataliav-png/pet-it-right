@@ -1,0 +1,244 @@
+/* ==========================================================================
+   Pet It Right — Design Tokens
+   Single source of truth for color, type, spacing, radius, elevation, motion.
+   Components must use these variables; never hardcode hex values in TSX.
+   ========================================================================== */
+
+:root {
+  /* ---- Palette: "Navy & Sky" (two colours: deep navy + sky blue, on white and light grey) ------------------------------- */
+  --brand-50: #eef5fd;
+  --brand-100: #dbe9fb;
+  --brand-200: #b6d3f6;
+  --brand-300: #85b5ef;
+  --brand-500: #2f7de1; /* sky blue */
+  --brand-600: #1f6fd6; /* brand primary (AA with white) */
+  --brand-700: #1858ab;
+  --brand-800: #16478a;
+  --brand-900: #0f1b2d;
+
+  --pink-50: #fff1f2;
+  --pink-100: #ffe4e6;
+  --pink-300: #fda4af;
+  --pink-500: #f43f5e;
+  --pink-600: #e11d48; /* accent (AA with white) */
+  --pink-700: #be123c;
+
+  --orange-50: #fff7ed;
+  --orange-100: #ffedd5;
+  --orange-400: #fb923c;
+  --orange-500: #f97316;
+  --orange-700: #c2410c;
+
+  --yellow-50: #fffbeb;
+  --yellow-100: #fef3c7;
+  --yellow-300: #fcd34d;
+  --yellow-400: #fbbf24;
+  --yellow-700: #b45309;
+
+  --teal-50: #f0fdfa;
+  --teal-100: #ccfbf1;
+  --teal-400: #2dd4bf;
+  --teal-500: #14b8a6;
+  --teal-700: #0f766e;
+
+  --sky-50: #f0f9ff;
+  --sky-100: #e0f2fe;
+  --sky-400: #38bdf8;
+  --sky-500: #0ea5e9;
+  --sky-700: #0369a1;
+
+  --lime-100: #dcfce7;
+  --lime-400: #4ade80;
+  --lime-700: #15803d;
+
+  --red-50: #fef2f2;
+  --red-200: #fecaca;
+  --red-500: #ef4444;
+  --red-700: #b91c1c;
+  --red-800: #991b1b;
+
+  --ink-0: #ffffff;
+  --ink-25: #fcfdfe;
+  --ink-50: #f8fafc; /* warm canvas */
+  --ink-100: #f1f5f9;
+  --ink-200: #e2e8f0;
+  --ink-300: #cbd5e1;
+  --ink-500: #64748b; /* AA on white & canvas */
+  --ink-700: #334155;
+  --ink-900: #0f172a;
+
+  /* ---- Semantic color ------------------------------------------------ */
+  --color-canvas: #f5f7fa;
+  --color-surface: var(--ink-0);
+  --color-surface-raised: var(--ink-0);
+  --color-surface-muted: var(--ink-100);
+  --color-surface-sunken: var(--ink-25);
+  --color-surface-inverse: var(--ink-900);
+
+  --color-text: var(--ink-900);
+  --color-text-secondary: var(--ink-700);
+  --color-text-muted: var(--ink-500);
+  --color-text-inverse: var(--ink-0);
+
+  --color-border: var(--ink-200);
+  --color-border-strong: var(--ink-300);
+
+  --color-brand: var(--brand-600);
+  --color-brand-hover: var(--brand-700);
+  --color-brand-soft: var(--brand-100);
+  --color-brand-subtle: var(--brand-50);
+  --color-brand-border: var(--brand-200);
+
+  --color-accent: var(--brand-700);
+  --color-accent-hover: var(--brand-800);
+  --color-sun: var(--yellow-400);
+
+  --color-success: var(--brand-600);
+  --color-success-bg: var(--brand-50);
+  --color-success-border: var(--brand-100);
+
+  --color-warning: var(--yellow-700);
+  --color-warning-icon: var(--yellow-400);
+  --color-warning-bg: var(--yellow-50);
+  --color-warning-border: var(--yellow-100);
+
+  --color-danger: var(--red-700);
+  --color-danger-strong: var(--red-800);
+  --color-danger-icon: var(--red-500);
+  --color-danger-bg: var(--red-50);
+  --color-danger-border: var(--red-200);
+
+  --color-highlight: var(--orange-500);
+
+  /* Premium surfaces */
+  --color-deep: #0f1b2d;          /* deep navy for dark sections + selected states */
+  --color-deep-2: #1a2a42;
+  --color-coral: var(--brand-600);         /* highlight accent = sky blue */
+  --color-coral-soft: var(--brand-50);
+  --color-mint: var(--color-sand);      /* decorative pastels collapse to warm sand */
+  --color-sand: #edf3fb;
+  --color-sky-soft: #f7f9fd;
+  --gradient-deep: radial-gradient(120% 120% at 100% 0%, #1f3a63 0%, #13233a 45%, #0b1422 100%);
+  --gradient-hero: radial-gradient(60% 80% at 15% 10%, #e1edfc 0%, transparent 60%),
+    radial-gradient(50% 70% at 90% 20%, #eef3fa 0%, transparent 60%),
+    radial-gradient(60% 60% at 60% 100%, #e8f0fb 0%, transparent 65%), #fbfcfe;
+  --shadow-float: 0 10px 30px -8px rgba(28, 25, 23, 0.22), 0 2px 6px rgba(28, 25, 23, 0.06);
+
+  --color-overlay: rgba(15, 23, 42, 0.5);
+  --color-focus: var(--brand-500);
+
+  --gradient-brand: linear-gradient(180deg, var(--brand-500) 0%, var(--brand-600) 100%);
+  --gradient-pop: linear-gradient(90deg, var(--brand-600) 0%, var(--sky-500) 100%);
+  --gradient-soft: linear-gradient(135deg, var(--brand-50) 0%, var(--sky-50) 55%, var(--brand-50) 100%);
+
+  /* Species colors */
+  --species-dog: var(--brand-500);
+  --species-dog-bg: var(--color-sand);
+  --species-cat: var(--brand-500);
+  --species-cat-bg: var(--color-sand);
+  --species-bird: var(--brand-500);
+  --species-bird-bg: var(--color-sand);
+  --species-small: var(--brand-500);
+  --species-small-bg: var(--color-sand);
+  --species-aquatic: var(--brand-500);
+  --species-aquatic-bg: var(--color-sand);
+  --species-exotic: var(--brand-500);
+  --species-exotic-bg: var(--color-sand);
+
+  /* ---- Typography ---------------------------------------------------- */
+  --font-serif: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --text-2xs: 0.75rem;   /* 12px — badges only */
+  --text-xs: 0.8125rem;  /* 13px — captions, meta */
+  --text-sm: 0.875rem;   /* 14px — secondary body, controls */
+  --text-base: 0.9375rem;/* 15px — body */
+  --text-md: 1.0625rem;  /* 17px — lead */
+  --text-lg: 1.25rem;    /* 20px — card titles */
+  --text-xl: 1.5rem;     /* 24px */
+  --text-2xl: 1.875rem;  /* 30px — section titles */
+  --text-3xl: 2.375rem;  /* 38px */
+  --text-display: clamp(2.9rem, 7.4vw, 6.25rem);
+  --text-4xl: clamp(2.2rem, 4.4vw, 3.5rem); /* section headlines */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-heavy: 800;
+
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-normal: 1.55;
+
+  --tracking-display: -0.04em;
+  --tracking-caps: 0.06em;
+
+  /* ---- Spacing (4px base) ------------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ---- Radius -------------------------------------------------------- */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-2xl: 44px;
+  --radius-pill: 999px;
+
+  /* ---- Elevation ----------------------------------------------------- */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 2px 6px rgba(15, 23, 42, 0.04), 0 12px 32px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 8px 16px rgba(15, 23, 42, 0.06), 0 24px 56px rgba(15, 23, 42, 0.14);
+  --shadow-brand: 0 4px 12px rgba(31, 111, 214, 0.22);
+  --shadow-accent: 0 4px 12px rgba(31, 111, 214, 0.2);
+
+  /* ---- Motion -------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+  --duration-slow: 360ms;
+
+  /* ---- Layout -------------------------------------------------------- */
+  --container-max: 1240px;
+  --container-pad: var(--space-6);
+  --header-height: 84px; /* floating bar (64px) + top gap */
+  --z-header: 40;
+  --z-modal: 60;
+
+  /* ---- Legacy aliases (kept so older class rules keep working) ------- */
+  --bg-canvas: var(--color-canvas);
+  --bg-surface: var(--color-surface);
+  --bg-muted: var(--color-surface-muted);
+  --bg-pearl: var(--color-surface-sunken);
+  --bg-soft-green: var(--color-success-bg);
+  --bg-soft-amber: var(--color-warning-bg);
+  --bg-soft-rose: var(--color-danger-bg);
+  --ink-primary: var(--color-text);
+  --ink-secondary: var(--color-text-secondary);
+  --ink-muted: var(--color-text-muted);
+  --brand-primary: var(--color-brand);
+  --brand-primary-hover: var(--color-brand-hover);
+  --brand-accent: var(--color-accent);
+  --brand-accent-hover: var(--color-accent-hover);
+  --border-subtle: var(--color-border);
+  --border-strong: var(--color-border-strong);
+}
+
+@media (max-width: 680px) {
+  :root {
+    --container-pad: var(--space-4);
+  }
+}
