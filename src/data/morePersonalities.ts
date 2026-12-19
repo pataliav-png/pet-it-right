@@ -1,6 +1,6 @@
 /**
- * Personality archetypes for the remaining pets, so every one of the 106 pets on the site
- * can be a Personality Check result. Traits: [energy, social, affection, routine, night, bold, voice], each -2 … +2.
+ * Personality archetypes for the remaining pets, so pet on the site
+ * can be a Personality Check result (one per species or distinct breed). Traits: [energy, social, affection, routine, night, bold, voice], each -2 … +2.
  */
 import type { AnimalArchetype, TraitVector } from './personalities';
 
@@ -65,7 +65,7 @@ const ROWS: Row[] = [
   ['green-cheeked-conure', 'Green-Cheeked Conure', 'The Pocket Clown', 'Playful, cuddly and a little cheeky. You would live in a hoodie pocket if allowed.', 'High & snuggly', 'Afternoon Play', 'Snuggles and silly games', 'Devon Rex', 'British Shorthair', [1, 1, 2, -1, 0, 1, 1]],
   ['society-finch', 'Society Finch', 'The Peacekeeper', 'Gentle, social and allergic to drama. You get along with absolutely everyone.', 'Easygoing group', 'Morning Hangout', 'Peaceful company', 'Zebra Finch', 'Chihuahua', [0, 2, 0, 1, -1, -2, 0]],
   ['fancy-pigeon', 'Fancy Pigeon', 'The Homing Romantic', 'Loyal, steady and always finding your way back home to your person.', 'Calm & loyal', 'Dawn Flight', 'Coming home to you', 'Lovebird Pair', 'Ferret', [0, 1, 1, 2, -2, 0, -1]],
-  ['backyard-chicken', 'Hen', 'The Early-Rising Gossip', 'Up with the sun, loud about it and always in the middle of the flock news.', 'Social, scheduled', '5:30 AM Announcement', 'Treats and gossip', 'Budgie Pair', 'Bengal Cat', [1, 2, 0, 2, -2, 0, 2]],
+  ['backyard-chicken', 'Desi Hen', 'The Early-Rising Gossip', 'Up with the sun, loud about it and always in the middle of the flock news.', 'Social, scheduled', '5:30 AM Announcement', 'Treats and gossip', 'Budgie Pair', 'Bengal Cat', [1, 2, 0, 2, -2, 0, 2]],
   ['pacific-parrotlet', 'Pacific Parrotlet', 'The Pint-Sized Diva', 'Tiny, fearless and full of attitude. You pick your person and guard them.', 'One person, fiercely', 'Anytime', 'Loyal one-on-one time', 'Chihuahua', 'Great Dane', [1, -1, 1, 0, 0, 2, 1]],
 
   // ---- Small pets ---------------------------------------------------------
@@ -95,12 +95,43 @@ const ROWS: Row[] = [
   ['russian-tortoise', 'Russian Tortoise', 'The Stubborn Little Tank', 'Slow, sure and surprisingly bold. You go where you want, when you want.', 'Solo', 'Midday Sunbath', 'Respecting your pace', 'Hermann’s Tortoise', 'Sun Conure', [-1, -1, -1, 1, -1, 2, -2]],
 
   // ---- Farm animals -------------------------------------------------------
-  ['cow', 'Cow', 'The Gentle Grounding Force', 'Calm, kind and steady as the sunrise. People feel safe the moment you walk in.', 'Slow & steady', '6:00 AM Chai', 'Quiet company', 'Sheep', 'Goat', [-2, 1, 1, 2, -2, -1, 0]],
-  ['horse', 'Horse', 'The Free-Spirited Loyalist', 'Strong, sensitive and made for open roads. Earn your trust and you will carry them anywhere.', 'High outdoors', 'Golden-Hour Ride', 'Adventures side by side', 'Border Collie', 'Persian Cat', [2, 0, 1, 1, -1, 2, -2]],
-  ['goat', 'Goat', 'The Lovable Troublemaker', 'Curious, loud and climbing on things you were told not to. Rules are just puzzles to you.', 'Chaotic good', 'Whenever the gate is open', 'Mischief together', 'Beagle', 'British Shorthair', [2, 1, 1, -2, -1, 2, 2]],
-  ['sheep', 'Sheep', 'The Cosy Group-Chat Regular', 'Gentle, loyal to your crew and happiest when everyone sticks to the plan.', 'Squad mode', 'Morning Graze', 'Doing everything together', 'Cow', 'Ferret', [-1, 2, 0, 2, -1, -2, -1]],
-  ['duck', 'Duck', 'The Cheerful Chatterbox', 'Waddling through life with a joke and a splash. You make every walk a parade.', 'Bubbly & social', 'Rainy-Day Splash', 'Talking all day', 'Hen', 'Ball Python', [1, 2, 1, 1, -1, 0, 2]],
-  ['pig', 'Pig', 'The Secretly Brilliant Snuggler', 'Smarter than anyone expects and softer than anyone knows. You love snacks, naps and your people.', 'Warm but picky', 'Snack-Time Strategy', 'Belly rubs and treats', 'Labrador Retriever', 'Siamese Cat', [0, 1, 2, -1, 0, 1, 1]],
+  ['gir-cow', 'Gir Cow', 'The Gentle Grounding Force', 'Calm, kind and steady as the sunrise. People feel safe the moment you walk in.', 'Slow & steady', '6:00 AM Chai', 'Quiet company', 'Sheep', 'Goat', [-2, 1, 1, 2, -2, -1, 0]],
+  ['marwari-horse', 'Marwari Horse', 'The Free-Spirited Loyalist', 'Strong, sensitive and made for open roads. Earn your trust and you will carry them anywhere.', 'High outdoors', 'Golden-Hour Ride', 'Adventures side by side', 'Border Collie', 'Persian Cat', [2, 0, 1, 1, -1, 2, -2]],
+  ['beetal-goat', 'Beetal Goat', 'The Lovable Troublemaker', 'Curious, loud and climbing on things you were told not to. Rules are just puzzles to you.', 'Chaotic good', 'Whenever the gate is open', 'Mischief together', 'Beagle', 'British Shorthair', [2, 1, 1, -2, -1, 2, 2]],
+  ['deccani-sheep', 'Deccani Sheep', 'The Cosy Group-Chat Regular', 'Gentle, loyal to your crew and happiest when everyone sticks to the plan.', 'Squad mode', 'Morning Graze', 'Doing everything together', 'Cow', 'Ferret', [-1, 2, 0, 2, -1, -2, -1]],
+  ['pekin-duck', 'Pekin Duck', 'The Cheerful Chatterbox', 'Waddling through life with a joke and a splash. You make every walk a parade.', 'Bubbly & social', 'Rainy-Day Splash', 'Talking all day', 'Hen', 'Ball Python', [1, 2, 1, 1, -1, 0, 2]],
+  ['mini-pig', 'Mini Pig', 'The Secretly Brilliant Snuggler', 'Smarter than anyone expects and softer than anyone knows. You love snacks, naps and your people.', 'Warm but picky', 'Snack-Time Strategy', 'Belly rubs and treats', 'Labrador Retriever', 'Siamese Cat', [0, 1, 2, -1, 0, 1, 1]],
+  ['murrah-buffalo', 'Murrah Buffalo', 'The Unbothered Powerhouse', 'Strong, steady and completely unfazed by drama. You just need a cool bath and your people.', 'Low, but loyal', 'Afternoon Soak', 'Quiet routines together', 'Gir Cow', 'Jack Russell Terrier', [-2, 0, 1, 2, 0, 0, -1]],
+  ['donkey', 'Donkey', 'The Wise Best Friend', 'Thoughtful, patient and loyal for life. You don’t rush, and you are usually right.', 'One true bestie', 'Slow Morning', 'Standing close together', 'Goat', 'Border Collie', [-1, 1, 2, 1, -1, -1, 1]],
+  ['camel', 'Camel', 'The Unshakeable Survivor', 'Calm under pressure, built for tough days and secretly a bit sassy.', 'Low, selective', 'Desert Sunset', 'Respect and space', 'Donkey', 'Golden Retriever', [0, -1, 0, 1, 0, 1, 1]],
+  ['turkey', 'Turkey', 'The Proud Show-Off', 'You strut, you puff up, you want to be part of everything, and you’re oddly lovable.', 'Big & social', 'Midday Strut', 'Being the centre of attention', 'Pekin Duck', 'Persian Cat', [0, 2, 1, 0, -1, 1, 2]],
+  ['japanese-quail', 'Japanese Quail', 'The Tiny Overachiever', 'Small, quiet and absurdly productive. You get more done before lunch than most people do all week.', 'Small crew', 'Dawn Shift', 'Calm, steady days', 'Zebra Finch', 'Great Dane', [1, 0, -1, 2, -2, -2, -1]],
+  ['goose', 'Goose', 'The Fierce Protector', 'Loud, loyal and ready to chase off anyone who bothers your people.', 'Family only', 'Gatekeeping Hours', 'Guarding your crew', 'Doberman', 'Indie Cat', [1, -1, 1, 1, -1, 2, 2]],
+  ['guinea-fowl', 'Guinea Fowl', 'The Alarm-Bell Free Spirit', 'Wild at heart, impossible to fence in and the first to shout when something’s off.', 'Loud gang', 'Early Patrol', 'Freedom to roam', 'Goat', 'British Shorthair', [2, 1, -2, -1, -1, 1, 2]],
+  ['kunekune-pig', 'Kunekune Pig', 'The Professional Belly-Rub Receiver', 'Round, soft and allergic to stress. You flop over for affection and never apologise.', 'Cuddle mode', 'Lazy Afternoon', 'Belly rubs', 'Cavalier King Charles', 'Siberian Husky', [-2, 1, 2, 0, 0, -1, 0]],
+  ['silkie', 'Silkie Chicken', 'The Fluffy Mom Friend', 'Soft, gentle and always mothering someone. People feel calmer around you.', 'Warm & cosy', 'Nap Hour', 'Snuggles and care', 'Holland Lop', 'Aseel Chicken', [-1, 1, 2, 2, -1, -2, 0]],
+  ['shetland-pony', 'Shetland Pony', 'The Tiny Boss', 'Small, fluffy and absolutely in charge. You have strong opinions and stronger snacks.', 'Cheeky', 'Snack Time', 'Treats and attention', 'Dachshund', 'Arabian Horse', [1, 1, 1, -1, -1, 2, 1]],
+  ['arabian-horse', 'Arabian Horse', 'The Elegant Wanderer', 'Graceful, tireless and deeply loyal. You need long journeys and someone who gets you.', 'High, with my person', 'Sunrise Gallop', 'Adventures for two', 'Marwari Horse', 'Pug', [2, 0, 2, 0, -1, 1, -1]],
+
+  // ---- Insects ------------------------------------------------------------
+  ['ant-colony', 'Ant Colony', 'The Team Player', 'You thrive in a crew, love a shared mission and quietly build something huge over time.', 'Team energy', 'All-Day Hustle', 'Working side by side', 'Indian Honey Bee', 'Persian Cat', [2, 2, -1, 2, 0, 0, -2]],
+  ['indian-honey-bee', 'Indian Honey Bee', 'The Sweet Hard-Worker', 'Busy, helpful and part of something bigger. You make life sweeter for everyone around you.', 'Hive mind', 'Sunny Mid-Morning', 'Doing things for others', 'Ant Colony', 'Ball Python', [2, 2, 1, 1, -2, 0, 0]],
+  ['praying-mantis', 'Praying Mantis', 'The Patient Strategist', 'Still, focused and always watching. When you move, you mean it.', 'Solo', 'Golden Hour', 'Quiet respect', 'Ball Python', 'Golden Retriever', [-1, -2, -1, 0, 0, 2, -2]],
+  ['indian-stick-insect', 'Indian Stick Insect', 'The Master of Low-Key', 'Calm, gentle and invisible when you want to be. Peace is your superpower.', 'Hidden mode', 'Night Nibble', 'Leave me be (kindly)', 'Leopard Gecko', 'Border Collie', [-2, -1, 0, 0, 1, -2, -2]],
+  ['hissing-cockroach', 'Hissing Cockroach', 'The Misunderstood Survivor', 'Unbreakable, a little dramatic and much sweeter than people think.', 'Small crew', 'Midnight Wander', 'Being accepted as you are', 'Fancy Rat', 'Persian Cat', [0, 1, 0, -1, 2, 1, 2]],
+  ['rhinoceros-beetle', 'Rhinoceros Beetle', 'The Gentle Strongman', 'Tough armour, soft heart. You carry more than anyone knows and never complain.', 'Low, steady', 'Late-Night Snack', 'Quiet loyalty', 'Tortoise', 'Pomeranian', [0, -1, 0, 1, 2, 1, -1]],
+  ['silkworm', 'Silkworm', 'The Quiet Creator', 'You keep your head down, snack a lot and then suddenly make something beautiful.', 'Cosy alone', 'Snack O’Clock', 'Comfort and routine', 'Indian Stick Insect', 'Jack Russell Terrier', [-1, 0, 0, 2, 0, -2, -2]],
+  ['lime-butterfly', 'Lime Butterfly', 'The Glow-Up Dreamer', 'Always growing, always changing, and one day everyone sees the beautiful version you knew was coming.', 'Bright & social', 'Sunny Garden', 'Freedom and fresh air', 'Lovebird Pair', 'Ball Python', [1, 1, 0, -2, -2, 0, -1]],
+
+  // ---- More exotics -------------------------------------------------------
+  ['green-iguana', 'Green Iguana', 'The Moody Sun King', 'Regal, a bit dramatic and very particular. Warm days and fresh salad keep you sweet.', 'Selective', 'High-Noon Bask', 'Respect and warmth', 'Bearded Dragon', 'Beagle', [0, -1, -1, 1, -2, 1, 0]],
+  ['veiled-chameleon', 'Veiled Chameleon', 'The Shape-Shifting Artist', 'Your mood shows on your face, you see things others miss and you hate being rushed.', 'Very low', 'Morning Mist', 'Space to be yourself', 'Crested Gecko', 'Labrador Retriever', [-1, -2, -2, 1, -1, 0, -1]],
+  ['axolotl', 'Axolotl', 'The Forever-Young Optimist', 'You keep your childlike joy, smile through everything and heal faster than anyone.', 'Chill', 'Cool Evening', 'Gentle company', 'Fancy Goldfish', 'Bengal Cat', [-1, 1, 0, 0, 1, -1, -2]],
+  ['red-eared-slider', 'Red-eared Slider', 'The Sunbathing Social Butterfly', 'Easygoing, food-motivated and always up for a lazy sunny afternoon with friends.', 'Social when warm', 'Sunny Bask', 'Snacks and sunshine', 'Koi', 'Sphynx Cat', [0, 1, 0, 1, -1, 0, -1]],
+  ['sulcata-tortoise', 'Sulcata Tortoise', 'The Slow-and-Steady Legend', 'You are in it for the long haul. Patient, stubborn and quietly unstoppable.', 'Slow & steady', 'Warm Afternoon', 'Long-term loyalty', 'Gir Cow', 'Border Collie', [-2, 0, 1, 2, -2, 1, -2]],
+  ['western-hognose', 'Western Hognose', 'The Lovable Drama Queen', 'You puff up and make a scene, then forget about it five minutes later.', 'Theatrical', 'Afternoon Burrow', 'An audience', 'Pug', 'Doberman', [0, 0, 0, -1, 0, -1, 2]],
+  ['pacman-frog', 'Pacman Frog', 'The Snack-Loving Homebody', 'Why move when the snacks come to you? Your comfort zone is a lifestyle.', 'Zero', 'Dinner Time', 'Food, delivered', 'Persian Cat', 'Boxer', [-2, -2, -1, 1, 1, 0, -1]],
+  ['chilean-rose-tarantula', 'Chilean Rose Tarantula', 'The Calm Mysterious One', 'Quiet, unbothered and much softer than your reputation suggests.', 'Solo', 'Midnight', 'Peaceful space', 'Ball Python', 'Golden Retriever', [-2, -2, -1, 1, 2, 0, -2]],
 ];
 
 const toTraits = ([energy, social, affection, routine, night, bold, voice]: Row[9]): TraitVector => ({

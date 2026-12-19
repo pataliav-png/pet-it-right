@@ -18,6 +18,10 @@ export interface PetSpec {
   category: PetCategory;
   /** Defaults to /images/pets/<id>.jpg */
   imageUrl?: string;
+  /** Type within the category (Cattle, Buffalo, Lizard…). */
+  group?: string;
+  /** [label, value] breed facts. */
+  facts?: Array<[string, string]>;
   tagline: string;
   lifespan: string;
   size: string;
@@ -92,6 +96,11 @@ const FARM_VACCINES: VaccinationItem[] = [
   { timing: 'Every 3–6 Months', vaccine: 'Deworming + Tick Control', purpose: 'Grazing animals pick up worms and ticks constantly' },
 ];
 
+const INSECT_VACCINES: VaccinationItem[] = [
+  { timing: 'Before Day 1', vaccine: 'Set Up & Stabilise the Enclosure (No Vaccines)', purpose: 'Insects need the right heat, humidity and food plants before they arrive' },
+  { timing: 'Weekly', vaccine: 'Mould, Mite & Moult Check', purpose: 'Mould, mites and failed moults are the main health problems in insects' },
+];
+
 const DEFAULTS: Record<PetCategory, { vaccines: VaccinationItem[]; deworming: string; vet: string; products: string[] }> = {
   Dog: {
     vaccines: DOG_VACCINES,
@@ -129,6 +138,12 @@ const DEFAULTS: Record<PetCategory, { vaccines: VaccinationItem[]; deworming: st
     vet: 'Annual exotic checkup (confirm an exotic vet exists locally!)',
     products: ['prod-exotic-terrarium', 'prod-exotic-uvb-calcium'],
   },
+  Insect: {
+    vaccines: INSECT_VACCINES,
+    deworming: 'No deworming. Quarantine new insects for 2 weeks and remove uneaten food daily to stop mould and mites.',
+    vet: 'No routine vet visits; an exotic vet can advise on colony problems',
+    products: [],
+  },
   Farm: {
     vaccines: FARM_VACCINES,
     deworming: 'Every 3–6 months, based on a fecal test by a livestock vet.',
@@ -149,6 +164,8 @@ export function build(s: PetSpec): PetProfile {
     subtitle: s.subtitle,
     category: s.category,
     imageUrl: s.imageUrl ?? `/images/pets/${s.id}.jpg`,
+    ...(s.group ? { group: s.group } : {}),
+    ...(s.facts ? { facts: s.facts.map(([label, value]) => ({ label, value })) } : {}),
     accentColor: '#1F6FD6',
     bgTint: '#EEF5FD',
     tagline: s.tagline,

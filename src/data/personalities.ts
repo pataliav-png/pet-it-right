@@ -97,11 +97,23 @@ export interface PersonalityOption {
   traits: Partial<TraitVector>;
 }
 
-/** Selected option ids per question (up to MAX_PICKS each). A plain string is accepted for older saves. */
+/** Selected option ids per question. A plain string is accepted for older saves. */
 export type PersonalityAnswers = Record<string, string[] | string>;
 
-/** How many answers a person may pick per question. */
+/** Default number of answers a person may pick on a question (each question can set its own). */
 export const MAX_PICKS = 2;
+
+/** How many questions one run of the quiz asks (picked adaptively from the pool). */
+export const QUIZ_LENGTH = 12;
+
+/** How many answers this question allows. */
+export const picksFor = (q: PersonalityQuestion) => q.maxPicks ?? MAX_PICKS;
+
+/** "Pick one" / "Pick up to 2" / "Pick all that fit (up to 3)". */
+export const pickHint = (q: PersonalityQuestion) => {
+  const n = picksFor(q);
+  return n === 1 ? 'Pick one' : n >= 3 ? `Pick all that fit (up to ${n})` : `Pick up to ${n}`;
+};
 
 const pickedIds = (v: string[] | string | undefined): string[] => (Array.isArray(v) ? v : v ? [v] : []);
 
@@ -109,6 +121,8 @@ export interface PersonalityQuestion {
   id: string;
   prompt: string;
   options: PersonalityOption[];
+  /** How many answers may be picked: 1 for either/or questions, 2–3 where several can be true. */
+  maxPicks?: number;
 }
 
 export interface AnimalArchetype {
@@ -127,10 +141,14 @@ export interface AnimalArchetype {
   linkedPetId: string;
 }
 
-/** Short, quick-tap scenario questions (one per screen). */
+/**
+ * The question pool. Each run asks QUIZ_LENGTH of them, chosen one at a time by
+ * pickNextQuestion() so the quiz adapts to your answers.
+ */
 export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
   {
     id: 'cancelled',
+    maxPicks: 2,
     prompt: 'Plans get cancelled last minute. You…',
     options: [
       { id: 'celebrate', label: 'Secretly celebrate', icon: Sofa, traits: { social: -2, energy: -1 } },
@@ -143,6 +161,7 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
   },
   {
     id: 'party',
+    maxPicks: 2,
     prompt: 'At a party you are…',
     options: [
       { id: 'centre', label: 'The centre of it', icon: Sparkles, traits: { social: 2, voice: 2 } },
@@ -155,6 +174,7 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
   },
   {
     id: 'energy',
+    maxPicks: 1,
     prompt: 'Your energy peaks…',
     options: [
       { id: 'morning', label: 'Early morning', icon: Sunrise, traits: { night: -2, routine: 1 } },
@@ -167,6 +187,7 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
   },
   {
     id: 'alarm',
+    maxPicks: 1,
     prompt: 'Your alarm goes off. You…',
     options: [
       { id: 'before', label: 'Woke up before it', icon: AlarmClock, traits: { night: -2, routine: 2 } },
@@ -179,6 +200,7 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
   },
   {
     id: 'fries',
+    maxPicks: 1,
     prompt: 'Someone reaches for your fries…',
     options: [
       { id: 'share', label: 'Share them all', icon: Heart, traits: { affection: 2, social: 1 } },
@@ -191,6 +213,7 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
   },
   {
     id: 'room',
+    maxPicks: 2,
     prompt: 'Your room right now?',
     options: [
       { id: 'minimal', label: 'Clean & minimal', icon: Square, traits: { routine: 2, voice: -1 } },
@@ -203,6 +226,7 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
   },
   {
     id: 'texting',
+    maxPicks: 2,
     prompt: 'Your texting style?',
     options: [
       { id: 'instant', label: 'Instant replies', icon: MessageCircle, traits: { social: 1, affection: 1, energy: 1 } },
@@ -215,6 +239,7 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
   },
   {
     id: 'stress',
+    maxPicks: 2,
     prompt: 'Stressed out? You…',
     options: [
       { id: 'hug', label: 'Need a hug', icon: HeartHandshake, traits: { affection: 2 } },
@@ -227,6 +252,7 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
   },
   {
     id: 'sound',
+    maxPicks: 1,
     prompt: 'Your home sounds like…',
     options: [
       { id: 'loud', label: 'Music & chatter', icon: Volume2, traits: { voice: 2, social: 1 } },
@@ -239,6 +265,7 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
   },
   {
     id: 'weekend',
+    maxPicks: 2,
     prompt: 'Perfect weekend?',
     options: [
       { id: 'road_trip', label: 'Spontaneous road trip', icon: Car, traits: { bold: 2, energy: 1, routine: -1 } },
@@ -251,6 +278,7 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
   },
   {
     id: 'friends',
+    maxPicks: 1,
     prompt: 'In your friend group you are…',
     options: [
       { id: 'hype', label: 'The hype one', icon: Megaphone, traits: { voice: 2, energy: 1 } },
@@ -263,6 +291,7 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
   },
   {
     id: 'new_place',
+    maxPicks: 1,
     prompt: 'You walk into a new place…',
     options: [
       { id: 'explore', label: 'Explore every corner', icon: Search, traits: { bold: 2 } },
@@ -275,6 +304,7 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
   },
   {
     id: 'routine',
+    maxPicks: 1,
     prompt: 'Routines are…',
     options: [
       { id: 'routine', label: 'My whole personality', icon: CalendarCheck, traits: { routine: 2 } },
@@ -287,6 +317,7 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
   },
   {
     id: 'exercise',
+    maxPicks: 2,
     prompt: 'Exercise for you is…',
     options: [
       { id: 'runs', label: 'Daily runs', icon: Footprints, traits: { energy: 2, routine: 1 } },
@@ -299,6 +330,7 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
   },
   {
     id: 'vibe',
+    maxPicks: 2,
     prompt: 'Your vibe in one word?',
     options: [
       { id: 'sunshine', label: 'Sunshine', icon: Sun, traits: { social: 1, affection: 1, night: -1 } },
@@ -311,6 +343,7 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
   },
   {
     id: 'superpower',
+    maxPicks: 1,
     prompt: 'Pick a superpower',
     options: [
       { id: 'never_tired', label: 'Never get tired', icon: BatteryFull, traits: { energy: 2 } },
@@ -319,6 +352,162 @@ export const PERSONALITY_QUESTIONS: PersonalityQuestion[] = [
       { id: 'talk', label: 'Talk to anyone', icon: MessagesSquare, traits: { voice: 2, social: 1 } },
       { id: 'teleport', label: 'Teleport anywhere', icon: Plane, traits: { bold: 2, routine: -1 } },
       { id: 'pause', label: 'Pause time for naps', icon: Clock, traits: { energy: -2, night: 1 } },
+    ],
+  },
+  {
+    id: 'fits',
+    maxPicks: 3,
+    prompt: 'Which of these sound like you?',
+    options: [
+      { id: 'talk_plants', label: 'I talk to plants & pets', icon: Sprout, traits: { affection: 2, voice: 1 } },
+      { id: 'recharge', label: 'I need alone time to recharge', icon: BatteryFull, traits: { social: -2 } },
+      { id: 'always_early', label: 'I’m always early', icon: Clock, traits: { routine: 2, night: -1 } },
+      { id: 'bored_fast', label: 'I get bored fast', icon: Zap, traits: { energy: 1, routine: -2 } },
+      { id: 'loud_laugh', label: 'I have the loudest laugh', icon: Laugh, traits: { voice: 2, social: 1 } },
+      { id: 'adventure', label: 'I’d try any adventure sport', icon: Mountain, traits: { bold: 2, energy: 1 } },
+    ],
+  },
+  {
+    id: 'snack',
+    maxPicks: 1,
+    prompt: 'Midnight snack?',
+    options: [
+      { id: 'asleep', label: 'Never, I’m asleep', icon: BedDouble, traits: { night: -2, routine: 1 } },
+      { id: 'chips_bed', label: 'Chips in bed', icon: Cookie, traits: { night: 1, energy: -1 } },
+      { id: 'cook_1am', label: 'Full meal cooked at 1 AM', icon: Flame, traits: { night: 2, bold: 1 } },
+      { id: 'shared', label: 'Whatever someone shares', icon: Handshake, traits: { social: 1, affection: 1 } },
+      { id: 'planned', label: 'A healthy snack I planned', icon: ListChecks, traits: { routine: 2 } },
+      { id: 'fridge_raid', label: 'Loud fridge raid', icon: Volume2, traits: { voice: 1, night: 1, energy: 1 } },
+    ],
+  },
+  {
+    id: 'holiday',
+    maxPicks: 2,
+    prompt: 'Dream holiday?',
+    options: [
+      { id: 'trek', label: 'Mountain trek', icon: Mountain, traits: { energy: 2, bold: 1 } },
+      { id: 'beach_book', label: 'Beach & a book', icon: Sun, traits: { energy: -2, social: -1 } },
+      { id: 'nightlife', label: 'City nightlife', icon: PartyPopper, traits: { night: 2, social: 2 } },
+      { id: 'family_trip', label: 'Big family trip', icon: Users, traits: { affection: 2, social: 1 } },
+      { id: 'backpack', label: 'Unplanned backpacking', icon: Backpack, traits: { routine: -2, bold: 2 } },
+      { id: 'same_place', label: 'My favourite place, again', icon: Repeat, traits: { routine: 2, bold: -1 } },
+    ],
+  },
+  {
+    id: 'movie',
+    maxPicks: 1,
+    prompt: 'Movie night pick?',
+    options: [
+      { id: 'horror', label: 'Horror, lights off', icon: Ghost, traits: { bold: 2, night: 1 } },
+      { id: 'romcom', label: 'Rom-com & a blanket', icon: Heart, traits: { affection: 2, energy: -1 } },
+      { id: 'action', label: 'Loud action movie', icon: Rocket, traits: { energy: 2, voice: 1 } },
+      { id: 'documentary', label: 'A documentary', icon: Brain, traits: { routine: 1, voice: -1 } },
+      { id: 'comedy_group', label: 'Comedy with the gang', icon: Laugh, traits: { social: 2, voice: 1 } },
+      { id: 'asleep_10', label: 'Asleep in 10 minutes', icon: Moon, traits: { energy: -2, night: -1 } },
+    ],
+  },
+  {
+    id: 'hugs',
+    maxPicks: 1,
+    prompt: 'Hugs are…',
+    options: [
+      { id: 'always', label: 'Always welcome', icon: HeartHandshake, traits: { affection: 2, social: 1 } },
+      { id: 'my_people', label: 'Only from my people', icon: UsersRound, traits: { affection: 1, social: -1 } },
+      { id: 'ask_first', label: 'Ask first, please', icon: Hand, traits: { affection: -1, bold: -1 } },
+      { id: 'no', label: 'A firm no', icon: Shield, traits: { affection: -2 } },
+      { id: 'love_language', label: 'My love language', icon: Heart, traits: { affection: 2, voice: 1 } },
+      { id: 'quick', label: 'Fine, but quick', icon: Zap, traits: { affection: -1, energy: 1 } },
+    ],
+  },
+  {
+    id: 'group_chat',
+    maxPicks: 2,
+    prompt: 'In the group chat you…',
+    options: [
+      { id: 'memes', label: 'Send 40 memes', icon: Laugh, traits: { voice: 2, energy: 1 } },
+      { id: 'lurk', label: 'Read, never reply', icon: EyeOff, traits: { social: -2, voice: -2 } },
+      { id: 'plan', label: 'Plan everything', icon: ClipboardList, traits: { routine: 2, social: 1 } },
+      { id: 'reply_3am', label: 'Reply at 3 AM', icon: Moon, traits: { night: 2 } },
+      { id: 'hearts', label: 'Send heart emojis', icon: Heart, traits: { affection: 2 } },
+      { id: 'drama', label: 'Start the drama', icon: Flame, traits: { bold: 2, voice: 1 } },
+    ],
+  },
+  {
+    id: 'new_skill',
+    maxPicks: 1,
+    prompt: 'Learning something new, you…',
+    options: [
+      { id: 'dive_in', label: 'Dive in head-first', icon: Rocket, traits: { bold: 2, routine: -1 } },
+      { id: 'tutorials', label: 'Watch 10 tutorials first', icon: Tv, traits: { bold: -2, routine: 2 } },
+      { id: 'with_friend', label: 'Learn with a friend', icon: Handshake, traits: { social: 2, affection: 1 } },
+      { id: 'late_practice', label: 'Practise late at night', icon: Lamp, traits: { night: 2, social: -1 } },
+      { id: 'quit_retry', label: 'Quit, then try again', icon: Repeat, traits: { energy: -1, routine: -1 } },
+      { id: 'teach', label: 'Teach others as I go', icon: Megaphone, traits: { voice: 2, social: 1 } },
+    ],
+  },
+  {
+    id: 'weather',
+    maxPicks: 2,
+    prompt: 'Favourite weather?',
+    options: [
+      { id: 'sunny_morning', label: 'Sunny morning', icon: Sunrise, traits: { night: -2, energy: 1 } },
+      { id: 'monsoon', label: 'Monsoon rain', icon: CloudRain, traits: { energy: -1, affection: 1 } },
+      { id: 'storm_night', label: 'Stormy night', icon: Zap, traits: { night: 2, bold: 1 } },
+      { id: 'breeze', label: 'Cool, quiet breeze', icon: Wind, traits: { energy: -1, voice: -1 } },
+      { id: 'hot_day', label: 'Hot day, out all day', icon: Sun, traits: { energy: 2, bold: 1 } },
+      { id: 'winter', label: 'Winter under a blanket', icon: Sofa, traits: { affection: 2, energy: -2 } },
+    ],
+  },
+  {
+    id: 'peeve',
+    maxPicks: 2,
+    prompt: 'What annoys you most?',
+    options: [
+      { id: 'late', label: 'People running late', icon: AlarmClock, traits: { routine: 2 } },
+      { id: 'chewing', label: 'Loud chewing', icon: VolumeX, traits: { voice: -2 } },
+      { id: 'ignored', label: 'Being ignored', icon: Heart, traits: { affection: 2, social: 1 } },
+      { id: 'boring', label: 'Boring plans', icon: Dices, traits: { energy: 2, routine: -1 } },
+      { id: 'rules', label: 'Too many rules', icon: Signpost, traits: { routine: -2, bold: 1 } },
+      { id: 'early', label: 'Early mornings', icon: AlarmClockOff, traits: { night: 2 } },
+    ],
+  },
+  {
+    id: 'camera_roll',
+    maxPicks: 3,
+    prompt: 'Your camera roll is full of…',
+    options: [
+      { id: 'pets', label: 'Pet photos', icon: Heart, traits: { affection: 2 } },
+      { id: 'selfies', label: 'Group selfies', icon: Users, traits: { social: 2 } },
+      { id: 'sunrises', label: 'Sunrise shots', icon: Sunrise, traits: { night: -2 } },
+      { id: 'adventures', label: 'Adventure clips', icon: Mountain, traits: { bold: 2, energy: 1 } },
+      { id: 'lists', label: 'Screenshots of to-do lists', icon: ListChecks, traits: { routine: 2 } },
+      { id: 'night_sky', label: 'Late-night city lights', icon: Moon, traits: { night: 2, voice: -1 } },
+    ],
+  },
+  {
+    id: 'conflict',
+    maxPicks: 1,
+    prompt: 'Someone is rude to your friend. You…',
+    options: [
+      { id: 'speak_up', label: 'Speak up, loudly', icon: Megaphone, traits: { voice: 2, bold: 2 } },
+      { id: 'pull_away', label: 'Pull my friend away', icon: Hand, traits: { affection: 1, bold: -1 } },
+      { id: 'cold_stare', label: 'One cold stare', icon: Eye, traits: { voice: -2, bold: 1 } },
+      { id: 'talk_calm', label: 'Talk it out calmly', icon: MessageCircle, traits: { routine: 1, social: 1 } },
+      { id: 'rant_later', label: 'Rant about it later', icon: Mic, traits: { voice: 1, night: 1 } },
+      { id: 'hug_after', label: 'Hug my friend after', icon: HeartHandshake, traits: { affection: 2 } },
+    ],
+  },
+  {
+    id: 'first_thing',
+    maxPicks: 2,
+    prompt: 'First thing in the morning?',
+    options: [
+      { id: 'workout', label: 'Workout', icon: Dumbbell, traits: { energy: 2, night: -1 } },
+      { id: 'scroll', label: 'Scroll in bed', icon: BedDouble, traits: { energy: -1, night: 1 } },
+      { id: 'chai_quiet', label: 'Chai in silence', icon: Coffee, traits: { voice: -2, routine: 1 } },
+      { id: 'cuddle_pet', label: 'Cuddle the pet', icon: Heart, traits: { affection: 2 } },
+      { id: 'check_plan', label: 'Check my plan', icon: CalendarCheck, traits: { routine: 2 } },
+      { id: 'noon', label: 'Morning? It’s noon.', icon: Sunset, traits: { night: 2, routine: -1 } },
     ],
   },
 ];
@@ -1026,4 +1215,62 @@ export function evaluatePersonality(selectedOptions: PersonalityAnswers): Person
     userTraits,
     sharedTraits,
   };
+}
+
+/** Small seeded random generator so one run's question order is stable. */
+export function seededRandom(seed: number) {
+  let x = seed >>> 0 || 1;
+  return () => {
+    x = (x * 1664525 + 1013904223) >>> 0;
+    return x / 4294967296;
+  };
+}
+
+/**
+ * Choose the next question for this person.
+ * Prefers questions that measure traits we know least about so far, and traits where
+ * their two closest animals disagree, so every answer sharpens the result.
+ * A little randomness keeps retakes fresh.
+ */
+export function pickNextQuestion(answers: PersonalityAnswers, askedIds: string[], rand: () => number): PersonalityQuestion | undefined {
+  const pool = PERSONALITY_QUESTIONS.filter((q) => !askedIds.includes(q.id));
+  if (!pool.length) return undefined;
+
+  const evidence = {} as TraitVector;
+  TRAIT_KEYS.forEach((k) => (evidence[k] = 0));
+  PERSONALITY_QUESTIONS.forEach((q) => {
+    if (!pickedIds(answers[q.id]).length) return;
+    TRAIT_KEYS.forEach((k) => (evidence[k] += Math.max(0, ...q.options.map((o) => Math.abs(o.traits[k] ?? 0))) / 2));
+  });
+
+  const answered = Object.values(answers).some((v) => pickedIds(v).length);
+  let split = {} as TraitVector;
+  TRAIT_KEYS.forEach((k) => (split[k] = 0));
+  if (answered) {
+    const r = evaluatePersonality(answers);
+    const a = ARCHETYPE_TRAITS[r.top[0].archetype.id];
+    const b = ARCHETYPE_TRAITS[r.top[1].archetype.id];
+    if (a && b) split = Object.fromEntries(TRAIT_KEYS.map((k) => [k, Math.abs(a[k] - b[k]) / 4])) as TraitVector;
+  }
+
+  // Score every unasked question, then draw one of the most useful few (weighted by usefulness),
+  // so each run asks a different, still informative, mix of questions.
+  const scored = pool
+    .map((q) => ({
+      q,
+      usefulness: TRAIT_KEYS.reduce((acc, k) => {
+        const vals = q.options.map((o) => o.traits[k] ?? 0);
+        const spread = Math.max(...vals) - Math.min(...vals);
+        return acc + spread * (1 / (1 + evidence[k]) + 0.5 * split[k]);
+      }, 0),
+    }))
+    .sort((x, y) => y.usefulness - x.usefulness)
+    .slice(0, 9);
+  const weights = scored.map((s) => s.usefulness ** 1.5);
+  let roll = rand() * weights.reduce((a, w) => a + w, 0);
+  for (let i = 0; i < scored.length; i++) {
+    roll -= weights[i];
+    if (roll <= 0) return scored[i].q;
+  }
+  return scored[0].q;
 }

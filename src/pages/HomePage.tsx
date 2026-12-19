@@ -15,13 +15,14 @@ import {
   Sparkles,
   Syringe,
   Tractor,
+  Bug,
   Turtle,
   Wallet,
 } from 'lucide-react';
 import { FitScoreRing } from '../components/PetArtwork';
 import { PetCarousel } from '../components/PetCarousel';
 import { Avatar, ButtonLink, cx, Reveal } from '../components/ui';
-import { ANIMAL_ARCHETYPES, PERSONALITY_QUESTIONS } from '../data/personalities';
+import { ANIMAL_ARCHETYPES, PERSONALITY_QUESTIONS, QUIZ_LENGTH } from '../data/personalities';
 import { PET_PROFILES } from '../data/pets';
 import { ROUTES } from '../routes';
 import { AffiliateProduct, CommunityPost, Currency, PetProfile } from '../types';
@@ -53,6 +54,7 @@ const SPECIES_STRIP = [
   { icon: Fish, label: 'Aquatics' },
   { icon: Turtle, label: 'Exotics' },
   { icon: Tractor, label: 'Farm animals' },
+  { icon: Bug, label: 'Insects' },
 ];
 
 interface HomePageProps {
@@ -83,7 +85,8 @@ export default function HomePage({ currency, posts, products }: HomePageProps) {
 
   // Personality Check teaser
   const pcQuestion = PERSONALITY_QUESTIONS.find((q) => q.id === 'energy') ?? PERSONALITY_QUESTIONS[0];
-  const pcQuestionNo = PERSONALITY_QUESTIONS.indexOf(pcQuestion) + 1;
+  // Example screen only: the real quiz picks its questions adaptively.
+  const pcQuestionNo = 3;
   const pcResult = ANIMAL_ARCHETYPES.find((a) => a.id === 'indie-cat') ?? ANIMAL_ARCHETYPES[0];
   const pcOthers = ANIMAL_ARCHETYPES.filter((a) => a.id !== pcResult.id).slice(0, 6);
 
@@ -278,8 +281,8 @@ export default function HomePage({ currency, posts, products }: HomePageProps) {
             </h2>
           </div>
           <p className="h-lead">
-            {PERSONALITY_QUESTIONS.length} quick taps, about a minute. Find the animal that matches how you really
-            live, then share your Story card.
+            {QUIZ_LENGTH} quick questions that adapt to your answers, about a minute. Find the animal that matches
+            how you really live, then share your Story card.
           </p>
         </Reveal>
 
@@ -287,10 +290,10 @@ export default function HomePage({ currency, posts, products }: HomePageProps) {
           <Reveal className="pc-quiz" aria-hidden="true">
             <div className="pc-quiz__top">
               <span>
-                Question {pcQuestionNo} of {PERSONALITY_QUESTIONS.length}
+                Question {pcQuestionNo} of {QUIZ_LENGTH}
               </span>
               <span className="pc-quiz__bar">
-                <span style={{ width: `${Math.round((pcQuestionNo / PERSONALITY_QUESTIONS.length) * 100)}%` }} />
+                <span style={{ width: `${Math.round((pcQuestionNo / QUIZ_LENGTH) * 100)}%` }} />
               </span>
             </div>
             <p className="pc-quiz__q">{pcQuestion.prompt}</p>

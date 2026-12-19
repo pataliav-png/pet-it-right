@@ -43,7 +43,7 @@ function PageFallback() {
   );
 }
 
-const STORAGE_PRODUCTS_KEY = 'petitright_affiliate_products_v5';
+const STORAGE_PRODUCTS_KEY = 'petitright_affiliate_products_v6';
 const STORAGE_AMAZON_TAG_KEY = 'petitright_amazon_tag_v1';
 const STORAGE_KIT_KEY = 'petitright_starter_kit_v1';
 const STORAGE_OWNED_KEY = 'petitright_owned_checklist_v1';

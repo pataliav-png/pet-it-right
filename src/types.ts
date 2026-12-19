@@ -1,6 +1,6 @@
 export type Currency = 'INR' | 'USD';
 
-export type PetCategory = 'Dog' | 'Cat' | 'Bird' | 'Small Pet' | 'Aquatic' | 'Exotic' | 'Farm';
+export type PetCategory = 'Dog' | 'Cat' | 'Bird' | 'Small Pet' | 'Aquatic' | 'Exotic' | 'Farm' | 'Insect';
 
 export type ProductCategory =
   | 'Toys'
@@ -30,6 +30,10 @@ export interface PetProfile {
   subtitle: string;
   category: PetCategory;
   imageUrl: string;
+  /** Finer type inside the category, e.g. Cattle, Buffalo, Lizard, Beetle. Drives the Type filter. */
+  group?: string;
+  /** Breed facts shown as tiles, e.g. Origin, Milk yield, Temperament. */
+  facts?: { label: string; value: string }[];
   accentColor: string;
   bgTint: string;
   tagline: string;

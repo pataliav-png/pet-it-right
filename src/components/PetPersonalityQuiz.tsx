@@ -14,9 +14,13 @@ import {
   ARCHETYPE_TRAITS,
   computeTraits,
   evaluatePersonality,
-  MAX_PICKS,
   PersonalityAnswers,
   PERSONALITY_QUESTIONS,
+  pickHint,
+  pickNextQuestion,
+  picksFor,
+  QUIZ_LENGTH,
+  seededRandom,
   TRAITS,
 } from '../data/personalities';
 import { renderStoryCard } from '../utils/storyCard';
@@ -35,6 +39,13 @@ interface PetPersonalityQuizProps {
 
 const NAME_KEY = 'petitright_quiz_name';
 
+/** A fresh, seeded run: its own random source and its adaptively chosen first question. */
+function newRun() {
+  const rand = seededRandom(Math.floor(Math.random() * 2 ** 31));
+  const first = pickNextQuestion({}, [], rand) ?? PERSONALITY_QUESTIONS[0];
+  return { rand, order: [first.id] };
+}
+
 export const PetPersonalityQuiz: React.FC<PetPersonalityQuizProps> = ({
   user,
   onSavePersonalityResult,
@@ -48,8 +59,12 @@ export const PetPersonalityQuiz: React.FC<PetPersonalityQuizProps> = ({
   const [downloading, setDownloading] = useState(false);
   const [revealing, setRevealing] = useState(false);
 
-  const currentQuestion = PERSONALITY_QUESTIONS[stepIdx];
-  const totalQuestions = PERSONALITY_QUESTIONS.length;
+  // Questions are chosen one at a time from the pool, based on the answers so far.
+  const [run, setRun] = useState(newRun);
+  const order = run.order;
+  const currentQuestion = PERSONALITY_QUESTIONS.find((q) => q.id === order[stepIdx]) ?? PERSONALITY_QUESTIONS[0];
+  const totalQuestions = QUIZ_LENGTH;
+  const maxPicks = picksFor(currentQuestion);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const advanceTimer = useRef<number | undefined>(undefined);
 
@@ -120,6 +135,11 @@ export const PetPersonalityQuiz: React.FC<PetPersonalityQuizProps> = ({
     window.clearTimeout(advanceTimer.current);
     if (!current[currentQuestion.id]?.length) return;
     if (stepIdx < totalQuestions - 1) {
+      if (stepIdx + 1 >= order.length) {
+        // Pick the question that best sharpens the result from what we know so far.
+        const next = pickNextQuestion(current, order, run.rand);
+        if (next) setRun((r) => ({ ...r, order: [...r.order, next.id] }));
+      }
       setStepIdx(stepIdx + 1);
     } else {
       const finalEval = evaluatePersonality(current);
@@ -133,18 +153,34 @@ export const PetPersonalityQuiz: React.FC<PetPersonalityQuizProps> = ({
     }
   };
 
-  /** Toggle an answer. Up to MAX_PICKS per question; a further pick replaces the oldest one. */
+  /**
+   * Toggle an answer. Each question sets how many answers it allows: on a pick-one question a tap
+   * replaces the choice; on the others a further pick replaces the oldest one.
+   */
   const handleToggleOption = (optionId: string) => {
     const picks = answers[currentQuestion.id] ?? [];
-    const nextPicks = picks.includes(optionId)
-      ? picks.filter((id) => id !== optionId)
-      : [...picks, optionId].slice(-MAX_PICKS);
+    const nextPicks =
+      maxPicks === 1
+        ? [optionId]
+        : picks.includes(optionId)
+          ? picks.filter((id) => id !== optionId)
+          : [...picks, optionId].slice(-maxPicks);
     setAnswers({ ...answers, [currentQuestion.id]: nextPicks });
+  };
+
+  /** Pick-one questions move on by themselves after a tap (pointer only, so keyboard users stay in control). */
+  const handleOptionClick = (e: React.MouseEvent, optionId: string) => {
+    if (maxPicks !== 1 || e.detail === 0) return;
+    const next = { ...answers, [currentQuestion.id]: [optionId] };
+    window.clearTimeout(advanceTimer.current);
+    advanceTimer.current = window.setTimeout(() => advance(next), 260);
   };
 
   const handleReset = () => {
     setRevealing(false);
+    window.clearTimeout(advanceTimer.current);
     setAnswers({});
+    setRun(newRun());
     setStepIdx(0);
     setShowResult(false);
     if (user?.savedPersonalityId) {
@@ -188,13 +224,13 @@ export const PetPersonalityQuiz: React.FC<PetPersonalityQuizProps> = ({
   return (
     <section className="section-block fade-in" id="pet-personality">
       <div className="minimal-hero" style={{ paddingTop: 20, paddingBottom: 22 }}>
-        <span className="minimal-eyebrow">{totalQuestions} quick questions · {ANIMAL_ARCHETYPES.length} animal personalities</span>
+        <span className="minimal-eyebrow">{totalQuestions} questions that adapt to you · {ANIMAL_ARCHETYPES.length} animal personalities</span>
         <h2 className="minimal-title" style={{ fontSize: 'clamp(1.8rem, 3.8vw, 2.6rem)' }}>
           Which <em>animal</em> matches your real behavior?
         </h2>
         <p className="minimal-sub" style={{ margin: '0 auto' }}>
-          {totalQuestions} quick taps, about a minute. Find the animal that matches how you really live,
-          from dogs and cats to hamsters, bettas and reptiles, and get a shareable Story card.
+          {totalQuestions} quick questions, about a minute. Each one is picked from your earlier answers, so no two
+          runs are the same. Find the animal that matches how you really live and get a shareable Story card.
         </p>
       </div>
 
@@ -292,10 +328,12 @@ export const PetPersonalityQuiz: React.FC<PetPersonalityQuizProps> = ({
                 )}
               </p>
               <p className="quiz__picks" aria-live="polite">
-                Pick 1 or {MAX_PICKS} that sound like you
-                <span className="quiz__picks-count">
-                  {currentPicks.length}/{MAX_PICKS} picked
-                </span>
+                {pickHint(currentQuestion)}
+                {maxPicks > 1 && (
+                  <span className="quiz__picks-count">
+                    {currentPicks.length}/{maxPicks} picked
+                  </span>
+                )}
               </p>
 
               <div className="choice-grid">
@@ -305,12 +343,13 @@ export const PetPersonalityQuiz: React.FC<PetPersonalityQuizProps> = ({
                   return (
                     <label key={opt.id} className={cx('choice-card', checked && 'is-checked')}>
                       <input
-                        type="checkbox"
+                        type={maxPicks === 1 ? 'radio' : 'checkbox'}
                         name={currentQuestion.id}
                         value={opt.id}
                         checked={checked}
                         className="sr-only"
                         onChange={() => handleToggleOption(opt.id)}
+                        onClick={(e) => handleOptionClick(e, opt.id)}
                       />
                       <span className="choice-card__icon" aria-hidden>
                         <Icon size={22} />

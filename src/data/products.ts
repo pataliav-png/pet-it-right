@@ -348,7 +348,7 @@ export const DEFAULT_PRODUCTS: AffiliateProduct[] = [
     rating: 4.8,
     merchant: 'Amazon India',
     destinationDomain: 'amazon.in',
-    affiliateUrl: 'https://www.amazon.in/dp/B07394V8ZH?tag=petitright-21',
+    affiliateUrl: 'https://www.amazon.in/s?k=glass+aquarium+starter+kit+40+litre+filter+heater&tag=petitright-21',
     imageUrl: '/images/gear/prod-aqua-tank-kit.jpg',
     shortNote: 'Proper biological filtration + adjustable thermostat (never keep fish in tiny bowls!).',
     whyEssential: 'Tiny unheated bowls cause ammonia poisoning and fin rot within weeks.',

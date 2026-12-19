@@ -48,6 +48,7 @@ interface PetDetailsViewProps {
 }
 
 const SECTIONS = [
+  { id: 'facts', label: 'Breed facts' },
   { id: 'care', label: 'Daily care' },
   { id: 'costs', label: 'Costs' },
   { id: 'health', label: 'Vaccines' },
@@ -194,7 +195,7 @@ export function PetDetailsView({
       {/* Section nav */}
       <nav className="section-nav" aria-label="On this page">
         <ul>
-          {SECTIONS.map((s) => (
+          {SECTIONS.filter((s) => s.id !== 'facts' || pet.facts?.length).map((s) => (
             <li key={s.id}>
               <a
                 href={`#${s.id}`}
@@ -254,6 +255,23 @@ export function PetDetailsView({
               {matchInfo.sufferingRiskNote}
             </Callout>
           )}
+        </section>
+      )}
+
+      {/* Breed facts */}
+      {pet.facts && pet.facts.length > 0 && (
+        <section id="facts" className="profile-section" aria-labelledby="facts-title">
+          <h2 id="facts-title" className="profile-section__title">
+            {pet.group ? `${pet.group} · ` : ''}Breed facts
+          </h2>
+          <dl className="facts-grid">
+            {pet.facts.map((f) => (
+              <div key={f.label} className="facts-grid__item">
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
       )}
 

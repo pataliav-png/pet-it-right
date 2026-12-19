@@ -5,6 +5,7 @@ import { NEW_CAT_PROFILES } from './newPets/cats';
 import { NEW_DOG_PROFILES } from './newPets/dogs';
 import { NEW_OTHER_PROFILES } from './newPets/others';
 import { NEW_FARM_PROFILES } from './newPets/farm';
+import { MORE_EXOTIC_PROFILES, NEW_INSECT_PROFILES } from './newPets/insectsExotics';
 
 const CORE_PET_PROFILES: PetProfile[] = [
   {
@@ -1283,6 +1284,22 @@ const CORE_PET_PROFILES: PetProfile[] = [
   },
 ];
 
+/** Types for the original exotics, so the Explore page can filter Exotics by Lizard, Snake, etc. */
+const EXISTING_GROUPS: Record<string, string> = {
+  'leopard-gecko': 'Lizard',
+  'crested-gecko': 'Lizard',
+  'bearded-dragon': 'Lizard',
+  'blue-tongued-skink': 'Lizard',
+  'corn-snake': 'Snake',
+  'ball-python': 'Snake',
+  'hermanns-tortoise': 'Turtle & tortoise',
+  'russian-tortoise': 'Turtle & tortoise',
+  'whites-tree-frog': 'Amphibian',
+  'pygmy-hedgehog': 'Small mammal',
+  'sugar-glider': 'Small mammal',
+  'land-hermit-crab': 'Crab',
+};
+
 export const PET_PROFILES: PetProfile[] = [
   ...CORE_PET_PROFILES,
   ...MORE_PET_PROFILES,
@@ -1290,5 +1307,7 @@ export const PET_PROFILES: PetProfile[] = [
   ...NEW_DOG_PROFILES,
   ...NEW_CAT_PROFILES,
   ...NEW_OTHER_PROFILES,
+  ...MORE_EXOTIC_PROFILES,
   ...NEW_FARM_PROFILES,
-];
+  ...NEW_INSECT_PROFILES,
+].map((p) => (p.group || !EXISTING_GROUPS[p.id] ? p : { ...p, group: EXISTING_GROUPS[p.id] }));

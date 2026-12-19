@@ -28,6 +28,16 @@ export default function PetsPage({ currency, matchResults }: PetsPageProps) {
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   const species = params.getAll('species');
+  /** Types (Cattle, Lizard…) available within the chosen species. */
+  const typeOptions = useMemo(() => {
+    if (species.length === 0) return [];
+    const seen = new Map<string, number>();
+    PET_PROFILES.forEach((p) => {
+      if (p.group && species.includes(p.category)) seen.set(p.group, (seen.get(p.group) ?? 0) + 1);
+    });
+    return [...seen.entries()];
+  }, [species.join('|')]); // eslint-disable-line react-hooks/exhaustive-deps
+  const types = params.getAll('type').filter((t) => typeOptions.some(([g]) => g === t));
   const care = params.getAll('care');
   const budget = params.get('budget');
   const apartment = params.get('apartment') === '1';
@@ -66,10 +76,11 @@ export default function PetsPage({ currency, matchResults }: PetsPageProps) {
     const list = PET_PROFILES.filter(
       (p) =>
         (species.length === 0 || species.includes(p.category)) &&
+        (types.length === 0 || (p.group !== undefined && types.includes(p.group))) &&
         (care.length === 0 || care.includes(p.careNeeded.level)) &&
         (!maxInr || p.monthlyMaintenance.inrMin <= maxInr) &&
         (!apartment || isApartmentFriendly(p)) &&
-        (!q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.tagline.toLowerCase().includes(q))
+        (!q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || (p.group ?? '').toLowerCase().includes(q) || p.tagline.toLowerCase().includes(q) || (p.facts ?? []).some((f) => f.value.toLowerCase().includes(q)))
     );
     const cmp: Record<SortKey, (a: PetProfile, b: PetProfile) => number> = {
       fit: (a, b) => (scores?.[b.id] ?? 0) - (scores?.[a.id] ?? 0),
@@ -79,9 +90,9 @@ export default function PetsPage({ currency, matchResults }: PetsPageProps) {
       'care-asc': (a, b) => careRank(a) - careRank(b),
     };
     return [...list].sort(cmp[sort] ?? cmp.name);
-  }, [species, care, budget, apartment, query, sort, scores]);
+  }, [species, types, care, budget, apartment, query, sort, scores]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const activeCount = species.length + care.length + (budget ? 1 : 0) + (apartment ? 1 : 0);
+  const activeCount = species.length + types.length + care.length + (budget ? 1 : 0) + (apartment ? 1 : 0);
   const countFor = (cat: string) => PET_PROFILES.filter((p) => p.category === cat).length;
 
   const filters = (
@@ -192,6 +203,19 @@ export default function PetsPage({ currency, matchResults }: PetsPageProps) {
               </select>
             </label>
           </div>
+
+          {typeOptions.length > 1 && (
+            <div className="explore__types" role="group" aria-label="Filter by type">
+              <Chip size="sm" selected={types.length === 0} onClick={() => update((p) => p.delete('type'))}>
+                All types
+              </Chip>
+              {typeOptions.map(([g, n]) => (
+                <Chip key={g} size="sm" selected={types.includes(g)} onClick={() => toggleMulti('type', g)}>
+                  {g} <span className="explore__type-count">{n}</span>
+                </Chip>
+              ))}
+            </div>
+          )}
 
           <p className="explore__count" aria-live="polite">
             Showing <strong>{pets.length}</strong> of {PET_PROFILES.length} pets

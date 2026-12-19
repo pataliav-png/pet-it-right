@@ -902,8 +902,8 @@ export const IMAGE_CREDITS: ImageCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Australian_Zebra_Finch_0A2A3013.jpg"
   },
   {
-    "subject": "Cow",
-    "path": "/images/pets/cow.jpg",
+    "subject": "Gir Cow",
+    "path": "/images/pets/gir-cow.jpg",
     "title": "Cow, breed Gir in Balacan, Mexico",
     "author": "Cvmontuy",
     "license": "CC BY-SA 4.0",
@@ -911,35 +911,8 @@ export const IMAGE_CREDITS: ImageCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Cow,_breed_Gir_in_Balacan,_Mexico.jpg"
   },
   {
-    "subject": "Horse",
-    "path": "/images/pets/horse.jpg",
-    "title": "Horse portrait 5195",
-    "author": "Dori",
-    "license": "CC BY-SA 3.0 us",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Horse_portrait_5195.jpg"
-  },
-  {
-    "subject": "Goat",
-    "path": "/images/pets/goat.jpg",
-    "title": "Goat by Sans",
-    "author": "Mediasans",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Goat_by_Sans.jpg"
-  },
-  {
-    "subject": "Sheep",
-    "path": "/images/pets/sheep.jpg",
-    "title": "Badgerface ewe, Wales",
-    "author": "Sam Sam",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Badgerface_ewe,_Wales.jpg"
-  },
-  {
-    "subject": "Duck",
-    "path": "/images/pets/duck.jpg",
+    "subject": "Pekin Duck",
+    "path": "/images/pets/pekin-duck.jpg",
     "title": "American Pekin Duck",
     "author": "Pat Hansen",
     "license": "CC BY-SA 4.0",
@@ -947,16 +920,7 @@ export const IMAGE_CREDITS: ImageCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:American_Pekin_Duck.jpg"
   },
   {
-    "subject": "Pig",
-    "path": "/images/pets/pig.jpg",
-    "title": "Snout Female Pig Sasatgre Oct24 A7CR 03732",
-    "author": "Timothy A. Gonsalves",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Snout_Female_Pig_Sasatgre_Oct24_A7CR_03732.jpg"
-  },
-  {
-    "subject": "Hen (Backyard Chicken)",
+    "subject": "Desi Hen (Backyard Chicken)",
     "path": "/images/pets/backyard-chicken.jpg",
     "title": "Portrait of a Hen (Unsplash)",
     "author": "Stephen Mierendorf schmirk",
@@ -1242,5 +1206,698 @@ export const IMAGE_CREDITS: ImageCredit[] = [
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Domestic_mini_lop_rabbit_lying_down_05.jpg"
+  },
+  {
+    "subject": "Sahiwal Cow",
+    "path": "/images/pets/sahiwal-cow.jpg",
+    "title": "Sahiwal- breed cow at the dairy unit attached to Bhai Ram Singh Memorial (Gurudwara) , Bhaini Sahib ,Ludhyana, Punjab ,India",
+    "author": "Harvinder Chandigarh",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sahiwal-_breed_cow_at_the_dairy_unit_attached_to_Bhai_Ram_Singh_Memorial_(Gurudwara)_,_Bhaini_Sahib_,Ludhyana,_Punjab_,India.JPG"
+  },
+  {
+    "subject": "Red Sindhi Cow",
+    "path": "/images/pets/red-sindhi-cow.jpg",
+    "title": "Sindhi 02",
+    "author": "Pavanaja",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sindhi_02.JPG"
+  },
+  {
+    "subject": "Tharparkar Cow",
+    "path": "/images/pets/tharparkar-cow.jpg",
+    "title": "White Sindhi",
+    "author": "JogiAsad",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:White_Sindhi.jpg"
+  },
+  {
+    "subject": "Kankrej Cow",
+    "path": "/images/pets/kankrej-cow.jpg",
+    "title": "Cattle breed Kutch IMG 1816",
+    "author": "Divya Mudappa",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cattle_breed_Kutch_IMG_1816.jpg"
+  },
+  {
+    "subject": "Ongole Cattle",
+    "path": "/images/pets/ongole-cow.jpg",
+    "title": "Ongole 02",
+    "author": "Pavanaja",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ongole_02.JPG"
+  },
+  {
+    "subject": "Vechur Cow",
+    "path": "/images/pets/vechur-cow.jpg",
+    "title": "Vechoor cow - 5",
+    "author": "Amjithps",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vechoor_cow_-_5.jpeg"
+  },
+  {
+    "subject": "Jersey Cow",
+    "path": "/images/pets/jersey-cow.jpg",
+    "title": "Jersey cow in Clear Brook, Virginia - Stierch",
+    "author": "Sarah Stierch",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jersey_cow_in_Clear_Brook,_Virginia_-_Stierch.jpg"
+  },
+  {
+    "subject": "Murrah Buffalo",
+    "path": "/images/pets/murrah-buffalo.jpg",
+    "title": "Murrah buffalo",
+    "author": "Kleomarlo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Murrah_buffalo.JPG"
+  },
+  {
+    "subject": "Mehsana Buffalo",
+    "path": "/images/pets/mehsana-buffalo.jpg",
+    "title": "Water buffalo bull, near Mehsana, Gujarat, India, 4",
+    "author": "Yann Forget",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Water_buffalo_bull,_near_Mehsana,_Gujarat,_India,_4.jpg"
+  },
+  {
+    "subject": "Marwari Horse",
+    "path": "/images/pets/marwari-horse.jpg",
+    "title": "Marwari Filly at the Kentucky Horse park (7998150435)",
+    "author": "Heather Moreton from Louisville, KY, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Marwari_Filly_at_the_Kentucky_Horse_park_(7998150435).jpg"
+  },
+  {
+    "subject": "Thoroughbred Horse",
+    "path": "/images/pets/thoroughbred-horse.jpg",
+    "title": "Chestnut horse head, all excited",
+    "author": "Louis",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chestnut_horse_head,_all_excited.jpg"
+  },
+  {
+    "subject": "Arabian Horse",
+    "path": "/images/pets/arabian-horse.jpg",
+    "title": "Horse head Arabian horse",
+    "author": "Dusan Bicanski",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Horse_head_Arabian_horse.jpg"
+  },
+  {
+    "subject": "Shetland Pony",
+    "path": "/images/pets/shetland-pony.jpg",
+    "title": "Haare und Frisuren 004 2021 10 30",
+    "author": "Friedrich Haag",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Haare_und_Frisuren_004_2021_10_30.jpg"
+  },
+  {
+    "subject": "Donkey",
+    "path": "/images/pets/donkey.jpg",
+    "title": "Batzberg (Dachsegg) - Equus asinus 2011-02-17 14-40-44",
+    "author": "Roland zh",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Batzberg_(Dachsegg)_-_Equus_asinus_2011-02-17_14-40-44.JPG"
+  },
+  {
+    "subject": "Camel (Bikaneri & Jaisalmeri)",
+    "path": "/images/pets/camel.jpg",
+    "title": "Dromedary Camel 15",
+    "author": "Ltshears",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dromedary_Camel_15.jpg"
+  },
+  {
+    "subject": "Beetal Goat",
+    "path": "/images/pets/beetal-goat.jpg",
+    "title": "Beetal Goat Faisalabad Panjab Pakistan (cropped)",
+    "author": "Marsmux",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beetal_Goat_Faisalabad_Panjab_Pakistan_(cropped).jpg"
+  },
+  {
+    "subject": "Sirohi Goat",
+    "path": "/images/pets/sirohi-goat.jpg",
+    "title": "Prabatsari Sirohi",
+    "author": "Akbarkq",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Prabatsari_Sirohi.JPG"
+  },
+  {
+    "subject": "Jamunapari Goat",
+    "path": "/images/pets/jamunapari-goat.jpg",
+    "title": "Jamunapari goat-2-RM Nagar-bangalore-India",
+    "author": "Yercaud-elango",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jamunapari_goat-2-RM_Nagar-bangalore-India.jpg"
+  },
+  {
+    "subject": "Black Bengal Goat",
+    "path": "/images/pets/black-bengal-goat.jpg",
+    "title": "Black Bengal Goat 00812",
+    "author": "No machine-readable author provided. Mamun2a assumed (based on copyright claims)",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Black_Bengal_Goat_00812.JPG"
+  },
+  {
+    "subject": "Barbari Goat",
+    "path": "/images/pets/barbari-goat.jpg",
+    "title": "Barbari goat",
+    "author": "Indusgf",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Barbari_goat.jpg"
+  },
+  {
+    "subject": "Boer Goat",
+    "path": "/images/pets/boer-goat.jpg",
+    "title": "Boer goat444",
+    "author": "Benjamint444",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Boer_goat444.jpg"
+  },
+  {
+    "subject": "Nigerian Dwarf Goat",
+    "path": "/images/pets/nigerian-dwarf-goat.jpg",
+    "title": "Nigerian Dwarf goat Brazil 2024",
+    "author": "RedrumCarol",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nigerian_Dwarf_goat_Brazil_2024.jpg"
+  },
+  {
+    "subject": "Marwari Sheep",
+    "path": "/images/pets/marwari-sheep.jpg",
+    "title": "SheepGoat",
+    "author": "Akmu.cazri",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:SheepGoat.jpg"
+  },
+  {
+    "subject": "Mini Pig (Pot-bellied)",
+    "path": "/images/pets/mini-pig.jpg",
+    "title": "Pot-bellied pig (5797170793)",
+    "author": "Kjetil Fjellheim from Bergen, Norway",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pot-bellied_pig_(5797170793).jpg"
+  },
+  {
+    "subject": "Large White Yorkshire Pig",
+    "path": "/images/pets/yorkshire-pig.jpg",
+    "title": "Large white pig in wallow",
+    "author": "Palmount45",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Large_white_pig_in_wallow.jpg"
+  },
+  {
+    "subject": "Duroc Pig",
+    "path": "/images/pets/duroc-pig.jpg",
+    "title": "20231102 - Rouxbio - 05",
+    "author": "Fabricio Cardenas",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20231102_-_Rouxbio_-_05.jpg"
+  },
+  {
+    "subject": "Kunekune Pig",
+    "path": "/images/pets/kunekune-pig.jpg",
+    "title": "Kunekune Pig at Hamilton Zoo",
+    "author": "Brian Gratwicke",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kunekune_Pig_at_Hamilton_Zoo.jpg"
+  },
+  {
+    "subject": "Kadaknath Chicken",
+    "path": "/images/pets/kadaknath.jpg",
+    "title": "கடக்நாத் சேவல் முக அமைப்பு",
+    "author": "Jegadeeswaran natarajan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E0%AE%95%E0%AE%9F%E0%AE%95%E0%AF%8D%E0%AE%A8%E0%AE%BE%E0%AE%A4%E0%AF%8D_%E0%AE%9A%E0%AF%87%E0%AE%B5%E0%AE%B2%E0%AF%8D_%E0%AE%AE%E0%AF%81%E0%AE%95_%E0%AE%85%E0%AE%AE%E0%AF%88%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AF%81.jpg"
+  },
+  {
+    "subject": "Aseel Chicken",
+    "path": "/images/pets/aseel.jpg",
+    "title": "Asil chicken Chicken breed",
+    "author": "V.Thamaraiselvi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Asil_chicken_Chicken_breed.jpg"
+  },
+  {
+    "subject": "Rhode Island Red",
+    "path": "/images/pets/rhode-island-red.jpg",
+    "title": "Rhode Island Red 2017",
+    "author": "Inohae",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rhode_Island_Red_2017.jpg"
+  },
+  {
+    "subject": "White Leghorn",
+    "path": "/images/pets/white-leghorn.jpg",
+    "title": "ARS-White Leghorn hen (cropped)",
+    "author": "Stephen Ausmus, USDA ARS",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:ARS-White_Leghorn_hen_(cropped).jpg"
+  },
+  {
+    "subject": "Silkie Chicken",
+    "path": "/images/pets/silkie.jpg",
+    "title": "A muffed silkie cock in Gyeonggido Gwangju",
+    "author": "Drcbrothephotographer",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:A_muffed_silkie_cock_in_Gyeonggido_Gwangju.jpg"
+  },
+  {
+    "subject": "Khaki Campbell Duck",
+    "path": "/images/pets/khaki-campbell.jpg",
+    "title": "Khaki Campbell female",
+    "author": "Keith",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Khaki_Campbell_female.jpg"
+  },
+  {
+    "subject": "Indian Runner Duck",
+    "path": "/images/pets/indian-runner-duck.jpg",
+    "title": "Indische loopeend",
+    "author": "Klaas van Buiten",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Indische_loopeend.jpg"
+  },
+  {
+    "subject": "Muscovy Duck",
+    "path": "/images/pets/muscovy-duck.jpg",
+    "title": "Muscovy duck head at golden hour in Don Det Laos",
+    "author": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Muscovy_duck_head_at_golden_hour_in_Don_Det_Laos.jpg"
+  },
+  {
+    "subject": "Turkey",
+    "path": "/images/pets/turkey.jpg",
+    "title": "Male Domestic Turkey (Spanish Black) (18201422872)",
+    "author": "Esin Üstün from Istanbul, Turkey",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Male_Domestic_Turkey_(Spanish_Black)_(18201422872).jpg"
+  },
+  {
+    "subject": "Domestic Goose",
+    "path": "/images/pets/goose.jpg",
+    "title": "Domesticated goose head, Chaguaramal, Venezuela",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Domesticated_goose_head,_Chaguaramal,_Venezuela.jpg"
+  },
+  {
+    "subject": "Guinea Fowl (Titar)",
+    "path": "/images/pets/guinea-fowl.jpg",
+    "title": "Helmeted Guineafowl (2405531232)",
+    "author": "William Warby from London, England",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Helmeted_Guineafowl_(2405531232).jpg"
+  },
+  {
+    "subject": "Ant Colony (Formicarium)",
+    "path": "/images/pets/ant-colony.jpg",
+    "title": "Camponotus herculeanus queen high res",
+    "author": "Richard Bartz, Munich Makro Freak",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Camponotus_herculeanus_queen_high_res.jpg"
+  },
+  {
+    "subject": "Indian Honey Bee (Apis cerana)",
+    "path": "/images/pets/indian-honey-bee.jpg",
+    "title": "Apis cerana in Beijing's Haidian Park",
+    "author": "星外之神",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Apis_cerana_in_Beijing%27s_Haidian_Park.jpg"
+  },
+  {
+    "subject": "Silkworm (Bombyx mori)",
+    "path": "/images/pets/silkworm.jpg",
+    "title": "Guselena y Gussi -Los gusanos de seda (Bombyx mori) de Javier y Oscar (8880058710)",
+    "author": "jacilluch",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Guselena_y_Gussi_-Los_gusanos_de_seda_(Bombyx_mori)_de_Javier_y_Oscar_(8880058710).jpg"
+  },
+  {
+    "subject": "Indian Stick Insect",
+    "path": "/images/pets/indian-stick-insect.jpg",
+    "title": "2013-03-09 Indische Stabschrecke carausius morosus anagoria",
+    "author": "Anagoria",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2013-03-09_Indische_Stabschrecke_carausius_morosus_anagoria.JPG"
+  },
+  {
+    "subject": "Praying Mantis",
+    "path": "/images/pets/praying-mantis.jpg",
+    "title": "Praying Mantis Imádkozó Sáska (100963719)",
+    "author": "Benjamin Balazs",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Praying_Mantis_Im%C3%A1dkoz%C3%B3_S%C3%A1ska_(100963719).jpeg"
+  },
+  {
+    "subject": "Madagascar Hissing Cockroach",
+    "path": "/images/pets/hissing-cockroach.jpg",
+    "title": "Female Madagascar hissing cockroach",
+    "author": "Almabes at English Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Female_Madagascar_hissing_cockroach.JPG"
+  },
+  {
+    "subject": "Rhinoceros Beetle",
+    "path": "/images/pets/rhinoceros-beetle.jpg",
+    "title": "Xylotrupes socrates (Siamese rhinoceros beetle)",
+    "author": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Xylotrupes_socrates_(Siamese_rhinoceros_beetle).jpg"
+  },
+  {
+    "subject": "Mealworm Beetle Colony",
+    "path": "/images/pets/mealworm-beetle.jpg",
+    "title": "Tenebrio molitor MHNT Fronton",
+    "author": "Didier Descouens",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tenebrio_molitor_MHNT_Fronton.jpg"
+  },
+  {
+    "subject": "Lime Butterfly (Rearing Kit)",
+    "path": "/images/pets/lime-butterfly.jpg",
+    "title": "Common Lime Butterfly Papilio demoleus UP by Kadavoor",
+    "author": "Jeevan Jose, Kerala, India",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Common_Lime_Butterfly_Papilio_demoleus_UP_by_Kadavoor.jpg"
+  },
+  {
+    "subject": "Green Iguana",
+    "path": "/images/pets/green-iguana.jpg",
+    "title": "Iguana iguana male head",
+    "author": "Ianaré Sévi",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Iguana_iguana_male_head.jpg"
+  },
+  {
+    "subject": "Veiled Chameleon",
+    "path": "/images/pets/veiled-chameleon.jpg",
+    "title": "Veiled Chameleon in Artis themepark, South Korea",
+    "author": "Drcbrothephotographer",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Veiled_Chameleon_in_Artis_themepark,_South_Korea.jpg"
+  },
+  {
+    "subject": "Uromastyx (Spiny-tailed Lizard)",
+    "path": "/images/pets/uromastyx.jpg",
+    "title": "Uromastyx aegyptia (Kuwait)",
+    "author": "Aboyahia74",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Uromastyx_aegyptia_(Kuwait).jpg"
+  },
+  {
+    "subject": "African Fat-tailed Gecko",
+    "path": "/images/pets/fat-tailed-gecko.jpg",
+    "title": "Hemitheconyx caudicinctus",
+    "author": "Unknown",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Hemitheconyx_caudicinctus.jpg"
+  },
+  {
+    "subject": "Ackie Monitor (Ridge-tailed)",
+    "path": "/images/pets/ackie-monitor.jpg",
+    "title": "Ackies Dwarf Monitor",
+    "author": "Mark Dumont",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ackies_Dwarf_Monitor.jpg"
+  },
+  {
+    "subject": "Gargoyle Gecko",
+    "path": "/images/pets/gargoyle-gecko.jpg",
+    "title": "Rhacodactylus auriculatus 14.11.2013",
+    "author": "Eveha",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rhacodactylus_auriculatus_14.11.2013.JPG"
+  },
+  {
+    "subject": "California Kingsnake",
+    "path": "/images/pets/california-kingsnake.jpg",
+    "title": "California kingsnake front (8122437969)",
+    "author": "Pacific Southwest Region USFWS from Sacramento, US",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:California_kingsnake_front_(8122437969).jpg"
+  },
+  {
+    "subject": "Milk Snake",
+    "path": "/images/pets/milk-snake.jpg",
+    "title": "Eastern Milksnake (Lampropeltis triangulum) - 2",
+    "author": "Peter Paplanus",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Eastern_Milksnake_(Lampropeltis_triangulum)_-_2.jpg"
+  },
+  {
+    "subject": "Western Hognose Snake",
+    "path": "/images/pets/western-hognose.jpg",
+    "title": "Western Hognose Snake (Heterodon nasicus). (c8d8127e-155d-451f-679b-0e236df6f0f2)",
+    "author": "NPS Photo",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Western_Hognose_Snake_(Heterodon_nasicus)._(c8d8127e-155d-451f-679b-0e236df6f0f2).jpg"
+  },
+  {
+    "subject": "Kenyan Sand Boa",
+    "path": "/images/pets/kenyan-sand-boa.jpg",
+    "title": "Gongylophis colubrinus loveridgei",
+    "author": "Viki at German Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Gongylophis_colubrinus_loveridgei.jpg"
+  },
+  {
+    "subject": "Red-eared Slider Turtle",
+    "path": "/images/pets/red-eared-slider.jpg",
+    "title": "Red-eared slider (Trachemys scripta elegans)",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Red-eared_slider_(Trachemys_scripta_elegans).jpg"
+  },
+  {
+    "subject": "Sulcata Tortoise (African Spurred)",
+    "path": "/images/pets/sulcata-tortoise.jpg",
+    "title": "Centrochelys sulcata - Maroparque 01",
+    "author": "H. Zell",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Centrochelys_sulcata_-_Maroparque_01.jpg"
+  },
+  {
+    "subject": "Red-footed Tortoise",
+    "path": "/images/pets/red-footed-tortoise.jpg",
+    "title": "Tortuga morrocoy Sabanero",
+    "author": "Flints",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tortuga_morrocoy_Sabanero.jpg"
+  },
+  {
+    "subject": "Axolotl",
+    "path": "/images/pets/axolotl.jpg",
+    "title": "6 maja 06 r. ZOO 204",
+    "author": "Monika Korzeniec",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:6_maja_06_r._ZOO_204.jpg"
+  },
+  {
+    "subject": "Pacman Frog (Horned Frog)",
+    "path": "/images/pets/pacman-frog.jpg",
+    "title": "Mr Wiggles 7-20-07 (870844637)",
+    "author": "Melanie Mae Bryan from Greensboro, NC, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mr_Wiggles_7-20-07_(870844637).jpg"
+  },
+  {
+    "subject": "Oriental Fire-bellied Toad",
+    "path": "/images/pets/fire-bellied-toad.jpg",
+    "title": "Bombina orientalis (dorsal view), Cretaceous Garden, Royal Tyrrell Museum, Drumheller, Alberta, 2025-07-13 01",
+    "author": "Chris Woodrich",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bombina_orientalis_(dorsal_view),_Cretaceous_Garden,_Royal_Tyrrell_Museum,_Drumheller,_Alberta,_2025-07-13_01.jpg"
+  },
+  {
+    "subject": "Chilean Rose Tarantula",
+    "path": "/images/pets/chilean-rose-tarantula.jpg",
+    "title": "Grammostola rosea 0zz",
+    "author": "Photo by David J. Stang",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Grammostola_rosea_0zz.jpg"
+  },
+  {
+    "subject": "Jaffarabadi Buffalo",
+    "path": "/images/pets/jaffarabadi-buffalo.jpg",
+    "title": "Jafarabadi buffalo in village",
+    "author": "संतोष गोरे",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jafarabadi_buffalo_in_village.jpg"
+  },
+  {
+    "subject": "Surti Buffalo",
+    "path": "/images/pets/surti-buffalo.jpg",
+    "title": "Water buffalo bull, near Mehsana, Gujarat, India, 2",
+    "author": "Yann Forget",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Water_buffalo_bull,_near_Mehsana,_Gujarat,_India,_2.jpg"
+  },
+  {
+    "subject": "Deccani Sheep",
+    "path": "/images/pets/deccani-sheep.jpg",
+    "title": "Edka (sheep)",
+    "author": "शांताराम पंदेरे",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Edka_(sheep).jpg"
+  },
+  {
+    "subject": "Nellore Sheep",
+    "path": "/images/pets/nellore-sheep.jpg",
+    "title": "A male goat(capra aegagrus hircus) at R. Tallavalasa, Andhra Pradesh",
+    "author": "Adityamadhav83",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_male_goat(capra_aegagrus_hircus)_at_R._Tallavalasa,_Andhra_Pradesh.jpg"
+  },
+  {
+    "subject": "Giriraja & Vanaraja Chicken",
+    "path": "/images/pets/giriraja.jpg",
+    "title": "Indian village 26",
+    "author": "Shrinivaskulkarni1388",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Indian_village_26.jpg"
+  },
+  {
+    "subject": "Ghungroo Pig",
+    "path": "/images/pets/ghungroo-pig.jpg",
+    "title": "Mithun-Jang at Choklangan Village",
+    "author": "Mongtson chiu",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mithun-Jang_at_Choklangan_Village.jpg"
+  },
+  {
+    "subject": "Kathiawari Horse",
+    "path": "/images/pets/kathiawari-horse.jpg",
+    "title": "Kathi breed",
+    "author": "Raghvendra99674010",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kathi_breed.jpg"
+  },
+  {
+    "subject": "Merino Sheep",
+    "path": "/images/pets/merino-sheep.jpg",
+    "title": "Jr. Show Reserve Champion Merino Ewe (44505794334)",
+    "author": "Keystone International",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jr._Show_Reserve_Champion_Merino_Ewe_(44505794334).jpg"
+  },
+  {
+    "subject": "Chinese Water Dragon",
+    "path": "/images/pets/chinese-water-dragon.jpg",
+    "title": "Physignathus cocincinus chinese green water dragon toronto zoo jan 08 2",
+    "author": "Theonlysilentbob",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Physignathus_cocincinus_chinese_green_water_dragon_toronto_zoo_jan_08_2.jpg"
+  },
+  {
+    "subject": "Japanese Quail (Bater)",
+    "path": "/images/pets/japanese-quail.jpg",
+    "title": "Coturnix japonica, Yehliu, Taiwan 4",
+    "author": "孫鋒 林 from Taipei, Taiwan",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Coturnix_japonica,_Yehliu,_Taiwan_4.jpg"
+  },
+  {
+    "subject": "Nili-Ravi Buffalo",
+    "path": "/images/pets/nili-ravi-buffalo.jpg",
+    "title": "Buffalo-مج",
+    "author": "Jugni",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Buffalo-%D9%85%D8%AC.jpg"
+  },
+  {
+    "subject": "Holstein Friesian Cow",
+    "path": "/images/pets/holstein-cow.jpg",
+    "title": "Tethered bull Holstein Mexico p2",
+    "author": "Cvmontuy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tethered_bull_Holstein_Mexico_p2.jpg"
+  },
+  {
+    "subject": "Manipuri Pony",
+    "path": "/images/pets/manipuri-pony.jpg",
+    "title": "A Classical Meitei sculpture of an ancient Meitei cavalry soldier, trying to throw an Arambai weapon backwards (traditionally towards the pursuing enemies), while riding on a galloping Meitei horse (Manipuri pony) 05",
+    "author": "Haoreima",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_Classical_Meitei_sculpture_of_an_ancient_Meitei_cavalry_soldier,_trying_to_throw_an_Arambai_weapon_backwards_(traditionally_towards_the_pursuing_enemies),_while_riding_on_a_galloping_Meitei_horse_(Manipuri_pony)_05.jpg"
   }
 ];
