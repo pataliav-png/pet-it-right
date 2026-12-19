@@ -1,4 +1,5 @@
 import type { AnimalArchetype } from '../data/personalities';
+import { petImageFocus } from '../data/imageFocus';
 
 /**
  * Instagram Story card (1080 × 1920): a celebratory "It's a match!" reveal with
@@ -55,12 +56,20 @@ function drawCover(
   y: number,
   w: number,
   h: number,
-  focusY = 0.35
+  focusY = 0.35,
+  zoom = 1
 ) {
-  const scale = Math.max(w / img.width, h / img.height);
+  const scale = Math.max(w / img.width, h / img.height) * zoom;
   const dw = img.width * scale;
   const dh = img.height * scale;
-  ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) * focusY, dw, dh);
+  if (!/\/images\/pets\//.test(img.src)) {
+    ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) * focusY, dw, dh);
+    return;
+  }
+  // Pet photos: put the animal's head as near the middle of the frame as the photo allows.
+  const [fx, fy] = petImageFocus(img.src).map((v) => v / 100);
+  const clamp = (v: number, lo: number) => Math.min(0, Math.max(lo, v));
+  ctx.drawImage(img, x + clamp(w / 2 - fx * dw, w - dw), y + clamp(h / 2 - fy * dh, h - dh), dw, dh);
 }
 
 function fitFont(ctx: CanvasRenderingContext2D, text: string, weightFamily: (px: number) => string, maxPx: number, maxWidth: number) {
@@ -267,7 +276,7 @@ export async function renderStoryCard({ archetype, name, percent, traits = [], r
   ctx.clip();
   ctx.fillStyle = NAVY_2;
   ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-  drawCover(ctx, img, cx - r, cy - r, r * 2, r * 2, 0.32);
+  drawCover(ctx, img, cx - r, cy - r, r * 2, r * 2, 0.32, 1.25);
   ctx.restore();
 
   sparkle(ctx, cx - r - 40, cy - r + 40, 30, '#ffffff');
