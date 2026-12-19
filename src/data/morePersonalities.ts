@@ -1,5 +1,5 @@
 /**
- * Personality archetypes for the remaining pets, so every one of the 100 pets on the site
+ * Personality archetypes for the remaining pets, so every one of the 106 pets on the site
  * can be a Personality Check result. Traits: [energy, social, affection, routine, night, bold, voice], each -2 … +2.
  */
 import type { AnimalArchetype, TraitVector } from './personalities';
@@ -65,7 +65,7 @@ const ROWS: Row[] = [
   ['green-cheeked-conure', 'Green-Cheeked Conure', 'The Pocket Clown', 'Playful, cuddly and a little cheeky. You would live in a hoodie pocket if allowed.', 'High & snuggly', 'Afternoon Play', 'Snuggles and silly games', 'Devon Rex', 'British Shorthair', [1, 1, 2, -1, 0, 1, 1]],
   ['society-finch', 'Society Finch', 'The Peacekeeper', 'Gentle, social and allergic to drama. You get along with absolutely everyone.', 'Easygoing group', 'Morning Hangout', 'Peaceful company', 'Zebra Finch', 'Chihuahua', [0, 2, 0, 1, -1, -2, 0]],
   ['fancy-pigeon', 'Fancy Pigeon', 'The Homing Romantic', 'Loyal, steady and always finding your way back home to your person.', 'Calm & loyal', 'Dawn Flight', 'Coming home to you', 'Lovebird Pair', 'Ferret', [0, 1, 1, 2, -2, 0, -1]],
-  ['backyard-chicken', 'Backyard Chicken', 'The Early-Rising Gossip', 'Up with the sun, loud about it and always in the middle of the flock news.', 'Social, scheduled', '5:30 AM Announcement', 'Treats and gossip', 'Budgie Pair', 'Bengal Cat', [1, 2, 0, 2, -2, 0, 2]],
+  ['backyard-chicken', 'Hen', 'The Early-Rising Gossip', 'Up with the sun, loud about it and always in the middle of the flock news.', 'Social, scheduled', '5:30 AM Announcement', 'Treats and gossip', 'Budgie Pair', 'Bengal Cat', [1, 2, 0, 2, -2, 0, 2]],
   ['pacific-parrotlet', 'Pacific Parrotlet', 'The Pint-Sized Diva', 'Tiny, fearless and full of attitude. You pick your person and guard them.', 'One person, fiercely', 'Anytime', 'Loyal one-on-one time', 'Chihuahua', 'Great Dane', [1, -1, 1, 0, 0, 2, 1]],
 
   // ---- Small pets ---------------------------------------------------------
@@ -93,6 +93,14 @@ const ROWS: Row[] = [
   ['whites-tree-frog', 'White’s Tree Frog', 'The Sleepy Smiler', 'Calm, smiley and nocturnal. You nap all day and serenade the night.', 'Low', 'Night Song', 'Being left to chill', 'Crested Gecko', 'Border Collie', [-2, 0, 0, 0, 2, -1, 0]],
   ['land-hermit-crab', 'Hermit Crab', 'The Shy Nester', 'Social with your crew, shy with everyone else. You come out at night to redecorate.', 'Crew only', 'Night Shopping', 'A safe shell and good company', 'Neon Tetra', 'Beagle', [0, 2, -1, 0, 2, -2, -2]],
   ['russian-tortoise', 'Russian Tortoise', 'The Stubborn Little Tank', 'Slow, sure and surprisingly bold. You go where you want, when you want.', 'Solo', 'Midday Sunbath', 'Respecting your pace', 'Hermann’s Tortoise', 'Sun Conure', [-1, -1, -1, 1, -1, 2, -2]],
+
+  // ---- Farm animals -------------------------------------------------------
+  ['cow', 'Cow', 'The Gentle Grounding Force', 'Calm, kind and steady as the sunrise. People feel safe the moment you walk in.', 'Slow & steady', '6:00 AM Chai', 'Quiet company', 'Sheep', 'Goat', [-2, 1, 1, 2, -2, -1, 0]],
+  ['horse', 'Horse', 'The Free-Spirited Loyalist', 'Strong, sensitive and made for open roads. Earn your trust and you will carry them anywhere.', 'High outdoors', 'Golden-Hour Ride', 'Adventures side by side', 'Border Collie', 'Persian Cat', [2, 0, 1, 1, -1, 2, -2]],
+  ['goat', 'Goat', 'The Lovable Troublemaker', 'Curious, loud and climbing on things you were told not to. Rules are just puzzles to you.', 'Chaotic good', 'Whenever the gate is open', 'Mischief together', 'Beagle', 'British Shorthair', [2, 1, 1, -2, -1, 2, 2]],
+  ['sheep', 'Sheep', 'The Cosy Group-Chat Regular', 'Gentle, loyal to your crew and happiest when everyone sticks to the plan.', 'Squad mode', 'Morning Graze', 'Doing everything together', 'Cow', 'Ferret', [-1, 2, 0, 2, -1, -2, -1]],
+  ['duck', 'Duck', 'The Cheerful Chatterbox', 'Waddling through life with a joke and a splash. You make every walk a parade.', 'Bubbly & social', 'Rainy-Day Splash', 'Talking all day', 'Hen', 'Ball Python', [1, 2, 1, 1, -1, 0, 2]],
+  ['pig', 'Pig', 'The Secretly Brilliant Snuggler', 'Smarter than anyone expects and softer than anyone knows. You love snacks, naps and your people.', 'Warm but picky', 'Snack-Time Strategy', 'Belly rubs and treats', 'Labrador Retriever', 'Siamese Cat', [0, 1, 2, -1, 0, 1, 1]],
 ];
 
 const toTraits = ([energy, social, affection, routine, night, bold, voice]: Row[9]): TraitVector => ({

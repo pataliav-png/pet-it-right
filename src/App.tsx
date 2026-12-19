@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Route, Routes, useNavigate } from 'react-router';
 import { detectCurrency } from './utils/detectCurrency';
 import { LoginGate } from './components/LoginGate';
-import { ANIMAL_ARCHETYPES } from './data/personalities';
 import { isCloudAuth, logOut, restoreSession, updateProfile } from './lib/auth';
 import type { AuthMode } from './components/AuthModal';
 import { ScrollToTop } from './components/layout/ScrollToTop';
@@ -337,13 +336,6 @@ export function App() {
               path={ROUTES.personality}
               element={
                 <SimplePage title="Personality check" description="A playful quiz that matches your personality with a pet.">
-                  <LoginGate
-                    user={currentUser}
-                    feature="the Personality Check"
-                    blurb="16 quick questions, 36 animal personalities and a celebratory Insta Story card of your match. Your result is saved to your account."
-                    previewImages={ANIMAL_ARCHETYPES.slice(0, 6).map((a) => a.imageUrl)}
-                    onRequireAuth={requireAuth}
-                  >
                   <PetPersonalityQuiz
                     user={currentUser}
                     onRequireAuth={requireAuth}
@@ -351,7 +343,6 @@ export function App() {
                     onSelectPetDetails={handleSelectPetDetails}
                     onGoToDeserveQuiz={() => navigate(ROUTES.match)}
                   />
-                  </LoginGate>
                 </SimplePage>
               }
             />

@@ -233,21 +233,6 @@ function catKit(p: PetProfile): KitItem[] {
 
 function birdKit(p: PetProfile): KitItem[] {
   const id = p.id;
-  if (id === 'backyard-chicken') {
-    return [
-      item('chk-coop', 'must', 'home', 'Predator-proof coop with run', 'Mongooses, dogs and birds of prey are the biggest threat; use welded mesh.', 18000, 'chicken coop with run'),
-      item('chk-nest', 'must', 'home', 'Nesting boxes + straw bedding', 'One box per 3–4 hens keeps eggs clean.', 1500, 'chicken nesting box'),
-      item('chk-feed', 'must', 'food', 'Layer feed', 'Balanced protein for laying hens.', 1600, 'layer feed chicken'),
-      item('chk-feeder', 'must', 'bowl', 'Hanging feeder', 'Keeps feed dry and off the floor.', 900, 'hanging chicken feeder'),
-      item('chk-water', 'must', 'water', 'Nipple / cup waterer', 'Clean water all day, even in summer heat.', 900, 'chicken nipple waterer'),
-      item('chk-grit', 'daily', 'pill', 'Grit + oyster shell', 'Grit helps digestion; oyster shell gives calcium for strong shells.', 600, 'oyster shell grit chicken'),
-      item('chk-perch', 'daily', 'home', 'Wide roosting perch', 'Hens sleep on flat, wide perches.', 600, 'chicken roosting perch'),
-      item('chk-dust', 'daily', 'bath', 'Dust-bath tub + sand', 'Dust baths control mites naturally.', 500, 'chicken dust bath'),
-      item('chk-mite', 'daily', 'shield', 'Mite & lice powder (vet-advised)', 'Check under wings monthly.', 450, 'poultry mite powder'),
-      item('chk-scrap', 'fun', 'toy', 'Treat ball / scratch grains', 'Foraging keeps the flock busy and calm.', 400, 'chicken treat ball'),
-      item('chk-shade', 'fun', 'heat', 'Shade net for the run', 'Chickens overheat fast in Indian summers.', 1200, 'shade net green'),
-    ];
-  }
   if (id === 'fancy-pigeon') {
     return [
       item('pig-loft', 'must', 'home', 'Pigeon loft / large aviary', 'Needs a dry, airy space with a landing board.', 9000, 'pigeon loft cage'),
@@ -596,6 +581,104 @@ function exoticKit(p: PetProfile): KitItem[] {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Farm animals
+// ---------------------------------------------------------------------------
+
+function farmKit(p: PetProfile): KitItem[] {
+  const shared = [
+    item('farm-vet', 'must', 'shield', 'Livestock first-aid kit', 'Wound spray, bandages and a thermometer for small emergencies before the vet arrives.', 1200, 'livestock first aid kit'),
+    item('farm-deworm', 'daily', 'pill', 'Dewormer (vet-advised) + tick spray', 'Grazing animals pick up worms and ticks all year in India.', 900, 'livestock dewormer tick spray'),
+  ];
+  switch (p.id) {
+    case 'backyard-chicken':
+      return [
+      item('chk-coop', 'must', 'home', 'Predator-proof coop with run', 'Mongooses, dogs and birds of prey are the biggest threat; use welded mesh.', 18000, 'chicken coop with run'),
+      item('chk-nest', 'must', 'home', 'Nesting boxes + straw bedding', 'One box per 3–4 hens keeps eggs clean.', 1500, 'chicken nesting box'),
+      item('chk-feed', 'must', 'food', 'Layer feed', 'Balanced protein for laying hens.', 1600, 'layer feed chicken'),
+      item('chk-feeder', 'must', 'bowl', 'Hanging feeder', 'Keeps feed dry and off the floor.', 900, 'hanging chicken feeder'),
+      item('chk-water', 'must', 'water', 'Nipple / cup waterer', 'Clean water all day, even in summer heat.', 900, 'chicken nipple waterer'),
+      item('chk-grit', 'daily', 'pill', 'Grit + oyster shell', 'Grit helps digestion; oyster shell gives calcium for strong shells.', 600, 'oyster shell grit chicken'),
+      item('chk-perch', 'daily', 'home', 'Wide roosting perch', 'Hens sleep on flat, wide perches.', 600, 'chicken roosting perch'),
+      item('chk-dust', 'daily', 'bath', 'Dust-bath tub + sand', 'Dust baths control mites naturally.', 500, 'chicken dust bath'),
+      item('chk-mite', 'daily', 'shield', 'Mite & lice powder (vet-advised)', 'Check under wings monthly.', 450, 'poultry mite powder'),
+      item('chk-scrap', 'fun', 'toy', 'Treat ball / scratch grains', 'Foraging keeps the flock busy and calm.', 400, 'chicken treat ball'),
+      item('chk-shade', 'fun', 'heat', 'Shade net for the run', 'Chickens overheat fast in Indian summers.', 1200, 'shade net green'),
+    ];
+    case 'cow':
+      return [
+        item('cow-shed', 'must', 'home', 'Covered shed with rubber floor mat', 'A dry, non-slip floor prevents hoof and udder problems.', 25000, 'cow mat rubber'),
+        item('cow-trough', 'must', 'bowl', 'Feed trough + water trough', 'Cows drink 50–80 litres a day; keep water clean and always full.', 4500, 'cattle water trough'),
+        item('cow-fodder', 'must', 'food', 'Green fodder + dry straw supply', 'The bulk of the diet; plan a steady supply all year.', 5000, 'chaff cutter fodder'),
+        item('cow-feed', 'must', 'food', 'Cattle feed + mineral mixture', 'Minerals prevent fertility and bone problems.', 2500, 'cattle mineral mixture'),
+        item('cow-rope', 'must', 'leash', 'Soft halter & tethering rope', 'For safe handling and vet visits.', 600, 'cow halter rope'),
+        item('cow-brush', 'daily', 'brush', 'Cattle grooming brush', 'Removes dirt and ticks, and cows love it.', 500, 'cattle grooming brush'),
+        item('cow-milk', 'daily', 'bath', 'Steel milking bucket + teat dip', 'Clean milking prevents mastitis.', 1500, 'stainless steel milking bucket'),
+        item('cow-fan', 'fun', 'heat', 'Shed fan / mister', 'Cooling keeps cows comfortable in summer.', 3000, 'shed fan cattle'),
+        item('cow-lick', 'fun', 'food', 'Mineral lick block', 'Cows love to lick it between meals.', 400, 'mineral lick block cattle'),
+        ...shared,
+      ];
+    case 'horse':
+      return [
+        item('hs-stable', 'must', 'home', 'Stable with rubber mats + bedding', 'Soft, dry bedding protects legs and hooves.', 30000, 'horse stable mat'),
+        item('hs-tack', 'must', 'leash', 'Head collar + lead rope', 'Everyday handling and tying up.', 1500, 'horse head collar lead rope'),
+        item('hs-saddle', 'must', 'leash', 'Fitted saddle, pad & bridle', 'A badly fitting saddle causes back pain; get it fitted.', 25000, 'horse saddle set'),
+        item('hs-hay', 'must', 'food', 'Good hay + horse feed', 'Horses need forage all day to avoid colic.', 9000, 'horse feed'),
+        item('hs-water', 'must', 'water', 'Large water bucket / trough', 'Horses drink 30–50 L a day.', 1500, 'horse water bucket'),
+        item('hs-groom', 'daily', 'brush', 'Grooming kit + hoof pick', 'Pick hooves daily and brush before riding.', 1500, 'horse grooming kit hoof pick'),
+        item('hs-fly', 'daily', 'shield', 'Fly spray + fly mask', 'Flies are a constant summer irritation.', 1200, 'horse fly mask spray'),
+        item('hs-helmet', 'daily', 'shield', 'Riding helmet (for you)', 'Never ride without one.', 3500, 'riding helmet'),
+        item('hs-lick', 'fun', 'food', 'Salt lick + treats', 'Salt replaces what they sweat out.', 500, 'horse salt lick'),
+        item('hs-toy', 'fun', 'toy', 'Stable toy / hay net', 'Slow feeding keeps them busy and calm.', 900, 'horse hay net'),
+        ...shared,
+      ];
+    case 'goat':
+    case 'sheep': {
+      const goat = p.id === 'goat';
+      return [
+        item('gs-shelter', 'must', 'home', 'Raised slatted shelter', goat ? 'Goats hate wet ground; a raised floor keeps hooves healthy.' : 'Keeps the flock dry and safe at night.', 12000, 'goat shed raised platform'),
+        item('gs-fence', 'must', 'shield', goat ? 'Tall, sturdy goat fencing' : 'Woven-wire fencing', goat ? 'Goats climb and squeeze; 1.2 m+ fencing is a must.' : 'Keeps the flock in and stray dogs out.', 9000, goat ? 'goat fence wire mesh' : 'sheep fence woven wire'),
+        item('gs-feeder', 'must', 'bowl', 'Hay rack + feed trough', 'Keeps fodder off the ground and clean.', 1500, 'goat hay feeder'),
+        item('gs-water', 'must', 'water', 'Water trough', 'Fresh water all day.', 900, 'goat water trough'),
+        item('gs-feed', 'must', 'food', goat ? 'Goat feed + mineral mix' : 'Sheep feed + mineral mix (no copper)', goat ? 'Grain ration plus minerals for healthy kids and milk.' : 'Sheep are poisoned by too much copper; use a sheep-only mix.', 1500, goat ? 'goat feed mineral mixture' : 'sheep mineral mix'),
+        item('gs-hoof', 'daily', 'scissors', 'Hoof trimmers', 'Trim every 6–8 weeks to prevent lameness.', 700, 'goat hoof trimmer'),
+        item('gs-brush', 'daily', 'brush', goat ? 'Grooming brush' : 'Hand shears or shearing service', goat ? 'Brushing helps you spot ticks early.' : 'Woolly sheep must be shorn before summer.', goat ? 400 : 2500, goat ? 'goat grooming brush' : 'sheep shears'),
+        item('gs-collar', 'daily', 'tag', 'Collars + ID tags', 'Easy handling and identification.', 500, 'goat collar'),
+        item('gs-toy', 'fun', goat ? 'toy' : 'home', goat ? 'Climbing platform / spools' : 'Shade sail for the paddock', goat ? 'Goats love to climb and play king of the castle.' : 'Shade keeps the flock cool in summer.', 2000, goat ? 'goat climbing platform' : 'shade sail'),
+        ...shared,
+      ];
+    }
+    case 'duck':
+      return [
+        item('dk-house', 'must', 'home', 'Predator-proof duck house', 'Ducks sleep on the floor and must be locked in at night.', 8000, 'duck house'),
+        item('dk-pool', 'must', 'bath', 'Kiddie pool or small pond', 'Ducks need water to clean their eyes, nostrils and feathers.', 2500, 'kiddie pool'),
+        item('dk-water', 'must', 'water', 'Deep drinker', 'Deep enough to dunk the whole bill.', 700, 'duck waterer'),
+        item('dk-feed', 'must', 'food', 'Duck / waterfowl feed + niacin', 'Ducklings need extra niacin for strong legs.', 1200, 'duck feed'),
+        item('dk-feeder', 'must', 'bowl', 'Feeder', 'Keeps feed out of the mud.', 600, 'poultry feeder'),
+        item('dk-straw', 'daily', 'litter', 'Straw bedding', 'Ducks are wet; change bedding often.', 500, 'straw bedding'),
+        item('dk-grit', 'daily', 'pill', 'Grit + oyster shell', 'Digestion and strong eggshells.', 400, 'oyster shell grit poultry'),
+        item('dk-greens', 'fun', 'food', 'Duckweed & peas treats', 'Healthy treats they forage for in water.', 300, 'duck treats'),
+        item('dk-shade', 'fun', 'heat', 'Shade net', 'Shade for hot afternoons.', 1200, 'shade net green'),
+        ...shared,
+      ];
+    case 'pig':
+      return [
+        item('pg-shelter', 'must', 'home', 'Insulated pig shelter + straw', 'A dry, shaded house to sleep in.', 9000, 'pig shelter'),
+        item('pg-fence', 'must', 'shield', 'Strong low fencing', 'Pigs push and dig under weak fences.', 8000, 'hog wire fence'),
+        item('pg-bowls', 'must', 'bowl', 'Heavy rubber feed & water bowls', 'Pigs flip light bowls.', 1200, 'rubber feed bowl heavy'),
+        item('pg-feed', 'must', 'food', 'Mini-pig pellets (measured)', 'Pigs overeat; weighed meals prevent obesity.', 2500, 'mini pig food'),
+        item('pg-harness', 'must', 'leash', 'Pig harness & lead', 'For walks and vet visits.', 900, 'pig harness'),
+        item('pg-wallow', 'daily', 'bath', 'Wallow tub / sprinkler', 'Pigs can’t sweat; they cool off in mud or water.', 1500, 'garden sprinkler'),
+        item('pg-hoof', 'daily', 'scissors', 'Hoof trimmers', 'Trim every few months.', 700, 'hoof trimmer'),
+        item('pg-sun', 'daily', 'heat', 'Pet-safe sunscreen + skin oil', 'Light-skinned pigs sunburn easily.', 600, 'pet safe sunscreen'),
+        item('pg-root', 'fun', 'toy', 'Rooting box & treat ball', 'Rooting is their favourite thing; give them a place for it.', 900, 'treat ball large'),
+        ...shared,
+      ];
+    default:
+      return shared;
+  }
+}
+
 const cache = new Map<string, PetKit>();
 
 /** The starter kit for one pet. */
@@ -608,6 +691,7 @@ export function getPetKit(pet: PetProfile): PetKit {
     pet.category === 'Bird' ? birdKit(pet) :
     pet.category === 'Small Pet' ? smallPetKit(pet) :
     pet.category === 'Aquatic' ? aquaticKit(pet) :
+    pet.category === 'Farm' ? farmKit(pet) :
     exoticKit(pet);
   const order: Record<KitTier, number> = { must: 0, daily: 1, fun: 2 };
   items.sort((a, b) => order[a.tier] - order[b.tier]);

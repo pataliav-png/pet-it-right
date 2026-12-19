@@ -4,6 +4,7 @@ import { MORE_PET_PROFILES } from './morePets';
 import { NEW_CAT_PROFILES } from './newPets/cats';
 import { NEW_DOG_PROFILES } from './newPets/dogs';
 import { NEW_OTHER_PROFILES } from './newPets/others';
+import { NEW_FARM_PROFILES } from './newPets/farm';
 
 const CORE_PET_PROFILES: PetProfile[] = [
   {
@@ -1289,4 +1290,5 @@ export const PET_PROFILES: PetProfile[] = [
   ...NEW_DOG_PROFILES,
   ...NEW_CAT_PROFILES,
   ...NEW_OTHER_PROFILES,
+  ...NEW_FARM_PROFILES,
 ];

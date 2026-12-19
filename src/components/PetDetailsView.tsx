@@ -19,6 +19,7 @@ import { formatMoney, formatMoneyRange } from '../utils/format';
 import { shortName, speciesClass, yearOneCost } from '../utils/pet';
 import { FitScoreRing } from './PetArtwork';
 import { ProductCard } from './ProductCard';
+import { PetKitSection } from './PetKitSection';
 import { PetCarousel } from './PetCarousel';
 import {
   Breadcrumbs,
@@ -51,6 +52,7 @@ const SECTIONS = [
   { id: 'costs', label: 'Costs' },
   { id: 'health', label: 'Vaccines' },
   { id: 'realities', label: 'Realities' },
+  { id: 'kit', label: 'Starter kit' },
   { id: 'gear', label: 'Gear' },
 ] as const;
 const SECTION_IDS = SECTIONS.map((s) => s.id);
@@ -104,6 +106,14 @@ export function PetDetailsView({
   const linkedProducts = products.filter(
     (prod) => pet.linkedProductIds.includes(prod.id) || prod.featuredForPetIds.includes(pet.id)
   );
+  // Reuse the affiliate tag the product links already carry.
+  const amazonTag = (() => {
+    try {
+      return new URL(products.find((p) => p.destinationDomain.includes('amazon'))?.affiliateUrl || '').searchParams.get('tag') || '';
+    } catch {
+      return '';
+    }
+  })();
   const similar = PET_PROFILES.filter((p) => p.category === pet.category && p.id !== pet.id);
   const compareIds = [pet.id, ...similar.slice(0, 2).map((p) => p.id)];
 
@@ -373,12 +383,14 @@ export function PetDetailsView({
         </div>
       </section>
 
+      <PetKitSection pet={pet} name={name} currency={currency} amazonTag={amazonTag} />
+
       {/* Gear */}
       <section id="gear" className="profile-section" aria-labelledby="gear-title">
         <div className="profile-section__head">
           <div>
             <h2 id="gear-title" className="profile-section__title">
-              Starter gear for a {name}
+              Featured gear for a {name}
             </h2>
             <p className="text-secondary">Each link shows the exact store before you leave.</p>
           </div>

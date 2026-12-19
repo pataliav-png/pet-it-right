@@ -5,11 +5,8 @@ import {
   Check,
   Copy,
   Download,
-  Lock,
-  LogIn,
   RotateCcw,
   Sparkles,
-  UserPlus,
 } from 'lucide-react';
 import {
   ANIMAL_ARCHETYPES,
@@ -28,16 +25,18 @@ import { Button, cx } from './ui';
 
 interface PetPersonalityQuizProps {
   user: AuthUser | null;
-  onRequireAuth: (mode: 'login' | 'signup', reason?: string) => void;
+  /** Kept for API compatibility; the quiz no longer needs an account. */
+  onRequireAuth?: (mode: "login" | "signup", reason?: string) => void;
   onSavePersonalityResult: (archetypeId: string, percent: number) => void;
   onSelectPetDetails: (petId: string) => void;
   onGoToDeserveQuiz: () => void;
 }
 
 
+const NAME_KEY = 'petitright_quiz_name';
+
 export const PetPersonalityQuiz: React.FC<PetPersonalityQuizProps> = ({
   user,
-  onRequireAuth,
   onSavePersonalityResult,
   onSelectPetDetails,
   onGoToDeserveQuiz,
@@ -74,9 +73,37 @@ export const PetPersonalityQuiz: React.FC<PetPersonalityQuizProps> = ({
       ? user?.savedPersonalityPercent || 88
       : computed.matchPercent;
   const showingSavedOrFreshResult =
-    Boolean(user) && (showResult || (Boolean(savedArchetype) && Object.keys(answers).length === 0));
+    showResult || (Boolean(savedArchetype) && Object.keys(answers).length === 0);
 
-  const displayName = user?.name.trim() || 'You';
+  // No account needed: we only ask for a first name to print on the Story card.
+  const [playerName, setPlayerName] = useState<string>(() => {
+    if (user?.name.trim()) return user.name.trim();
+    try {
+      return localStorage.getItem(NAME_KEY) || '';
+    } catch {
+      return '';
+    }
+  });
+  const [nameDraft, setNameDraft] = useState(playerName);
+  const [editingName, setEditingName] = useState(false);
+  useEffect(() => {
+    if (user?.name.trim() && !playerName) setPlayerName(user.name.trim());
+  }, [user, playerName]);
+  const saveName = (e: React.FormEvent) => {
+    e.preventDefault();
+    const clean = nameDraft.trim().replace(/\s+/g, ' ').slice(0, 24);
+    if (!clean) return;
+    setPlayerName(clean);
+    setEditingName(false);
+    try {
+      localStorage.setItem(NAME_KEY, clean);
+    } catch {
+      /* storage unavailable */
+    }
+  };
+  const needName = !playerName || editingName;
+
+  const displayName = playerName || 'You';
 
   // Live "your vibe so far" hint after a few answers.
   const answeredCount = PERSONALITY_QUESTIONS.filter((q) => answers[q.id]?.length).length;
@@ -108,10 +135,6 @@ export const PetPersonalityQuiz: React.FC<PetPersonalityQuizProps> = ({
 
   /** Toggle an answer. Up to MAX_PICKS per question; a further pick replaces the oldest one. */
   const handleToggleOption = (optionId: string) => {
-    if (!user) {
-      onRequireAuth('signup', 'Sign up or log in to take the Personality Check.');
-      return;
-    }
     const picks = answers[currentQuestion.id] ?? [];
     const nextPicks = picks.includes(optionId)
       ? picks.filter((id) => id !== optionId)
@@ -175,86 +198,36 @@ export const PetPersonalityQuiz: React.FC<PetPersonalityQuizProps> = ({
         </p>
       </div>
 
-      {/* Sign-In Gate if user is not signed in */}
-      {!user ? (
-        <div className="wizard-card fade-in" style={{ textAlign: 'center', maxWidth: 640 }}>
-          <div
-            style={{
-              width: 52,
-              height: 52,
-              borderRadius: 16,
-              background: 'var(--bg-soft-green)',
-              color: 'var(--brand-primary)',
-              display: 'grid',
-              placeItems: 'center',
-              margin: '0 auto 14px',
-            }}
-          >
-            <Lock size={23} />
-          </div>
-
-          <h3 className="font-display" style={{ fontSize: '1.55rem', marginBottom: 8 }}>
-            Sign in to unlock your Personality Check result
-          </h3>
-          <p style={{ color: 'var(--ink-secondary)', fontSize: '0.94rem', maxWidth: 460, margin: '0 auto 20px' }}>
-            Create a free account or log in first so we can personalize your animal archetype card, save
-            your match, and generate your downloadable social Story card.
-          </p>
-
-          {/* Compact preview strip of a few possible animal results */}
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'center',
-              gap: 8,
-              marginBottom: 22,
-              flexWrap: 'wrap',
-            }}
-          >
-            {ANIMAL_ARCHETYPES.slice(0, 6).map((a) => (
-              <img
-                key={a.id}
-                src={a.imageUrl}
-                alt={a.animalName}
-                title={a.animalName}
-                style={{
-                  width: 68,
-                  height: 51,
-                  borderRadius: 11,
-                  objectFit: 'cover',
-                  objectPosition: 'center 28%',
-                  backgroundColor: 'var(--bg-muted)',
-                  border: '1px solid var(--border-subtle)',
-                  boxShadow: 'var(--shadow-sm)',
-                }}
-              />
+      {/* Name step: the only thing we ask before the quiz */}
+      {needName && !showingSavedOrFreshResult ? (
+        <form className="pq-name wizard-card fade-in" onSubmit={saveName}>
+          <div className="pq-name__stack" aria-hidden>
+            {ANIMAL_ARCHETYPES.slice(0, 5).map((a) => (
+              <img key={a.id} src={a.imageUrl} alt="" />
             ))}
           </div>
-
-          <div style={{ display: 'flex', justifyContent: 'center', gap: 10, flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              className="btn-primary"
-              onClick={() =>
-                onRequireAuth(
-                  'signup',
-                  'Create an account to start the Personality Check and view your result.'
-                )
-              }
-            >
-              <UserPlus size={16} /> Sign up to Start Test
-            </button>
-            <button
-              type="button"
-              className="btn-outline"
-              onClick={() =>
-                onRequireAuth('login', 'Log in to start the Personality Check and view your result.')
-              }
-            >
-              <LogIn size={16} /> Log in
+          <h3 className="pq-name__title">First, what should we call you?</h3>
+          <p className="pq-name__sub">Your name goes on your celebratory Story card. No sign-up needed.</p>
+          <label className="sr-only" htmlFor="pq-name-input">
+            Your name
+          </label>
+          <div className="pq-name__row">
+            <input
+              id="pq-name-input"
+              className="pq-name__input"
+              type="text"
+              autoComplete="given-name"
+              placeholder="Your name"
+              maxLength={24}
+              value={nameDraft}
+              onChange={(e) => setNameDraft(e.target.value)}
+              autoFocus
+            />
+            <button type="submit" className="btn-primary" disabled={!nameDraft.trim()}>
+              Start <ArrowRight size={16} aria-hidden />
             </button>
           </div>
-        </div>
+        </form>
       ) : revealing ? (
         <div className="pq-reveal fade-in" role="status" aria-live="polite">
           <div className="pq-reveal__stack" aria-hidden>
@@ -355,7 +328,12 @@ export const PetPersonalityQuiz: React.FC<PetPersonalityQuizProps> = ({
             </fieldset>
 
             <div className="quiz__footer">
-              <span className="quiz__note">Hi {displayName} · {ANIMAL_ARCHETYPES.length} possible animals</span>
+              <span className="quiz__note">
+                Hi {displayName} ·{' '}
+                <button type="button" className="pq-name__change" onClick={() => { setNameDraft(playerName); setEditingName(true); }}>
+                  change name
+                </button>
+              </span>
               <Button type="submit" size="lg" disabled={!currentPicks.length}>
                 {stepIdx === totalQuestions - 1 ? 'See my animal' : 'Continue'} <ArrowRight size={16} aria-hidden />
               </Button>

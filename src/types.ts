@@ -1,6 +1,6 @@
 export type Currency = 'INR' | 'USD';
 
-export type PetCategory = 'Dog' | 'Cat' | 'Bird' | 'Small Pet' | 'Aquatic' | 'Exotic';
+export type PetCategory = 'Dog' | 'Cat' | 'Bird' | 'Small Pet' | 'Aquatic' | 'Exotic' | 'Farm';
 
 export type ProductCategory =
   | 'Toys'

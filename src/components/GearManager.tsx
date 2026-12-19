@@ -11,7 +11,7 @@ interface GearManagerProps {
   onResetDefaults: () => void;
 }
 
-const PET_TABS: (PetCategory | 'All')[] = ['All', 'Dog', 'Cat', 'Bird', 'Small Pet', 'Aquatic', 'Exotic'];
+const PET_TABS: (PetCategory | 'All')[] = ['All', 'Dog', 'Cat', 'Bird', 'Small Pet', 'Aquatic', 'Exotic', 'Farm'];
 const CATEGORY_TABS: ProductCategory[] = [
   'Toys',
   'Leashes & Collars',

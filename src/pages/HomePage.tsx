@@ -14,6 +14,7 @@ import {
   ShoppingBag,
   Sparkles,
   Syringe,
+  Tractor,
   Turtle,
   Wallet,
 } from 'lucide-react';
@@ -51,6 +52,7 @@ const SPECIES_STRIP = [
   { icon: Rabbit, label: 'Small pets' },
   { icon: Fish, label: 'Aquatics' },
   { icon: Turtle, label: 'Exotics' },
+  { icon: Tractor, label: 'Farm animals' },
 ];
 
 interface HomePageProps {
@@ -191,7 +193,7 @@ export default function HomePage({ currency, posts, products }: HomePageProps) {
               {SPECIES_STRIP.map(({ icon: Icon, label }) => (
                 <li key={label}>
                   <Link
-                    to={`${ROUTES.pets}?species=${encodeURIComponent(label === 'Small pets' ? 'Small Pet' : label === 'Aquatics' ? 'Aquatic' : label === 'Exotics' ? 'Exotic' : label.slice(0, -1))}`}
+                    to={`${ROUTES.pets}?species=${encodeURIComponent(label === 'Small pets' ? 'Small Pet' : label === 'Aquatics' ? 'Aquatic' : label === 'Exotics' ? 'Exotic' : label === 'Farm animals' ? 'Farm' : label.slice(0, -1))}`}
                     className="marquee__item"
                     tabIndex={dup === 1 ? -1 : undefined}
                   >

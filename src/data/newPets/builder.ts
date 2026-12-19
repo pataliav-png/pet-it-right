@@ -86,6 +86,12 @@ const EXOTIC_VACCINES: VaccinationItem[] = [
   { timing: 'Annual', vaccine: 'Exotic Vet Wellness & Bone/Shed Check', purpose: 'Catches Metabolic Bone Disease and husbandry problems early' },
 ];
 
+const FARM_VACCINES: VaccinationItem[] = [
+  { timing: 'Arrival / Week 1', vaccine: 'Livestock Vet Check + Deworming', purpose: 'Screens for parasites and illness before joining the herd or flock' },
+  { timing: 'As Per Local Schedule', vaccine: 'Species Vaccines (FMD, PPR, Ranikhet, etc.)', purpose: 'Government vet hospitals often vaccinate livestock free or cheaply' },
+  { timing: 'Every 3–6 Months', vaccine: 'Deworming + Tick Control', purpose: 'Grazing animals pick up worms and ticks constantly' },
+];
+
 const DEFAULTS: Record<PetCategory, { vaccines: VaccinationItem[]; deworming: string; vet: string; products: string[] }> = {
   Dog: {
     vaccines: DOG_VACCINES,
@@ -122,6 +128,12 @@ const DEFAULTS: Record<PetCategory, { vaccines: VaccinationItem[]; deworming: st
     deworming: 'Only treat parasites under an exotic vet prescription.',
     vet: 'Annual exotic checkup (confirm an exotic vet exists locally!)',
     products: ['prod-exotic-terrarium', 'prod-exotic-uvb-calcium'],
+  },
+  Farm: {
+    vaccines: FARM_VACCINES,
+    deworming: 'Every 3–6 months, based on a fecal test by a livestock vet.',
+    vet: 'Livestock vet every 6 months (government veterinary hospitals help with vaccines)',
+    products: [],
   },
 };
 

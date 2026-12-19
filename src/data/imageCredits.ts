@@ -56,15 +56,6 @@ export const IMAGE_CREDITS: ImageCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Australian_Shepherd_red_merle_portrait_Canon_EOS_700D_Pentacon_200mm_f4.jpg"
   },
   {
-    "subject": "Backyard Chicken",
-    "path": "/images/pets/backyard-chicken.jpg",
-    "title": "Two Giant Brahma chickens",
-    "author": "Lavinia Engelbrecht",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Two_Giant_Brahma_chickens.jpg"
-  },
-  {
     "subject": "Ball Python",
     "path": "/images/pets/ball-python.jpg",
     "title": "Python-regius-kopf-königspython",
@@ -909,6 +900,69 @@ export const IMAGE_CREDITS: ImageCredit[] = [
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Australian_Zebra_Finch_0A2A3013.jpg"
+  },
+  {
+    "subject": "Cow",
+    "path": "/images/pets/cow.jpg",
+    "title": "Cow, breed Gir in Balacan, Mexico",
+    "author": "Cvmontuy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cow,_breed_Gir_in_Balacan,_Mexico.jpg"
+  },
+  {
+    "subject": "Horse",
+    "path": "/images/pets/horse.jpg",
+    "title": "Horse portrait 5195",
+    "author": "Dori",
+    "license": "CC BY-SA 3.0 us",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Horse_portrait_5195.jpg"
+  },
+  {
+    "subject": "Goat",
+    "path": "/images/pets/goat.jpg",
+    "title": "Goat by Sans",
+    "author": "Mediasans",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Goat_by_Sans.jpg"
+  },
+  {
+    "subject": "Sheep",
+    "path": "/images/pets/sheep.jpg",
+    "title": "Badgerface ewe, Wales",
+    "author": "Sam Sam",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Badgerface_ewe,_Wales.jpg"
+  },
+  {
+    "subject": "Duck",
+    "path": "/images/pets/duck.jpg",
+    "title": "American Pekin Duck",
+    "author": "Pat Hansen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:American_Pekin_Duck.jpg"
+  },
+  {
+    "subject": "Pig",
+    "path": "/images/pets/pig.jpg",
+    "title": "Snout Female Pig Sasatgre Oct24 A7CR 03732",
+    "author": "Timothy A. Gonsalves",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Snout_Female_Pig_Sasatgre_Oct24_A7CR_03732.jpg"
+  },
+  {
+    "subject": "Hen (Backyard Chicken)",
+    "path": "/images/pets/backyard-chicken.jpg",
+    "title": "Portrait of a Hen (Unsplash)",
+    "author": "Stephen Mierendorf schmirk",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_Hen_(Unsplash).jpg"
   },
   {
     "subject": "Fur Ball Story Eczo Ayurvedic Anti-Fungal & Skin Care Cream (60 g)",

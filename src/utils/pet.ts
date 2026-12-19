@@ -7,7 +7,7 @@ export const shortName = (pet: Pick<PetProfile, 'name'>) => pet.name.split('(')[
 export const speciesClass = (category: string) =>
   `species--${category.toLowerCase().replace(/\s+/g, '-')}`;
 
-export const SPECIES: PetCategory[] = ['Dog', 'Cat', 'Bird', 'Small Pet', 'Aquatic', 'Exotic'];
+export const SPECIES: PetCategory[] = ['Dog', 'Cat', 'Bird', 'Small Pet', 'Aquatic', 'Exotic', 'Farm'];
 
 export const CARE_LEVELS: PetProfile['careNeeded']['level'][] = ['Low', 'Moderate', 'High', 'Very High'];
 

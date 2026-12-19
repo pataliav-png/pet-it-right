@@ -866,7 +866,7 @@ const BASE_ARCHETYPES: AnimalArchetype[] = [
   },
 ];
 
-/** All 100 animal personalities: one for every pet profile on the site. */
+/** Animal personalities: one for every pet profile on the site. */
 export const ANIMAL_ARCHETYPES: AnimalArchetype[] = [...BASE_ARCHETYPES, ...MORE_ARCHETYPES];
 
 /** Trait profile of each animal personality (-2 … +2). */

@@ -12,8 +12,8 @@ export default function CreditsPage() {
         <span className="h-eyebrow">Thank you, photographers</span>
         <h1 className="credits__title">Photo credits</h1>
         <p className="credits__lead">
-          Every photo on Pet It Right comes from Wikimedia Commons under a free licence. Gear photos show the kind of
-          product, not the exact item sold.
+          Every photo on Pet It Right comes from Wikimedia Commons under a free licence. Pet photos are cropped so the
+          animal’s face sits in the middle of the frame. Gear photos show the kind of product, not the exact item sold.
         </p>
       </header>
       <CreditList title="Pets" items={pets} />
