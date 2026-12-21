@@ -542,7 +542,7 @@ export const IMAGE_CREDITS: ImageCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Koi_pond_at_the_Jard%C3%ADn_Bot%C3%A1nico_de_Quito.jpg"
   },
   {
-    "subject": "Labrador Retriever",
+    "subject": "Labrador",
     "path": "/images/pets/labrador-retriever.jpg",
     "title": "Labrador Retriever (1210559)",
     "author": "https://pixabay.com/es/users/chiemsee2016-1892688/",

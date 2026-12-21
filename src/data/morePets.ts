@@ -3,7 +3,7 @@ import { PetProfile } from '../types';
 export const MORE_PET_PROFILES: PetProfile[] = [
   {
     id: 'labrador-retriever',
-    name: 'Labrador Retriever',
+    name: 'Labrador',
     subtitle: 'Hearty, food-loving family athlete — needs serious daily exercise',
     category: 'Dog',
     imageUrl: '/images/pets/labrador-retriever.jpg',

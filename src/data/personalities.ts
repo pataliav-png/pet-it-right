@@ -752,7 +752,7 @@ const BASE_ARCHETYPES: AnimalArchetype[] = [
   },
   {
     id: 'labrador-retriever',
-    animalName: 'Labrador Retriever',
+    animalName: 'Labrador',
     archetypeTitle: 'The Snack-Powered Adventure Buddy',
     imageUrl: '/images/pets/labrador-retriever.jpg',
     accentColor: '#A96B2B',
@@ -791,7 +791,7 @@ const BASE_ARCHETYPES: AnimalArchetype[] = [
     socialBattery: 'Pack-Friendly',
     peakHour: '5:30 PM Snack Hunt',
     loveLanguage: 'Sharing street food',
-    bestFriendMatch: 'Labrador Retriever',
+    bestFriendMatch: 'Labrador',
     chaoticMatch: 'Leopard Gecko',
     linkedPetId: 'beagle',
   },
@@ -837,7 +837,7 @@ const BASE_ARCHETYPES: AnimalArchetype[] = [
     peakHour: '3:00 PM Skincare',
     loveLanguage: 'Calm luxury',
     bestFriendMatch: 'Pug',
-    chaoticMatch: 'Labrador Retriever',
+    chaoticMatch: 'Labrador',
     linkedPetId: 'persian-cat',
   },
   {
