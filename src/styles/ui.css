@@ -548,7 +548,7 @@
 .section-header__title {
   font-weight: 700;
   color: var(--color-deep);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 
 .section-header__title--lg {
@@ -560,7 +560,7 @@
 h1.section-header__title {
   font-size: var(--text-4xl);
   line-height: 1.02;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
 }
 
 .section-header:has(h1) {

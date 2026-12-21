@@ -15,8 +15,9 @@ const SKY = '#2f7de1';
 const SKY_LIGHT = '#8cc2ff';
 const ICE = '#dcecff';
 
-const DISPLAY = "'Outfit', 'Plus Jakarta Sans', 'Segoe UI', sans-serif";
-const SANS = "'Plus Jakarta Sans', 'Segoe UI', sans-serif";
+const LOGO = "'Outfit', 'Inter', 'Segoe UI', sans-serif";
+const DISPLAY = "'Inter', 'Segoe UI', sans-serif";
+const SANS = "'Inter', 'Segoe UI', sans-serif";
 const SERIF = "'Instrument Serif', Georgia, serif";
 
 export interface StoryCardInput {
@@ -213,7 +214,7 @@ export async function renderStoryCard({ archetype, name, percent, traits = [], r
   // ---- Top bar: brand + "Personality Check" sticker ----------------------
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = '#ffffff';
-  ctx.font = `800 40px ${DISPLAY}`;
+  ctx.font = `800 40px ${LOGO}`;
   ctx.fillText('Pet', 80, 150);
   let bx = 80 + ctx.measureText('Pet ').width;
   ctx.fillStyle = SKY_LIGHT;
@@ -221,7 +222,7 @@ export async function renderStoryCard({ archetype, name, percent, traits = [], r
   ctx.fillText('It', bx, 150);
   bx += ctx.measureText('It ').width;
   ctx.fillStyle = '#ffffff';
-  ctx.font = `800 40px ${DISPLAY}`;
+  ctx.font = `800 40px ${LOGO}`;
   ctx.fillText('Right', bx, 150);
 
   ctx.font = `700 24px ${SANS}`;
@@ -324,7 +325,7 @@ export async function renderStoryCard({ archetype, name, percent, traits = [], r
 
   // Archetype title on a ribbon banner
   const titleY = ribbonY + 20 + titlePx + 38;
-  ctx.font = `italic 52px ${SERIF}`;
+  ctx.font = `600 46px ${SANS}`;
   const arch = `“${archetype.archetypeTitle}”`;
   const archW = Math.min(W - 140, ctx.measureText(arch).width + 120);
   const rx = W / 2 - archW / 2;
@@ -353,7 +354,7 @@ export async function renderStoryCard({ archetype, name, percent, traits = [], r
   ctx.roundRect(rx, titleY, archW, 92, 14);
   ctx.fill();
   ctx.fillStyle = '#ffffff';
-  fitFont(ctx, arch, (px) => `italic ${px}px ${SERIF}`, 52, archW - 60);
+  fitFont(ctx, arch, (px) => `600 ${px}px ${SANS}`, 46, archW - 60);
   ctx.fillText(arch, W / 2, titleY + 62);
 
   // One-liner

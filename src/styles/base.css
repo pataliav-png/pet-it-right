@@ -37,7 +37,7 @@ h3,
 h4,
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   line-height: var(--leading-snug);
   font-weight: var(--weight-bold);
   margin: 0;

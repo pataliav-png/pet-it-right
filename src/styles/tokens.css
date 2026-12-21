@@ -146,14 +146,17 @@
   --species-exotic-bg: var(--color-sand);
 
   /* ---- Typography ---------------------------------------------------- */
-  --font-serif: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
-  --font-display: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* One clean, highly readable family for all text. The logo keeps its own fonts. */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: var(--font-sans);
+  --font-serif: var(--font-sans);
+  --font-logo: 'Outfit', 'Inter', 'Segoe UI', sans-serif;
+  --font-logo-accent: 'Instrument Serif', Georgia, serif;
 
   --text-2xs: 0.75rem;   /* 12px — badges only */
   --text-xs: 0.8125rem;  /* 13px — captions, meta */
   --text-sm: 0.875rem;   /* 14px — secondary body, controls */
-  --text-base: 0.9375rem;/* 15px — body */
+  --text-base: 1rem;     /* 16px — body */
   --text-md: 1.0625rem;  /* 17px — lead */
   --text-lg: 1.25rem;    /* 20px — card titles */
   --text-xl: 1.5rem;     /* 24px */

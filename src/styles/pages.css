@@ -2770,7 +2770,7 @@ a.fit-summary:hover {
   font-family: var(--font-display);
   font-size: clamp(2.5rem, 6vw, 4rem);
   font-weight: 700;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   line-height: 1;
   color: var(--color-deep);
   margin: var(--space-3) 0;
