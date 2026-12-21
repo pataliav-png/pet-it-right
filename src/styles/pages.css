@@ -2726,7 +2726,7 @@ a.fit-summary:hover {
   content: '';
   position: absolute;
   inset: 45% 0 0;
-  background: linear-gradient(to top, rgba(15, 27, 45, 0.45), transparent);
+  background: linear-gradient(to top, rgba(42, 29, 20, 0.45), transparent);
   pointer-events: none;
 }
 
@@ -3243,7 +3243,7 @@ a.fit-summary:hover {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--brand-500), #8cc2ff);
+  background: linear-gradient(90deg, var(--brand-500), #a9d494);
   transition: width var(--duration-base) ease;
 }
 
@@ -3270,7 +3270,7 @@ a.fit-summary:hover {
 }
 
 .kit__left {
-  color: #8cc2ff;
+  color: #a9d494;
 }
 
 .kit__group-head {
@@ -3343,7 +3343,7 @@ a.fit-summary:hover {
 
 .kit-item.is-done .kit-item__name {
   text-decoration: line-through;
-  text-decoration-color: var(--brand-400, #5d9be8);
+  text-decoration-color: var(--brand-400, #6aa556);
   color: var(--color-text-muted);
 }
 
@@ -3366,7 +3366,7 @@ a.fit-summary:hover {
   width: 22px;
   height: 22px;
   border-radius: 7px;
-  border: 2px solid var(--color-border-strong, #c9d3e1);
+  border: 2px solid var(--color-border-strong, #d6ccbd);
   color: transparent;
   transition: all var(--duration-base) ease;
 }
@@ -3582,7 +3582,7 @@ a.fit-summary:hover {
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--brand-600, #1f6fd6);
+  color: var(--brand-600, #3d7a2d);
   margin-bottom: 4px;
 }
 .facts-grid__item dd {

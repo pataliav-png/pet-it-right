@@ -36,7 +36,7 @@
   right: -140px;
   top: -180px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(31, 111, 214, 0.32), transparent 70%);
+  background: radial-gradient(circle, rgba(61, 122, 45, 0.32), transparent 70%);
 }
 
 .evt-hero__title {
@@ -63,7 +63,7 @@
 .evt-hero__host.btn-accent {
   background: var(--color-coral);
   border-color: var(--color-coral);
-  box-shadow: 0 10px 24px -8px rgba(31, 111, 214, 0.7);
+  box-shadow: 0 10px 24px -8px rgba(61, 122, 45, 0.7);
 }
 
 .evt-hero__host.btn-accent:hover:not(:disabled) {

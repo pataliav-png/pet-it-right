@@ -6,15 +6,15 @@
 
 :root {
   /* ---- Palette: "Navy & Sky" (two colours: deep navy + sky blue, on white and light grey) ------------------------------- */
-  --brand-50: #eef5fd;
-  --brand-100: #dbe9fb;
-  --brand-200: #b6d3f6;
-  --brand-300: #85b5ef;
-  --brand-500: #2f7de1; /* sky blue */
-  --brand-600: #1f6fd6; /* brand primary (AA with white) */
-  --brand-700: #1858ab;
-  --brand-800: #16478a;
-  --brand-900: #0f1b2d;
+  --brand-50: #eff5ec;
+  --brand-100: #dcebd5;
+  --brand-200: #bad8ad;
+  --brand-300: #93c283;
+  --brand-500: #4c8a3a; /* leaf green */
+  --brand-600: #3d7a2d; /* brand primary (AA with white) */
+  --brand-700: #326426;
+  --brand-800: #28501f;
+  --brand-900: #2a1d14;
 
   --pink-50: #fff1f2;
   --pink-100: #ffe4e6;
@@ -41,11 +41,11 @@
   --teal-500: #14b8a6;
   --teal-700: #0f766e;
 
-  --sky-50: #f0f9ff;
-  --sky-100: #e0f2fe;
-  --sky-400: #38bdf8;
-  --sky-500: #0ea5e9;
-  --sky-700: #0369a1;
+  --sky-50: #f3f7ef;
+  --sky-100: #e3eedb;
+  --sky-400: #7fb069;
+  --sky-500: #5e9a48;
+  --sky-700: #3d6b2c;
 
   --lime-100: #dcfce7;
   --lime-400: #4ade80;
@@ -58,17 +58,17 @@
   --red-800: #991b1b;
 
   --ink-0: #ffffff;
-  --ink-25: #fcfdfe;
-  --ink-50: #f8fafc; /* warm canvas */
-  --ink-100: #f1f5f9;
-  --ink-200: #e2e8f0;
-  --ink-300: #cbd5e1;
-  --ink-500: #64748b; /* AA on white & canvas */
-  --ink-700: #334155;
-  --ink-900: #0f172a;
+  --ink-25: #fdfcfa;
+  --ink-50: #faf8f5; /* warm canvas */
+  --ink-100: #f3efe9;
+  --ink-200: #e8e1d7;
+  --ink-300: #d4cabc;
+  --ink-500: #6e6255; /* AA on white & canvas */
+  --ink-700: #473c32;
+  --ink-900: #241a12;
 
   /* ---- Semantic color ------------------------------------------------ */
-  --color-canvas: #f5f7fa;
+  --color-canvas: #f7f4ee;
   --color-surface: var(--ink-0);
   --color-surface-raised: var(--ink-0);
   --color-surface-muted: var(--ink-100);
@@ -111,20 +111,20 @@
   --color-highlight: var(--orange-500);
 
   /* Premium surfaces */
-  --color-deep: #0f1b2d;          /* deep navy for dark sections + selected states */
-  --color-deep-2: #1a2a42;
-  --color-coral: var(--brand-600);         /* highlight accent = sky blue */
+  --color-deep: #2a1d14;          /* deep brown for dark sections + selected states */
+  --color-deep-2: #3b2a1d;
+  --color-coral: var(--brand-600);         /* highlight accent = green */
   --color-coral-soft: var(--brand-50);
   --color-mint: var(--color-sand);      /* decorative pastels collapse to warm sand */
-  --color-sand: #edf3fb;
-  --color-sky-soft: #f7f9fd;
-  --gradient-deep: radial-gradient(120% 120% at 100% 0%, #1f3a63 0%, #13233a 45%, #0b1422 100%);
-  --gradient-hero: radial-gradient(60% 80% at 15% 10%, #e1edfc 0%, transparent 60%),
-    radial-gradient(50% 70% at 90% 20%, #eef3fa 0%, transparent 60%),
-    radial-gradient(60% 60% at 60% 100%, #e8f0fb 0%, transparent 65%), #fbfcfe;
+  --color-sand: #f2ece2;
+  --color-sky-soft: #faf8f3;
+  --gradient-deep: radial-gradient(120% 120% at 100% 0%, #5a3e28 0%, #3a2819 45%, #20150d 100%);
+  --gradient-hero: radial-gradient(60% 80% at 15% 10%, #efe5d6 0%, transparent 60%),
+    radial-gradient(50% 70% at 90% 20%, #f3efe6 0%, transparent 60%),
+    radial-gradient(60% 60% at 60% 100%, #e6efdd 0%, transparent 65%), #fcfaf6;
   --shadow-float: 0 10px 30px -8px rgba(28, 25, 23, 0.22), 0 2px 6px rgba(28, 25, 23, 0.06);
 
-  --color-overlay: rgba(15, 23, 42, 0.5);
+  --color-overlay: rgba(36, 26, 18, 0.5);
   --color-focus: var(--brand-500);
 
   --gradient-brand: linear-gradient(180deg, var(--brand-500) 0%, var(--brand-600) 100%);
@@ -200,12 +200,12 @@
   --radius-pill: 999px;
 
   /* ---- Elevation ----------------------------------------------------- */
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 2px 6px rgba(15, 23, 42, 0.04), 0 12px 32px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 8px 16px rgba(15, 23, 42, 0.06), 0 24px 56px rgba(15, 23, 42, 0.14);
-  --shadow-brand: 0 4px 12px rgba(31, 111, 214, 0.22);
-  --shadow-accent: 0 4px 12px rgba(31, 111, 214, 0.2);
+  --shadow-xs: 0 1px 2px rgba(36, 26, 18, 0.05);
+  --shadow-sm: 0 1px 2px rgba(36, 26, 18, 0.04), 0 4px 12px rgba(36, 26, 18, 0.05);
+  --shadow-md: 0 2px 6px rgba(36, 26, 18, 0.04), 0 12px 32px rgba(36, 26, 18, 0.08);
+  --shadow-lg: 0 8px 16px rgba(36, 26, 18, 0.06), 0 24px 56px rgba(36, 26, 18, 0.14);
+  --shadow-brand: 0 4px 12px rgba(61, 122, 45, 0.22);
+  --shadow-accent: 0 4px 12px rgba(61, 122, 45, 0.2);
 
   /* ---- Motion -------------------------------------------------------- */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
