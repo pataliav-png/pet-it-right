@@ -68,7 +68,7 @@
   font-weight: 400;
   font-size: 1.22em;
   letter-spacing: 0;
-  color: var(--color-brand);
+  color: var(--color-bold-red);
   padding-right: 0.04em; /* keeps the italic overhang off "Right" */
 }
 
@@ -78,7 +78,7 @@
 }
 
 .logo--footer .logo__it {
-  color: var(--brand-300);
+  color: var(--color-logo-red-light);
 }
 
 /* Giant footer wordmark */
@@ -94,7 +94,7 @@
 }
 
 .logo--display .logo__it {
-  color: var(--brand-300);
+  color: var(--color-logo-red-light);
 }
 
 /* ---- Header ----------------------------------------------------------- */

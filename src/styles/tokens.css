@@ -109,7 +109,8 @@
   --color-danger-border: var(--red-200);
 
   --color-highlight: var(--orange-500);
-  --color-bold-red: #d23a2e; /* collar red for the highlighted words in headings */
+  --color-logo-red-light: #f28a3c; /* the logo's orange "It" on dark backgrounds */
+  --color-bold-red: #e2671f; /* burnt orange for the logo "It" and highlighted heading words */
 
   /* Premium surfaces */
   --color-deep: #2e1f16;          /* cocoa for dark sections + selected states */

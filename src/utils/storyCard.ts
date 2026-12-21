@@ -16,9 +16,9 @@ const SKY_LIGHT = '#efd39b';
 const ICE = '#f7e7c6';
 
 const LOGO = "'Outfit', 'Inter', 'Segoe UI', sans-serif";
+const SERIF = "'Instrument Serif', Georgia, serif";
 const DISPLAY = "'Inter', 'Segoe UI', sans-serif";
 const SANS = "'Inter', 'Segoe UI', sans-serif";
-const SERIF = "'Instrument Serif', Georgia, serif";
 
 export interface StoryCardInput {
   archetype: AnimalArchetype;
@@ -217,7 +217,7 @@ export async function renderStoryCard({ archetype, name, percent, traits = [], r
   ctx.font = `800 40px ${LOGO}`;
   ctx.fillText('Pet', 80, 150);
   let bx = 80 + ctx.measureText('Pet ').width;
-  ctx.fillStyle = SKY_LIGHT;
+  ctx.fillStyle = '#f28a3c';
   ctx.font = `italic 46px ${SERIF}`;
   ctx.fillText('It', bx, 150);
   bx += ctx.measureText('It ').width;
