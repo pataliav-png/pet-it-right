@@ -320,7 +320,7 @@ export function App() {
           <Routes>
             <Route
               path={ROUTES.home}
-              element={<HomePage currency={currency} posts={communityPosts} products={taggedProducts} />}
+              element={<HomePage currency={currency} />}
             />
             <Route
               path={ROUTES.match}
