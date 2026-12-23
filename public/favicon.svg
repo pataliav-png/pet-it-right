@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <title>Pet It Right</title>
-  <!-- Cocoa tile (matches the site's color-deep token) -->
-  <rect width="64" height="64" rx="15" fill="#2e1f16" />
+  <!-- Forest tile (matches the site's color-deep token) -->
+  <rect width="64" height="64" rx="15" fill="#17352b" />
   <!-- Italic serif "I" -->
-  <path d="M27.4 14.6H39.6L39 17.4H26.8Z" fill="#f28a3c" />
-  <path d="M30.6 17.4H35.4L29.6 46.6H24.8Z" fill="#f28a3c" />
-  <path d="M19.8 46.6H32L31.4 49.4H19.2Z" fill="#f28a3c" />
+  <path d="M27.4 14.6H39.6L39 17.4H26.8Z" fill="#ff8a73" />
+  <path d="M30.6 17.4H35.4L29.6 46.6H24.8Z" fill="#ff8a73" />
+  <path d="M19.8 46.6H32L31.4 49.4H19.2Z" fill="#ff8a73" />
   <!-- Italic "t" -->
   <path
     d="M46.6 19.5L42.1 42C41.6 45.2 43.4 47.2 46.4 46.3C48.1 45.8 49.5 44.3 50.6 42.5"
-    stroke="#f28a3c"
+    stroke="#ff8a73"
     stroke-width="4"
     stroke-linecap="round"
     stroke-linejoin="round"
   />
-  <path d="M39.4 28.6H50.4" stroke="#f28a3c" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M39.4 28.6H50.4" stroke="#ff8a73" stroke-width="2.6" stroke-linecap="round" />
 </svg>

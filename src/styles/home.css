@@ -33,7 +33,7 @@
   border-radius: var(--radius-2xl);
   background: var(--gradient-hero);
   border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: inset 0 1px 0 #fff, 0 30px 80px -40px rgba(28, 25, 23, 0.25);
+  box-shadow: inset 0 1px 0 #fff, 0 30px 80px -40px rgba(23, 53, 43, 0.25);
   padding: clamp(32px, 5vw, 64px) clamp(16px, 3vw, 40px) clamp(16px, 2vw, 24px);
   overflow: hidden;
   isolation: isolate;
@@ -45,8 +45,8 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image: linear-gradient(rgba(168, 109, 16, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(168, 109, 16, 0.05) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(192, 65, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(192, 65, 42, 0.05) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(70% 60% at 50% 30%, #000 0%, transparent 100%);
 }
@@ -163,7 +163,7 @@
   display: block;
   border-radius: var(--radius-xl);
   overflow: hidden;
-  box-shadow: 0 20px 50px -20px rgba(28, 25, 23, 0.45);
+  box-shadow: 0 20px 50px -20px rgba(23, 53, 43, 0.45);
   transition: transform var(--duration-slow) var(--ease-out);
   margin-bottom: -96px; /* overlap the stat row */
   animation: fadeSlideUp 900ms var(--ease-out) both;
@@ -342,7 +342,7 @@
   margin-top: var(--space-2);
   background: var(--color-coral);
   border-color: var(--color-coral);
-  box-shadow: 0 10px 24px -8px rgba(168, 109, 16, 0.7);
+  box-shadow: 0 10px 24px -8px rgba(192, 65, 42, 0.7);
 }
 
 .hx-stat__btn.btn-accent:hover:not(:disabled) {
@@ -915,7 +915,7 @@
   right: -120px;
   bottom: -160px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(168, 109, 16, 0.35), transparent 70%);
+  background: radial-gradient(circle, rgba(192, 65, 42, 0.35), transparent 70%);
   pointer-events: none;
 }
 

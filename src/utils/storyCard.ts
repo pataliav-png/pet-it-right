@@ -9,11 +9,11 @@ import { petImageFocus } from '../data/imageFocus';
 
 const W = 1080;
 const H = 1920;
-const NAVY = '#2e1f16';
-const NAVY_2 = '#3f2c1f';
-const SKY = '#c98a1b';
-const SKY_LIGHT = '#efd39b';
-const ICE = '#f7e7c6';
+const NAVY = '#17352b';
+const NAVY_2 = '#23493c';
+const SKY = '#e8604a';
+const SKY_LIGHT = '#f9c2b4';
+const ICE = '#fde3db';
 
 const LOGO = "'Outfit', 'Inter', 'Segoe UI', sans-serif";
 const SERIF = "'Instrument Serif', Georgia, serif";
@@ -124,7 +124,7 @@ function pill(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h:
 }
 
 function confetti(ctx: CanvasRenderingContext2D, rand: () => number) {
-  const colors = [SKY, SKY_LIGHT, '#ffffff', ICE, '#d9a441'];
+  const colors = [SKY, SKY_LIGHT, '#ffffff', ICE, '#d9583f'];
   for (let i = 0; i < 140; i++) {
     // Dense around the headline and portrait; lower down only along the edges so text stays clean.
     const top = rand() < 0.78;
@@ -176,14 +176,14 @@ export async function renderStoryCard({ archetype, name, percent, traits = [], r
   const bg = ctx.createLinearGradient(0, 0, 0, H);
   bg.addColorStop(0, NAVY_2);
   bg.addColorStop(0.55, NAVY);
-  bg.addColorStop(1, '#1a100a');
+  bg.addColorStop(1, '#0b1d17');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
   const glow = (x: number, y: number, r: number, a: number) => {
     const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, `rgba(201, 138, 27,${a})`);
-    g.addColorStop(1, 'rgba(201, 138, 27,0)');
+    g.addColorStop(0, `rgba(232, 96, 74,${a})`);
+    g.addColorStop(1, 'rgba(232, 96, 74,0)');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
   };
@@ -197,8 +197,8 @@ export async function renderStoryCard({ archetype, name, percent, traits = [], r
   for (let i = 0; i < 18; i++) {
     ctx.rotate((Math.PI * 2) / 18);
     const ray = ctx.createLinearGradient(0, 0, 0, -760);
-    ray.addColorStop(0, 'rgba(227, 184, 98,0.16)');
-    ray.addColorStop(1, 'rgba(227, 184, 98,0)');
+    ray.addColorStop(0, 'rgba(242, 156, 136,0.16)');
+    ray.addColorStop(1, 'rgba(242, 156, 136,0)');
     ctx.fillStyle = ray;
     ctx.beginPath();
     ctx.moveTo(0, 0);
@@ -217,7 +217,7 @@ export async function renderStoryCard({ archetype, name, percent, traits = [], r
   ctx.font = `800 40px ${LOGO}`;
   ctx.fillText('Pet', 80, 150);
   let bx = 80 + ctx.measureText('Pet ').width;
-  ctx.fillStyle = '#f28a3c';
+  ctx.fillStyle = '#ff8a73';
   ctx.font = `italic 46px ${SERIF}`;
   ctx.fillText('It', bx, 150);
   bx += ctx.measureText('It ').width;
@@ -248,7 +248,7 @@ export async function renderStoryCard({ archetype, name, percent, traits = [], r
   const img = await loadImage(archetype.imageUrl);
 
   ctx.save();
-  ctx.shadowColor = 'rgba(201, 138, 27,0.9)';
+  ctx.shadowColor = 'rgba(232, 96, 74,0.9)';
   ctx.shadowBlur = 90;
   ctx.beginPath();
   ctx.roundRect(cx - r - 22, cy - r - 22, (r + 22) * 2, (r + 22) * 2, 58);
@@ -329,7 +329,7 @@ export async function renderStoryCard({ archetype, name, percent, traits = [], r
   const arch = `“${archetype.archetypeTitle}”`;
   const archW = Math.min(W - 140, ctx.measureText(arch).width + 120);
   const rx = W / 2 - archW / 2;
-  ctx.fillStyle = '#7a4f0c';
+  ctx.fillStyle = '#7d2716';
   ctx.beginPath(); // left tail
   ctx.moveTo(rx - 40, titleY + 14);
   ctx.lineTo(rx + 20, titleY + 14);
@@ -348,7 +348,7 @@ export async function renderStoryCard({ archetype, name, percent, traits = [], r
   ctx.fill();
   const band = ctx.createLinearGradient(rx, 0, rx + archW, 0);
   band.addColorStop(0, SKY);
-  band.addColorStop(1, '#d9a441');
+  band.addColorStop(1, '#d9583f');
   ctx.fillStyle = band;
   ctx.beginPath();
   ctx.roundRect(rx, titleY, archW, 92, 14);
@@ -408,7 +408,7 @@ export async function renderStoryCard({ archetype, name, percent, traits = [], r
   ctx.restore();
 
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#75624f';
+  ctx.fillStyle = '#5a6f65';
   ctx.font = `700 22px ${SANS}`;
   ctx.fillText('BESTIE MATCH', 120, cardY + 62);
   ctx.fillText('CHAOTIC MATCH', W / 2 + 20, cardY + 62);
@@ -417,7 +417,7 @@ export async function renderStoryCard({ archetype, name, percent, traits = [], r
   ctx.fillText(archetype.bestFriendMatch, 120, cardY + 106, W / 2 - 160);
   ctx.fillText(archetype.chaoticMatch, W / 2 + 20, cardY + 106, W / 2 - 140);
 
-  ctx.strokeStyle = '#eee4d6';
+  ctx.strokeStyle = '#d9e5dd';
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(120, cardY + 140);
@@ -443,7 +443,7 @@ export async function renderStoryCard({ archetype, name, percent, traits = [], r
       ctx.restore();
     });
     ax += 60 + (avatars.length - 1) * 44 + 18;
-    ctx.fillStyle = '#75624f';
+    ctx.fillStyle = '#5a6f65';
     ctx.font = `600 24px ${SANS}`;
     ctx.fillText(
       `Also: ${avatars.map((a) => `${a.archetype.animalName} ${a.percent}%`).join(' · ')}`,
@@ -452,7 +452,7 @@ export async function renderStoryCard({ archetype, name, percent, traits = [], r
       W - 140 - ax - 20
     );
   } else {
-    ctx.fillStyle = '#75624f';
+    ctx.fillStyle = '#5a6f65';
     ctx.font = `600 26px ${SANS}`;
     ctx.fillText('Find your animal in about a minute', 120, cardY + 205);
   }
@@ -464,7 +464,7 @@ export async function renderStoryCard({ archetype, name, percent, traits = [], r
   const ctaW = ctx.measureText(cta).width + 80;
   const ctaGrad = ctx.createLinearGradient(W / 2 - ctaW / 2, 0, W / 2 + ctaW / 2, 0);
   ctaGrad.addColorStop(0, SKY);
-  ctaGrad.addColorStop(1, '#d9a441');
+  ctaGrad.addColorStop(1, '#d9583f');
   pill(ctx, W / 2 - ctaW / 2, H - 112, ctaW, 76, ctaGrad);
   ctx.fillStyle = '#ffffff';
   ctx.fillText(cta, W / 2, H - 63);

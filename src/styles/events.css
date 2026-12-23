@@ -36,7 +36,7 @@
   right: -140px;
   top: -180px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(168, 109, 16, 0.32), transparent 70%);
+  background: radial-gradient(circle, rgba(192, 65, 42, 0.32), transparent 70%);
 }
 
 .evt-hero__title {
@@ -63,7 +63,7 @@
 .evt-hero__host.btn-accent {
   background: var(--color-coral);
   border-color: var(--color-coral);
-  box-shadow: 0 10px 24px -8px rgba(168, 109, 16, 0.7);
+  box-shadow: 0 10px 24px -8px rgba(192, 65, 42, 0.7);
 }
 
 .evt-hero__host.btn-accent:hover:not(:disabled) {
@@ -388,7 +388,7 @@
 
 .evt-card.is-visible:hover {
   transform: translateY(-4px);
-  box-shadow: 0 24px 48px -24px rgba(28, 25, 23, 0.3);
+  box-shadow: 0 24px 48px -24px rgba(23, 53, 43, 0.3);
   border-color: transparent;
 }
 

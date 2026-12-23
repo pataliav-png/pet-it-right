@@ -493,7 +493,7 @@
   background: var(--color-deep);
   border-color: var(--color-deep);
   color: var(--ink-0);
-  box-shadow: 0 6px 16px -6px rgba(28, 25, 23, 0.5);
+  box-shadow: 0 6px 16px -6px rgba(23, 53, 43, 0.5);
 }
 
 .check-row {
