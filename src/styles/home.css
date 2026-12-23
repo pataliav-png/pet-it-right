@@ -1604,10 +1604,13 @@ button.mock-chip.is-on {
 
 /* ---- FAQs ------------------------------------------------------------- */
 .faq {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: var(--space-8);
-  align-items: start;
+  max-width: 800px;
+  margin-inline: auto;
+}
+
+.faq .h-title {
+  margin-bottom: var(--space-6);
+  text-align: center;
 }
 
 .faq__item {
@@ -1643,7 +1646,7 @@ button.mock-chip.is-on {
 }
 
 .faq__item p {
-  max-width: 62ch;
+  padding-right: var(--space-10);
   padding-bottom: var(--space-5);
   color: var(--color-text-secondary);
 }
@@ -1651,11 +1654,4 @@ button.mock-chip.is-on {
 .faq__item a {
   font-weight: var(--weight-semibold);
   color: var(--color-brand);
-}
-
-@media (max-width: 860px) {
-  .faq {
-    grid-template-columns: 1fr;
-    gap: var(--space-4);
-  }
 }
