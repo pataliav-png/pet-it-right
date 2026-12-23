@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { ShieldCheck, Sparkles, Wallet } from 'lucide-react';
 import { FitScoreRing } from '../components/PetArtwork';
+import { HomeFaq } from '../components/HomeFaq';
 import { PetCollage } from '../components/PetCollage';
 import { ButtonLink } from '../components/ui';
 import { PET_PROFILES } from '../data/pets';
@@ -124,6 +125,8 @@ export default function HomePage({ currency }: HomePageProps) {
           </div>
         </div>
       </section>
+
+      <HomeFaq />
     </div>
   );
 }
