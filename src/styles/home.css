@@ -1658,8 +1658,12 @@ button.mock-chip.is-on {
 
 /* ---- About ------------------------------------------------------------ */
 .about {
-  max-width: 680px;
+  max-width: 800px;
+  margin-top: clamp(48px, 7vw, 96px);
   margin-inline: auto;
+  padding: clamp(24px, 5vw, 56px);
+  border: 2px solid var(--color-fill);
+  border-radius: var(--radius-xl);
   text-align: center;
 }
 
