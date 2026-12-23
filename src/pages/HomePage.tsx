@@ -129,7 +129,7 @@ export default function HomePage({ currency }: HomePageProps) {
       {/* ================= ABOUT ================= */}
       <section className="h-section about" aria-labelledby="about-title">
         <h2 id="about-title" className="h-title">
-          About <em>us</em>
+          About <em>US</em>
         </h2>
         <p className="about__lead">CUTE is easy. COMMITMENT is hard.</p>
         <p>
