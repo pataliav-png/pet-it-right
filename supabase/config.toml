@@ -1,0 +1,4 @@
+# The chat is open to visitors who are not logged in; the function does its own checks and limits.
+[functions.pet-chat]
+verify_jwt = false
+import_map = "./functions/pet-chat/deno.json"

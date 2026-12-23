@@ -1,9 +1,9 @@
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import {
   AlertOctagon,
   Bird,
   Cat,
-  Check,
   CheckCircle2,
   Dog,
   Fish,
@@ -20,14 +20,16 @@ import {
   Wallet,
 } from 'lucide-react';
 import { FitScoreRing } from '../components/PetArtwork';
+import { AskSection } from '../components/ask/AskSection';
 import { PetCarousel } from '../components/PetCarousel';
-import { Avatar, ButtonLink, cx, Reveal } from '../components/ui';
+import { PetCollage } from '../components/PetCollage';
+import { Avatar, ButtonLink, Chip, cx, Reveal } from '../components/ui';
 import { ANIMAL_ARCHETYPES, PERSONALITY_QUESTIONS, QUIZ_LENGTH } from '../data/personalities';
 import { PET_PROFILES } from '../data/pets';
 import { ROUTES } from '../routes';
 import { AffiliateProduct, CommunityPost, Currency, PetProfile } from '../types';
 import { formatMoney } from '../utils/format';
-import { shortName, yearOneCost } from '../utils/pet';
+import { SPECIES, shortName, yearOneCost } from '../utils/pet';
 import { usePageTitle } from '../utils/usePageTitle';
 
 const byId = (id: string) => PET_PROFILES.find((p) => p.id === id);
@@ -57,6 +59,28 @@ const SPECIES_STRIP = [
   { icon: Bug, label: 'Insects' },
 ];
 
+type CareFilter = 'all' | 'low' | 'medium' | 'high';
+
+const CARE_FILTERS: Array<{ id: CareFilter; label: string; levels: PetProfile['careNeeded']['level'][] }> = [
+  { id: 'all', label: 'All', levels: [] },
+  { id: 'low', label: 'Low care', levels: ['Low'] },
+  { id: 'medium', label: 'Medium care', levels: ['Moderate'] },
+  { id: 'high', label: 'High care', levels: ['High', 'Very High'] },
+];
+
+/** Up to 10 pets at a care level, taking turns between species so one species can't fill the row. */
+function petsByCare(filter: CareFilter): PetProfile[] {
+  const levels = CARE_FILTERS.find((f) => f.id === filter)?.levels ?? [];
+  const queues = SPECIES.map((s) =>
+    PET_PROFILES.filter((p) => p.category === s && levels.includes(p.careNeeded.level))
+  );
+  const out: PetProfile[] = [];
+  for (let i = 0; out.length < 10 && queues.some((q) => q.length > i); i++) {
+    for (const q of queues) if (q[i] && out.length < 10) out.push(q[i]);
+  }
+  return out;
+}
+
 interface HomePageProps {
   currency: Currency;
   posts: CommunityPost[];
@@ -72,10 +96,12 @@ export default function HomePage({ currency, posts, products }: HomePageProps) {
   const hero = byId('golden-retriever') ?? PET_PROFILES[0];
   const heroLeft = byId('persian-cat') ?? PET_PROFILES[1];
   const heroRight = byId('budgie-cockatiel') ?? PET_PROFILES[2];
-  const inlinePet = byId('indie-cat') ?? PET_PROFILES[0];
+  const inlinePet = byId('beagle') ?? PET_PROFILES[0];
   const stackPets = pick(['beagle', 'indie-cat', 'leopard-gecko', 'house-rabbit']);
   const featured = pick(FEATURED_IDS);
   const carouselPets = featured.length >= 6 ? featured : PET_PROFILES.slice(0, 10);
+  const [care, setCare] = useState<CareFilter>('all');
+  const shownPets = useMemo(() => (care === 'all' ? carouselPets : petsByCare(care)), [care]);
   const heroYear = yearOneCost(hero);
   const speciesCount = new Set(PET_PROFILES.map((p) => p.category)).size;
   const latestPosts = posts.slice(0, 3);
@@ -105,7 +131,7 @@ export default function HomePage({ currency, posts, products }: HomePageProps) {
               <img src={inlinePet.imageUrl} alt="" />
             </span>
             <br />
-            you truly <span className="hx__accent">deserve.</span>
+            you truly <span className="hx__accent">Deserve.</span>
           </h1>
 
           <p className="hx__sub">
@@ -117,9 +143,6 @@ export default function HomePage({ currency, posts, products }: HomePageProps) {
             <ButtonLink to={ROUTES.match} size="lg" arrow>
               Find my match
             </ButtonLink>
-            <ButtonLink to={ROUTES.pets} variant="ghost" size="lg">
-              Browse all pets
-            </ButtonLink>
           </div>
         </div>
 
@@ -128,8 +151,8 @@ export default function HomePage({ currency, posts, products }: HomePageProps) {
           <Link to={ROUTES.pet(heroLeft.id)} className="hx-photo hx-photo--left" aria-label={`View ${shortName(heroLeft)}`}>
             <img src={heroLeft.imageUrl} alt="" />
           </Link>
-          <Link to={ROUTES.pet(hero.id)} className="hx-photo hx-photo--center" aria-label={`View ${shortName(hero)}`}>
-            <img src={hero.imageUrl} alt="" />
+          <Link to={ROUTES.pets} className="hx-photo hx-photo--center" aria-label="Browse all pets">
+            <PetCollage />
           </Link>
           <Link to={ROUTES.pet(heroRight.id)} className="hx-photo hx-photo--right" aria-label={`View ${shortName(heroRight)}`}>
             <img src={heroRight.imageUrl} alt="" />
@@ -172,9 +195,7 @@ export default function HomePage({ currency, posts, products }: HomePageProps) {
             <div className="hx-stat hx-stat--deep">
               <span className="hx-stat__label">Not sure where to start?</span>
               <strong className="hx-stat__cta-title">Get matched in 30 seconds</strong>
-              <ButtonLink to={ROUTES.match} variant="accent" arrow className="hx-stat__btn">
-                Start the quiz
-              </ButtonLink>
+              <span className="hx-stat__label">Nine quick questions. No sign-up needed.</span>
             </div>
 
             <div className="hx-stat hx-stat--mint">
@@ -189,6 +210,11 @@ export default function HomePage({ currency, posts, products }: HomePageProps) {
       </section>
 
       {/* ================= SPECIES MARQUEE ================= */}
+      <div className="marquee-cta">
+        <ButtonLink to={ROUTES.pets} variant="outline" size="lg" arrow>
+          Browse all pets
+        </ButtonLink>
+      </div>
       <section className="marquee" aria-label="Species covered">
         <div className="marquee__track">
           {[0, 1].map((dup) => (
@@ -207,66 +233,6 @@ export default function HomePage({ currency, posts, products }: HomePageProps) {
             </ul>
           ))}
         </div>
-      </section>
-
-      {/* ================= HOW IT WORKS ================= */}
-      <section className="h-section" aria-labelledby="how-title">
-        <Reveal className="h-head">
-          <span className="h-eyebrow">How it works</span>
-          <h2 id="how-title" className="h-title">
-            Three steps to a pet
-            <br />
-            that fits your <em>life</em>
-          </h2>
-        </Reveal>
-
-        <ol className="how2">
-          <Reveal as="li" className="how2__card how2__card--lilac">
-            <span className="how2__num">01</span>
-            <h3 className="how2__title">Tell us about your life</h3>
-            <p>Home, floor and lift, hours away, daily time and budget.</p>
-            <div className="mock mock--chips" aria-hidden>
-              <span className="mock-chip is-on">Apartment</span>
-              <span className="mock-chip">House</span>
-              <span className="mock-chip is-on">4th–10th floor</span>
-              <span className="mock-chip">Ground</span>
-              <span className="mock-chip is-on">Hybrid work</span>
-            </div>
-          </Reveal>
-
-          <Reveal as="li" delay={100} className="how2__card how2__card--sky">
-            <span className="how2__num">02</span>
-            <h3 className="how2__title">See honest matches</h3>
-            <p>Every pet gets a fit score, plus warnings when it would struggle.</p>
-            <div className="mock mock--list" aria-hidden>
-              {pick(['indie-cat', 'beagle', 'golden-retriever']).map((p, i) => (
-                <div key={p.id} className="mock-row">
-                  <img src={p.imageUrl} alt="" />
-                  <span>{shortName(p)}</span>
-                  <span className={`mock-score mock-score--${i === 0 ? 'good' : i === 1 ? 'mid' : 'low'}`}>
-                    {[94, 71, 38][i]}%
-                  </span>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-
-          <Reveal as="li" delay={200} className="how2__card how2__card--mint">
-            <span className="how2__num">03</span>
-            <h3 className="how2__title">Prepare properly</h3>
-            <p>Vaccines, year-one costs and a starter kit with clear store links.</p>
-            <div className="mock mock--check" aria-hidden>
-              {['Balcony safety net', 'Core vaccines booked', 'Emergency vet fund'].map((t) => (
-                <div key={t} className="mock-check">
-                  <span className="mock-check__box">
-                    <Check size={12} />
-                  </span>
-                  {t}
-                </div>
-              ))}
-            </div>
-          </Reveal>
-        </ol>
       </section>
 
       {/* ================= PERSONALITY CHECK ================= */}
@@ -449,7 +415,14 @@ export default function HomePage({ currency, posts, products }: HomePageProps) {
             See all {PET_PROFILES.length}
           </ButtonLink>
         </Reveal>
-        <PetCarousel pets={carouselPets} currency={currency} label="Popular pets" />
+        <div className="care-filter" role="group" aria-label="Filter by care level">
+          {CARE_FILTERS.map((f) => (
+            <Chip key={f.id} selected={care === f.id} onClick={() => setCare(f.id)}>
+              {f.label}
+            </Chip>
+          ))}
+        </div>
+        <PetCarousel key={care} pets={shownPets} currency={currency} label="Popular pets" />
       </section>
 
       {/* ================= DARK TRUTH SECTION ================= */}
@@ -457,9 +430,9 @@ export default function HomePage({ currency, posts, products }: HomePageProps) {
         <div className="deep__copy">
           <span className="h-eyebrow h-eyebrow--light">Truth, not hype</span>
           <h2 id="truth-title" className="deep__title">
-            Cute is easy.
+            CUTE is easy.
             <br />
-            <em>Commitment</em> is the hard part.
+            <em>COMMITMENT</em> is hard.
           </h2>
           <p>
             Every profile shows the best case and the worst case side by side, so you decide with your eyes
@@ -497,6 +470,9 @@ export default function HomePage({ currency, posts, products }: HomePageProps) {
           </div>
         </div>
       </Reveal>
+
+      {/* ================= ASK ================= */}
+      <AskSection />
 
       {/* ================= COMMUNITY QUOTES ================= */}
       <section className="h-section" aria-labelledby="voices-title">
@@ -542,20 +518,11 @@ export default function HomePage({ currency, posts, products }: HomePageProps) {
           </h2>
           <p>Nine quick questions. Honest results. No sign-up needed.</p>
           <ButtonLink to={ROUTES.match} size="lg" arrow className="cta2__btn">
-            Start the quiz
+            Find my match
           </ButtonLink>
         </div>
         <div className="cta2__media" aria-hidden>
-          <img src={hero.imageUrl} alt="" />
-          <div className="hx-float hx-float--static">
-            <span className="hx-float__icon">
-              <HeartPulse size={16} />
-            </span>
-            <span>
-              <small>{shortName(hero)} · daily care</small>
-              <strong>{hero.careNeeded.dailyHours}</strong>
-            </span>
-          </div>
+          <PetCollage />
         </div>
       </Reveal>
     </div>

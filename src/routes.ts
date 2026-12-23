@@ -1,3 +1,5 @@
+import { isChatEnabled } from './lib/petChat';
+
 /** Central route + navigation config. */
 export const ROUTES = {
   home: '/',
@@ -9,6 +11,7 @@ export const ROUTES = {
   compareWith: (ids: string[]) => `/compare?pets=${ids.map(encodeURIComponent).join(',')}`,
   community: '/community',
   events: '/events',
+  ask: '/ask',
   gear: '/gear',
   credits: '/credits',
   gearFor: (category: string) => `/gear?pet=${encodeURIComponent(category)}`,
@@ -29,6 +32,9 @@ export const PRIMARY_NAV: NavItem[] = [
 ];
 
 export const MORE_NAV: NavItem[] = [
+  ...(isChatEnabled
+    ? [{ to: ROUTES.ask, label: 'Ask a Question', description: 'Quick pet-care answers from our AI assistant.' }]
+    : []),
   { to: ROUTES.community, label: 'Community', description: 'Walk groups, vet picks and stories from your city.' },
   { to: ROUTES.compare, label: 'Compare Pets', description: 'Costs, care and fit side by side.' },
   { to: ROUTES.events, label: 'Events', description: 'Meetups and adoption drives in your city.' },

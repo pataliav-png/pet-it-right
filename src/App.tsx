@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Route, Routes, useNavigate } from 'react-router';
 import { detectCurrency } from './utils/detectCurrency';
+import { isChatEnabled } from './lib/petChat';
+import { AskChatProvider } from './components/ask/AskChat';
 import { LoginGate } from './components/LoginGate';
 import { isCloudAuth, logOut, restoreSession, updateProfile } from './lib/auth';
 import type { AuthMode } from './components/AuthModal';
@@ -20,6 +22,7 @@ import { evaluatePetMatches } from './utils/matchingAlgorithm';
 const named = <T,>(loader: () => Promise<T>, pick: (m: T) => React.ComponentType<any>) =>
   lazy(() => loader().then((m) => ({ default: pick(m) })));
 
+const AskPage = lazy(() => import('./pages/AskPage'));
 const MatchPage = lazy(() => import('./pages/MatchPage'));
 const PetsPage = lazy(() => import('./pages/PetsPage'));
 const PetDetailPage = lazy(() => import('./pages/PetDetailPage'));
@@ -296,6 +299,7 @@ export function App() {
   const kitProducts = taggedProducts.filter((p) => kitIds.includes(p.id));
 
   return (
+    <AskChatProvider>
     <div className="app-shell">
       <a href="#main-content" className="skip-link">
         Skip to content
@@ -429,6 +433,7 @@ export function App() {
                 </LoginGate>
               }
             />
+            {isChatEnabled && <Route path={ROUTES.ask} element={<AskPage />} />}
             <Route path={ROUTES.credits} element={<CreditsPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
@@ -463,6 +468,7 @@ export function App() {
 
       <SiteFooter />
     </div>
+    </AskChatProvider>
   );
 }
 

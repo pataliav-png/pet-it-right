@@ -1,4 +1,4 @@
-import { copyFileSync } from 'node:fs';
+import { copyFileSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -36,10 +36,42 @@ function spaFallback(): Plugin {
   };
 }
 
+/** Local development only: runs the chat backend at /api/pet-chat, using the AI sign-in or key on this computer. */
+function devPetChat(): Plugin {
+  return {
+    name: 'dev-pet-chat',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/api/pet-chat', async (req, res) => {
+        res.setHeader('Content-Type', 'application/json');
+        try {
+          let text = '';
+          for await (const chunk of req) text += chunk;
+          const { default: Anthropic } = await import('@anthropic-ai/sdk');
+          const { handleChat } = await server.ssrLoadModule('/supabase/functions/pet-chat/core.ts');
+          const profiles = JSON.parse(readFileSync(resolve(__dirname, 'supabase/functions/pet-chat/profiles.json'), 'utf8'));
+          const result = await handleChat(JSON.parse(text), {
+            client: new Anthropic({ timeout: 40_000, maxRetries: 1 }),
+            profiles,
+            model: process.env.CHAT_MODEL,
+            checkLimit: async () => 'ok',
+          });
+          res.statusCode = result.status;
+          res.end(JSON.stringify(result.body));
+        } catch (error) {
+          console.error('pet-chat (dev):', error);
+          res.statusCode = 500;
+          res.end(JSON.stringify({ error: 'The assistant is not set up on this computer yet.' }));
+        }
+      });
+    },
+  };
+}
+
 export default defineConfig(({ command }) => {
   const base = command === 'build' ? PROD_BASE : '/';
   return {
     base,
-    plugins: [react(), prefixPublicPaths(base), spaFallback()],
+    plugins: [react(), prefixPublicPaths(base), spaFallback(), devPetChat()],
   };
 });

@@ -1,4 +1,5 @@
 import { useSearchParams } from 'react-router';
+import { HowItWorks } from '../components/HowItWorks';
 import { QuizFlow } from '../components/quiz/QuizFlow';
 import { QuizResults } from '../components/quiz/QuizResults';
 import { Currency, PetMatchResult, QuizAnswers } from '../types';
@@ -42,6 +43,7 @@ export default function MatchPage({
           onCompare={onCompare}
         />
       ) : (
+        <>
         <QuizFlow
           answers={answers}
           onChangeAnswers={onChangeAnswers}
@@ -52,6 +54,8 @@ export default function MatchPage({
             window.scrollTo({ top: 0 });
           }}
         />
+        <HowItWorks answers={answers} onChangeAnswers={onChangeAnswers} />
+        </>
       )}
     </div>
   );

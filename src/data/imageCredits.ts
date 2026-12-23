@@ -211,11 +211,11 @@ export const IMAGE_CREDITS: ImageCredit[] = [
   {
     "subject": "Cherry Shrimp",
     "path": "/images/pets/cherry-shrimp.jpg",
-    "title": "Neocaridina davidi 'Blue Jelly', ovigerous female with eyed eggs",
-    "author": "Sleepycrab",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Neocaridina_davidi_%27Blue_Jelly%27,_ovigerous_female_with_eyed_eggs.png"
+    "title": "RedCherryShrimp",
+    "author": "Atulbhats",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:RedCherryShrimp.jpg"
   },
   {
     "subject": "Chihuahua",
@@ -409,11 +409,11 @@ export const IMAGE_CREDITS: ImageCredit[] = [
   {
     "subject": "Gentle Small Companion Dog",
     "path": "/images/pets/companion-small-dog.jpg",
-    "title": "Shih Tzu Dog In Iran, Canon Photography, Mostafa Meraji 05",
+    "title": "Shih Tzu Dog In Iran, Canon Photography, Mostafa Meraji 02",
     "author": "Mostafameraji",
     "license": "CC0",
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Shih_Tzu_Dog_In_Iran,_Canon_Photography,_Mostafa_Meraji_05.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Shih_Tzu_Dog_In_Iran,_Canon_Photography,_Mostafa_Meraji_02.jpg"
   },
   {
     "subject": "Gerbil",
@@ -535,11 +535,11 @@ export const IMAGE_CREDITS: ImageCredit[] = [
   {
     "subject": "Koi",
     "path": "/images/pets/koi.jpg",
-    "title": "Koi pond at the Jardín Botánico de Quito",
-    "author": "David Adam Kess",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Koi_pond_at_the_Jard%C3%ADn_Bot%C3%A1nico_de_Quito.jpg"
+    "title": "1Koi Fish",
+    "author": "Laslovarga",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:1Koi_Fish.JPG"
   },
   {
     "subject": "Labrador",
@@ -643,11 +643,11 @@ export const IMAGE_CREDITS: ImageCredit[] = [
   {
     "subject": "Oscar Fish",
     "path": "/images/pets/oscar-fish.jpg",
-    "title": "Astronotus ocellatus - Karlsruhe Zoo 01",
-    "author": "H. Zell",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Astronotus_ocellatus_-_Karlsruhe_Zoo_01.jpg"
+    "title": "Oscar fish (Astronotus ocellatus)",
+    "author": "Clément Bardot",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Oscar_fish_(Astronotus_ocellatus).jpg"
   },
   {
     "subject": "Pacific Parrotlet",
@@ -886,11 +886,11 @@ export const IMAGE_CREDITS: ImageCredit[] = [
   {
     "subject": "Yorkshire Terrier",
     "path": "/images/pets/yorkshire-terrier.jpg",
-    "title": "Yorkshire terrier dog 02",
-    "author": "Roxyuru",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Yorkshire_terrier_dog_02.jpg"
+    "title": "Adult Yorkie",
+    "author": "Dmitry Kalinin",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Adult_Yorkie.jpg"
   },
   {
     "subject": "Zebra Finch Flock",
@@ -1210,11 +1210,11 @@ export const IMAGE_CREDITS: ImageCredit[] = [
   {
     "subject": "Sahiwal Cow",
     "path": "/images/pets/sahiwal-cow.jpg",
-    "title": "Sahiwal- breed cow at the dairy unit attached to Bhai Ram Singh Memorial (Gurudwara) , Bhaini Sahib ,Ludhyana, Punjab ,India",
+    "title": "Sahiwal cows at the dairy unit attached to Bhai Ram Singh Memorial (Gurudwara) Bhaini Sahib, Ludhyana ,Punjab, India",
     "author": "Harvinder Chandigarh",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Sahiwal-_breed_cow_at_the_dairy_unit_attached_to_Bhai_Ram_Singh_Memorial_(Gurudwara)_,_Bhaini_Sahib_,Ludhyana,_Punjab_,India.JPG"
+    "source": "https://commons.wikimedia.org/wiki/File:Sahiwal_cows_at_the_dairy_unit_attached_to_Bhai_Ram_Singh_Memorial_(Gurudwara)_Bhaini_Sahib,_Ludhyana_,Punjab,_India.JPG"
   },
   {
     "subject": "Red Sindhi Cow",
@@ -1300,11 +1300,11 @@ export const IMAGE_CREDITS: ImageCredit[] = [
   {
     "subject": "Thoroughbred Horse",
     "path": "/images/pets/thoroughbred-horse.jpg",
-    "title": "Chestnut horse head, all excited",
-    "author": "Louis",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Chestnut_horse_head,_all_excited.jpg"
+    "title": "Lexington Kentucky - Donamire Farm \"A Handsome Portrait\" (3571783556) (2)",
+    "author": "David Ohmer from Cincinnati, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lexington_Kentucky_-_Donamire_Farm_%22A_Handsome_Portrait%22_(3571783556)_(2).jpg"
   },
   {
     "subject": "Arabian Horse",
@@ -1849,11 +1849,11 @@ export const IMAGE_CREDITS: ImageCredit[] = [
   {
     "subject": "Merino Sheep",
     "path": "/images/pets/merino-sheep.jpg",
-    "title": "Jr. Show Reserve Champion Merino Ewe (44505794334)",
-    "author": "Keystone International",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Jr._Show_Reserve_Champion_Merino_Ewe_(44505794334).jpg"
+    "title": "Merinoschaf weiblich April 2014 Eifel",
+    "author": "4028mdk09",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Merinoschaf_weiblich_April_2014_Eifel.JPG"
   },
   {
     "subject": "Chinese Water Dragon",

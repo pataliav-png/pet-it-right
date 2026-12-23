@@ -8,6 +8,7 @@ import {
   Clock,
   Home,
   Lightbulb,
+  MessageCircleQuestion,
   Scale,
   ShoppingBag,
   Wallet,
@@ -17,12 +18,15 @@ import { ROUTES } from '../routes';
 import { AffiliateProduct, Currency, PetMatchResult, PetProfile } from '../types';
 import { formatMoney, formatMoneyRange } from '../utils/format';
 import { shortName, speciesClass, yearOneCost } from '../utils/pet';
+import { isChatEnabled } from '../lib/petChat';
+import { useAskChat } from './ask/AskChat';
 import { FitScoreRing } from './PetArtwork';
 import { ProductCard } from './ProductCard';
 import { PetKitSection } from './PetKitSection';
 import { PetCarousel } from './PetCarousel';
 import {
   Breadcrumbs,
+  Button,
   ButtonLink,
   Callout,
   Card,
@@ -103,6 +107,7 @@ export function PetDetailsView({
   onToggleOwned,
 }: PetDetailsViewProps) {
   const activeSection = useScrollSpy(SECTION_IDS);
+  const ask = useAskChat();
   const name = shortName(pet);
   const linkedProducts = products.filter(
     (prod) => pet.linkedProductIds.includes(prod.id) || prod.featuredForPetIds.includes(pet.id)
@@ -176,6 +181,11 @@ export function PetDetailsView({
           )}
 
           <div className="profile-hero__actions">
+            {isChatEnabled && (
+              <Button onClick={() => ask({ petId: pet.id })}>
+                <MessageCircleQuestion size={16} aria-hidden /> Ask about {name}
+              </Button>
+            )}
             <ButtonLink to={ROUTES.compareWith(compareIds)} variant="outline">
               <Scale size={15} aria-hidden /> Compare with similar
             </ButtonLink>
