@@ -1655,3 +1655,23 @@ button.mock-chip.is-on {
   font-weight: var(--weight-semibold);
   color: var(--color-brand);
 }
+
+/* ---- About ------------------------------------------------------------ */
+.about {
+  max-width: 680px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.about p {
+  margin-top: var(--space-4);
+  font-size: var(--text-md);
+  color: var(--color-text-secondary);
+}
+
+.about .about__lead {
+  margin-top: var(--space-6);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  color: var(--color-deep);
+}
