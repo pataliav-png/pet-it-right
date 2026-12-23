@@ -1,7 +1,6 @@
 import { Link } from 'react-router';
 import { ShieldCheck, Sparkles, Wallet } from 'lucide-react';
 import { FitScoreRing } from '../components/PetArtwork';
-import { HomeAbout } from '../components/HomeAbout';
 import { HomeFaq } from '../components/HomeFaq';
 import { PetCollage } from '../components/PetCollage';
 import { ButtonLink } from '../components/ui';
@@ -127,7 +126,17 @@ export default function HomePage({ currency }: HomePageProps) {
         </div>
       </section>
 
-      <HomeAbout currency={currency} />
+      {/* ================= ABOUT ================= */}
+      <section className="h-section about" aria-labelledby="about-title">
+        <h2 id="about-title" className="h-title">
+          About <em>us</em>
+        </h2>
+        <p className="about__lead">CUTE is easy. COMMITMENT is hard.</p>
+        <p>
+          Pet It Right helps you choose a pet that fits your real life, not just one that looks good in photos. We
+          show the daily care, the real costs and the hard parts before you decide, so fewer pets end up rehomed.
+        </p>
+      </section>
 
       <HomeFaq />
     </div>
