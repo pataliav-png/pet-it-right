@@ -123,8 +123,8 @@ textarea:focus-visible {
   left: var(--space-4);
   top: -100px;
   z-index: 100;
-  background: var(--color-brand);
-  color: var(--color-text-inverse);
+  background: var(--color-fill);
+  color: var(--color-on-fill);
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-pill);
   font-weight: var(--weight-semibold);

@@ -109,7 +109,7 @@
 
 .minimal-title em {
   font-style: normal;
-  color: var(--color-brand);
+  color: var(--color-deep);
 }
 
 .minimal-sub {
@@ -493,7 +493,7 @@
   background: var(--color-deep);
   border-color: var(--color-deep);
   color: var(--ink-0);
-  box-shadow: 0 6px 16px -6px rgba(23, 53, 43, 0.5);
+  box-shadow: 0 6px 16px -6px rgba(35, 37, 42, 0.5);
 }
 
 .check-row {
@@ -664,9 +664,9 @@
 }
 
 .pet-tab.active {
-  background: var(--color-brand);
-  border-color: var(--color-brand);
-  color: var(--ink-0);
+  background: var(--color-fill);
+  border-color: var(--color-fill);
+  color: var(--color-on-fill);
 }
 
 .dossier-header {

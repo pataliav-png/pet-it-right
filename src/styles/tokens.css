@@ -5,16 +5,16 @@
    ========================================================================== */
 
 :root {
-  /* ---- Palette: "Forest & coral" (forest green + warm coral, on white and pale sage) ---- */
-  --brand-50: #eef4ef;
-  --brand-100: #dde9e0;
-  --brand-200: #f9c2b4;
-  --brand-300: #f29c88;
-  --brand-500: #e8604a; /* coral */
-  --brand-600: #c0412a; /* brand primary (AA with white) */
-  --brand-700: #9f3420;
-  --brand-800: #7d2716;
-  --brand-900: #17352b;
+  /* ---- Palette: "Sunny yellow" (yellow + charcoal, on white and pale butter) ---- */
+  --brand-50: #fff8e1;
+  --brand-100: #ffedb3;
+  --brand-200: #ffdf80;
+  --brand-300: #ffd24d;
+  --brand-500: #ffc629; /* sunny yellow: fills only, never text on white */
+  --brand-600: #a34a08; /* amber for small text and icons on light backgrounds */
+  --brand-700: #8a3d06;
+  --brand-800: #6b2f05;
+  --brand-900: #23252a;
 
   --pink-50: #fff1f2;
   --pink-100: #ffe4e6;
@@ -41,11 +41,11 @@
   --teal-500: #14b8a6;
   --teal-700: #0f766e;
 
-  --sky-50: #f4f8f5;
-  --sky-100: #dde9e0;
-  --sky-400: #f29c88;
-  --sky-500: #e8604a;
-  --sky-700: #9f3420;
+  --sky-50: #fffbee;
+  --sky-100: #ffedb3;
+  --sky-400: #ffd24d;
+  --sky-500: #ffc629;
+  --sky-700: #8a3d06;
 
   --lime-100: #dcfce7;
   --lime-400: #4ade80;
@@ -59,13 +59,13 @@
 
   --ink-0: #ffffff;
   --ink-25: #ffffff;
-  --ink-50: #f8fbf9; 
-  --ink-100: #eef4ef;
-  --ink-200: #d9e5dd;
-  --ink-300: #bfd0c6;
-  --ink-500: #5a6f65; /* AA on white & canvas */
-  --ink-700: #345045;
-  --ink-900: #17352b;
+  --ink-50: #fafaf7; 
+  --ink-100: #f6f4ec;
+  --ink-200: #e8e6dd;
+  --ink-300: #cfccc0;
+  --ink-500: #666a73; /* AA on white & canvas */
+  --ink-700: #43464d;
+  --ink-900: #23252a;
 
   /* ---- Semantic color ------------------------------------------------ */
   --color-canvas: #ffffff;
@@ -89,6 +89,11 @@
   --color-brand-subtle: var(--brand-50);
   --color-brand-border: var(--brand-200);
 
+  /* Solid fills (buttons, badges, progress) and the text on top of them */
+  --color-fill: var(--brand-500);
+  --color-fill-hover: #f2b200;
+  --color-on-fill: var(--ink-900);
+
   --color-accent: var(--brand-700);
   --color-accent-hover: var(--brand-800);
   --color-sun: var(--yellow-400);
@@ -109,42 +114,42 @@
   --color-danger-border: var(--red-200);
 
   --color-highlight: var(--orange-500);
-  --color-logo-red-light: #ff8a73; /* the logo's coral "It" on dark backgrounds */
-  --color-bold-red: #e8604a; /* light coral for the logo "It" and highlighted heading words */
+  --color-logo-red-light: #ffc629; /* the logo's yellow "It" on dark backgrounds */
+  --color-bold-red: #e8730c; /* amber orange for the logo "It" and highlighted heading words */
 
   /* Premium surfaces */
-  --color-deep: #17352b;          /* forest green for dark sections + selected states */
-  --color-deep-2: #23493c;
-  --color-coral: var(--brand-600);         /* highlight accent = coral */
+  --color-deep: #23252a;          /* charcoal for dark sections + selected states */
+  --color-deep-2: #33363d;
+  --color-coral: var(--brand-600);         /* highlight accent */
   --color-coral-soft: var(--brand-50);
-  --color-mint: var(--color-sand);      /* decorative pastels collapse to pale sage */
-  --color-sand: #eef4ef;
+  --color-mint: var(--color-sand);      /* decorative pastels collapse to pale butter */
+  --color-sand: #fff8e1;
   --color-sky-soft: #ffffff;
-  --gradient-deep: radial-gradient(120% 120% at 100% 0%, #2a5a49 0%, #1c4035 45%, #0f261e 100%);
-  --gradient-hero: radial-gradient(60% 80% at 15% 10%, #e9f3ec 0%, transparent 60%),
-    radial-gradient(50% 70% at 90% 20%, #fdf0ec 0%, transparent 60%),
-    radial-gradient(60% 60% at 60% 100%, #f0f6f1 0%, transparent 65%), #ffffff;
-  --shadow-float: 0 10px 30px -8px rgba(23, 53, 43, 0.22), 0 2px 6px rgba(23, 53, 43, 0.06);
+  --gradient-deep: radial-gradient(120% 120% at 100% 0%, #4a4d55 0%, #2f3238 45%, #1a1b1f 100%);
+  --gradient-hero: radial-gradient(60% 80% at 15% 10%, #fff0bf 0%, transparent 60%),
+    radial-gradient(50% 70% at 90% 20%, #fff6d9 0%, transparent 60%),
+    radial-gradient(60% 60% at 60% 100%, #fffaea 0%, transparent 65%), #ffffff;
+  --shadow-float: 0 10px 30px -8px rgba(35, 37, 42, 0.22), 0 2px 6px rgba(35, 37, 42, 0.06);
 
-  --color-overlay: rgba(23, 53, 43, 0.5);
-  --color-focus: var(--brand-500);
+  --color-overlay: rgba(35, 37, 42, 0.5);
+  --color-focus: #a34a08;
 
-  --gradient-brand: linear-gradient(180deg, var(--brand-500) 0%, var(--brand-600) 100%);
-  --gradient-pop: linear-gradient(90deg, var(--brand-600) 0%, var(--sky-500) 100%);
+  --gradient-brand: linear-gradient(180deg, var(--brand-300) 0%, var(--brand-500) 100%);
+  --gradient-pop: linear-gradient(90deg, var(--brand-500) 0%, var(--brand-300) 100%);
   --gradient-soft: linear-gradient(135deg, var(--brand-50) 0%, var(--sky-50) 55%, var(--brand-50) 100%);
 
   /* Species colors */
-  --species-dog: var(--brand-500);
+  --species-dog: var(--brand-600);
   --species-dog-bg: var(--color-sand);
-  --species-cat: var(--brand-500);
+  --species-cat: var(--brand-600);
   --species-cat-bg: var(--color-sand);
-  --species-bird: var(--brand-500);
+  --species-bird: var(--brand-600);
   --species-bird-bg: var(--color-sand);
-  --species-small: var(--brand-500);
+  --species-small: var(--brand-600);
   --species-small-bg: var(--color-sand);
-  --species-aquatic: var(--brand-500);
+  --species-aquatic: var(--brand-600);
   --species-aquatic-bg: var(--color-sand);
-  --species-exotic: var(--brand-500);
+  --species-exotic: var(--brand-600);
   --species-exotic-bg: var(--color-sand);
 
   /* ---- Typography ---------------------------------------------------- */
@@ -202,12 +207,12 @@
   --radius-pill: 999px;
 
   /* ---- Elevation ----------------------------------------------------- */
-  --shadow-xs: 0 1px 2px rgba(23, 53, 43, 0.05);
-  --shadow-sm: 0 1px 2px rgba(23, 53, 43, 0.04), 0 4px 12px rgba(23, 53, 43, 0.05);
-  --shadow-md: 0 2px 6px rgba(23, 53, 43, 0.04), 0 12px 32px rgba(23, 53, 43, 0.08);
-  --shadow-lg: 0 8px 16px rgba(23, 53, 43, 0.06), 0 24px 56px rgba(23, 53, 43, 0.14);
-  --shadow-brand: 0 4px 12px rgba(192, 65, 42, 0.22);
-  --shadow-accent: 0 4px 12px rgba(192, 65, 42, 0.2);
+  --shadow-xs: 0 1px 2px rgba(35, 37, 42, 0.05);
+  --shadow-sm: 0 1px 2px rgba(35, 37, 42, 0.04), 0 4px 12px rgba(35, 37, 42, 0.05);
+  --shadow-md: 0 2px 6px rgba(35, 37, 42, 0.04), 0 12px 32px rgba(35, 37, 42, 0.08);
+  --shadow-lg: 0 8px 16px rgba(35, 37, 42, 0.06), 0 24px 56px rgba(35, 37, 42, 0.14);
+  --shadow-brand: 0 4px 12px rgba(232, 170, 0, 0.22);
+  --shadow-accent: 0 4px 12px rgba(232, 170, 0, 0.2);
 
   /* ---- Motion -------------------------------------------------------- */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
